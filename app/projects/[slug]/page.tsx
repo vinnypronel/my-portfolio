@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProject, getAdjacentProjects } from "@/data/projects";
+import { site } from "@/data/site";
 import { CategoryTag } from "@/components/CategoryTag";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ProjectVisual } from "@/components/ProjectVisual";
@@ -23,7 +24,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.oneLiner,
     alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: { title: `${project.title} · pronelweb`, description: project.oneLiner },
+    openGraph: { title: `${project.title} · ${site.brand}`, description: project.oneLiner },
   };
 }
 

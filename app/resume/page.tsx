@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Resume for Vincent Pronel in three versions: software engineering, AI and ML, and data. Download the PDF.",
   alternates: { canonical: "/resume" },
   openGraph: {
-    title: "Resume · pronelweb",
+    title: "Resume · Vincent Pronel",
     description:
       "Resume for Vincent Pronel in three versions: software engineering, AI and ML, and data. Download the PDF.",
   },
@@ -55,12 +55,12 @@ export default function ResumePage() {
             delay={0.1}
             as="h1"
             className="display-xl mt-6 font-semibold text-fg"
-            lines={["One page,", "three cuts."]}
+            lines={["One page.", "Download it."]}
           />
           <Reveal immediate delay={0.4}>
             <p className="prose-measure mt-8">
-              The same year of work, framed for the role you are hiring for.
-              Pick the version that matches and download it.
+              Software engineering is the version I lead with. Two other cuts
+              sit underneath for roles that lean research or data.
             </p>
           </Reveal>
           <Reveal immediate delay={0.5}>

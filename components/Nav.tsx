@@ -7,10 +7,16 @@ import { site } from "@/data/site";
 import { getLenis } from "@/lib/lenis";
 import { SocialLinks } from "./SocialLinks";
 
+/**
+ * Candidate-first order: the work and the resume are what a hiring manager
+ * came for. The desktop bar shows everything but Contact, which is the
+ * button; the takeover menu shows all five.
+ */
 const navLinks = [
   { label: "Work", href: "/projects" },
   { label: "Research", href: "/research" },
   { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -91,8 +97,8 @@ export function Nav() {
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden items-center gap-9 md:flex">
-            {navLinks.slice(0, 3).map((link) => {
+          <div className="hidden items-center gap-7 md:flex lg:gap-9">
+            {navLinks.slice(0, 4).map((link) => {
               const active = isActive(pathname, link.href);
               return (
                 <Link
@@ -108,7 +114,7 @@ export function Nav() {
               );
             })}
             <Link href="/contact" className="btn btn-ghost !px-5 !py-2.5">
-              Start a project
+              Get in touch
             </Link>
           </div>
 

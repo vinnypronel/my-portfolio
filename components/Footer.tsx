@@ -30,13 +30,14 @@ export function Footer() {
 
       <div className="container-site pt-28 pb-10 sm:pt-40">
         <Reveal>
-          <p className="eyebrow">Next project</p>
-          <h2 className="display-xl mt-6 max-w-[12ch] font-semibold">
-            Have a project in mind?
+          <p className="eyebrow">What&rsquo;s next</p>
+          <h2 className="display-xl mt-6 max-w-[13ch] font-semibold">
+            Looking for someone who ships?
           </h2>
+          <p className="prose-measure mt-8">{site.availability}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/contact" className="btn btn-primary">
-              Start a project
+              Get in touch
             </Link>
             <a href={`mailto:${site.email}`} className="footer-link font-mono text-sm">
               {site.email}

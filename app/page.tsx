@@ -10,21 +10,23 @@ import { ScrubVideo } from "@/components/video/ScrubVideo";
 import { featuredProjects } from "@/data/projects";
 import { site } from "@/data/site";
 
+/* Candidate-first: this used to be a client-intake explainer. It now says how
+   I think about building, which is the thing a hiring manager is reading for. */
 const processSteps = [
   {
     index: "01",
-    title: "Discover",
-    body: "Every project starts with the business, not the brief. What has to be true for this site to pay for itself? That answer shapes everything after it.",
+    title: "Design the system first",
+    body: "Knowing how to shape a system matters more than writing syntax from memory. Schema, data flow, and failure cases get decided before the first component, because those are the decisions that are expensive to undo.",
   },
   {
     index: "02",
-    title: "Design",
-    body: "A brand system and layout built for the content you actually have, tested at every screen size from a phone to a 1920 monitor before a line of code is written.",
+    title: "Ship it where it counts",
+    body: "Every client build runs in production with real money moving through it. An ordering flow with 100 users behind it teaches you things no course project can, starting with what happens when it breaks at 7pm on a Saturday.",
   },
   {
     index: "03",
-    title: "Ship",
-    body: "Production Next.js on Vercel, a custom domain, and an edit mode so you update your own site and never wait on a developer again.",
+    title: "Then check whether it worked",
+    body: "The research half exists for this. Designing a study, running it, and reading the result honestly is the same discipline as shipping software, and it is why I trust the things I build.",
   },
 ];
 
@@ -88,27 +90,29 @@ export default function HomePage() {
       <section className="container-site pt-28 sm:pt-36">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="The person behind it" lines={["One builder.", "Every detail."]} />
+            <SectionHeading eyebrow="How I got here" lines={["Nobody in my family", "had done this."]} />
             <Reveal delay={0.1}>
               <div className="prose-measure mt-8 flex flex-col gap-5">
                 <p>
-                  {site.brand} is run by {site.fullName}, a developer and
-                  researcher in New Jersey. Client work ships from here: ice
-                  cream shops, salons, training gyms, and growing businesses
-                  that need a site to actually earn its keep. Research happens
-                  here too, with findings presented at GMiS and the UR2PhD
-                  showcase in New Orleans.
+                  I am a first-generation college student. My parents never
+                  went, and college was never discussed in my house. The first
+                  computer that was mine was a $250 machine I built at twelve
+                  out of parts I asked for at Christmas, and I learned most of
+                  what I know on it.
                 </p>
                 <p>
-                  Small on purpose. You talk to the person who designs, builds,
-                  and maintains the thing.
+                  I wanted computer engineering, missed the application window,
+                  and landed in computer science without knowing what it was.
+                  I never quit anything academically, so I stayed. Five paying
+                  clients and two conference presentations later, I am glad the
+                  form closed when it did.
                 </p>
               </div>
               <Link
                 href="/about"
                 className="link-sweep mt-8 inline-block font-mono text-[13px] tracking-[0.08em] text-fg uppercase"
               >
-                About me
+                Read the whole story
               </Link>
             </Reveal>
           </div>

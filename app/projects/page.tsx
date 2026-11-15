@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Client builds, research, and hackathon and leadership work, filterable by category.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Work · pronelweb",
+    title: "Work · Vincent Pronel",
     description:
       "Client builds, research, and hackathon and leadership work, filterable by category.",
   },

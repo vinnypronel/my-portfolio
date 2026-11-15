@@ -6,12 +6,12 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with pronelweb: websites and booking platforms for businesses, research collaborations, or internships.",
+    "Get in touch with Vincent Pronel about new grad software roles, summer internships, research collaborations, or a site for your business.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact · pronelweb",
+    title: "Contact · Vincent Pronel",
     description:
-      "Start a project with pronelweb: websites and booking platforms for businesses, research collaborations, or internships.",
+      "Get in touch with Vincent Pronel about new grad software roles, summer internships, research collaborations, or a site for your business.",
   },
 };
 

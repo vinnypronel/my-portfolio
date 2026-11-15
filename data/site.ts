@@ -1,17 +1,27 @@
 /**
  * Sitewide constants. Everything marked PLACEHOLDER should be swapped
  * with real values before launch; nothing else references them directly.
+ *
+ * Positioning is candidate-first: Vincent is the brand, pronelweb is the
+ * freelance practice he runs. The primary visitor is a hiring manager, so
+ * the resume and the work lead, and client intake sits one level down.
  */
 export const site = {
   /** Personal brand, used for the wordmark, titles, and OG card */
-  brand: "pronelweb",
+  brand: "Vincent Pronel",
+  /** The freelance practice, referenced as a thing he built, not the site's name */
+  studio: "pronelweb",
   handle: "@pronelweb",
-  name: "Vinny",
+  name: "Vincent",
   fullName: "Vincent Pronel",
-  role: "Independent web developer",
-  tagline: "Websites and platforms that earn their keep.",
+  role: "Software engineer and researcher",
+  tagline: "Software engineer and researcher",
+  school: "Kean University",
+  graduation: "May 2027",
+  availability:
+    "Graduating May 2027, then a one-year MS. Open to summer 2027 internships and new grad software roles.",
   positioning:
-    "pronelweb is the independent web practice of Vincent Pronel: production websites and platforms for real businesses, backed by published HCI and data research.",
+    "Vincent Pronel is a computer science senior at Kean University who ships production software for paying clients and runs HCI and data research presented at GMiS and UR2PhD.",
   email: "vinnypronel050@gmail.com",
   location: "New Jersey",
   // Production domain. Registered but not pointed at the deployment yet:
@@ -24,10 +34,9 @@ export const site = {
     instagram: "https://www.instagram.com/pronelweb/",
   },
   /**
-   * Resume variations, each tailored to a track. The first is the default
-   * that the footer and nav link to. Files live in public/resume/; replace a
-   * PDF in place and every link follows. The `download` attribute on
-   * same-origin links forces a save instead of an in-tab preview.
+   * Resume variations. Software engineering is the default and the one the
+   * nav, hero, and footer link to; the other two stay reachable on /resume
+   * for roles that lean research or data.
    */
   resumes: [
     {

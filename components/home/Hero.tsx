@@ -26,15 +26,25 @@ export function Hero() {
         <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Reveal immediate delay={0.2} y={16}>
-              <p className="eyebrow text-fg-soft"><span className="text-fg">{site.fullName}</span>, Independent web developer, {site.location}</p>
+              <p className="eyebrow text-fg-soft">
+                <span className="text-fg">{site.fullName}</span>, CS senior at{" "}
+                {site.school}, {site.location}
+              </p>
             </Reveal>
             <RevealLines immediate delay={0.35} as="h1" className="display-xl mt-8 max-w-[11ch] font-semibold text-fg" lines={["I build, study,", "and ship software."]} />
+            <Reveal immediate delay={0.5} y={16}>
+              <p className="prose-measure mt-8 max-w-[46ch]">
+                Five production sites for paying clients, two research studies
+                presented at national conferences, and a one-person practice I
+                started from nothing. {site.availability}
+              </p>
+            </Reveal>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn btn-primary">
-                Start a project
-              </Link>
-              <Link href="/projects" className="btn btn-ghost">
+              <Link href="/projects" className="btn btn-primary">
                 See the work
+              </Link>
+              <Link href="/resume" className="btn btn-ghost">
+                Resume
               </Link>
             </div>
           </div>
