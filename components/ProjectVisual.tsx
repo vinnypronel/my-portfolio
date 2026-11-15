@@ -54,7 +54,7 @@ export function ProjectVisual({
         fill
         priority={priority}
         sizes={sizes}
-        className={`object-cover object-top ${className}`}
+        className={`${project.imageAspect ? "object-contain" : "object-cover object-top"} ${className}`}
       />
     );
   }

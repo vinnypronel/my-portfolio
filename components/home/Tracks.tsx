@@ -49,7 +49,7 @@ export function Tracks() {
               </div>
 
               <div className="flex items-start justify-between">
-                <span className="font-mono text-sm text-accent">{track.index}</span>
+                <span className="font-mono text-sm text-fg-faint">{track.index}</span>
                 <span
                   aria-hidden
                   className="font-mono text-xl text-fg-faint transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"

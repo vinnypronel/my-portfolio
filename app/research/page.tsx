@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { researchNarratives } from "@/data/research";
 import { ResearchFinding } from "@/components/ResearchFinding";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -53,7 +54,7 @@ export default function ResearchPage() {
                 <div className="lg:col-span-4">
                   <div className="flex flex-col gap-5 lg:sticky lg:top-28">
                     <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] tracking-[0.18em] text-fg-faint uppercase">
-                      <span className="text-accent">{String(n + 1).padStart(2, "0")}</span>
+                      <span className="text-fg-faint">{String(n + 1).padStart(2, "0")}</span>
                       <span>{study.program}</span>
                       {study.status === "in-progress" && <StatusBadge status="in-progress" />}
                     </div>
@@ -108,7 +109,7 @@ export default function ResearchPage() {
                       <ol className="mt-5 flex flex-col divide-y divide-line border-y border-line">
                         {study.methodology.map((step, i) => (
                           <li key={step} className="flex gap-6 py-4">
-                            <span className="shrink-0 font-mono text-xs text-accent">
+                            <span className="shrink-0 font-mono text-xs text-fg-faint">
                               {String(i + 1).padStart(2, "0")}
                             </span>
                             <p className="leading-relaxed text-fg-soft">{step}</p>
@@ -139,25 +140,25 @@ export default function ResearchPage() {
                   )}
 
                   {study.showChart && (
-                    <div>
-                      <p className="eyebrow">Visualization</p>
-                      {/* PLACEHOLDER: replace this block with the real Google Charts
-                          exports (bar + scatter) from the IUSE project. Drop the
-                          images in /public/research/ and swap in an <Image>. */}
-                      <div
-                        role="img"
-                        aria-label="Chart placeholder: the project's Google Charts bar and scatter outputs will appear here"
-                        className="relative mt-5 flex aspect-[16/7] items-end overflow-hidden rounded-[6px] border border-dashed border-line-strong bg-ink-900 p-6"
-                      >
-                        <div
-                          aria-hidden
-                          className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255_/_0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255_/_0.04)_1px,transparent_1px)] bg-[size:48px_48px]"
+                    <figure className="m-0">
+                      <p className="eyebrow">The poster</p>
+                      {/* The conference poster carries all four Google Charts
+                          figures, so it replaces the separate chart exports.
+                          Its own 4:3 ratio, not a crop: forcing it into a
+                          letterbox would cut the findings off. */}
+                      <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-ink-900">
+                        <Image
+                          src="/research/jobs-vs-wages-poster.jpg"
+                          alt="The Jobs vs. Wages research poster: a scatter plot of unemployment rate against median household income for all 52 states and territories with a weak negative trendline, two further scatter plots for poverty rate, a four-attribute correlation matrix, and the key findings listing r values of -0.3753, 0.8533, 0.7872 and -0.7366"
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          className="object-contain"
                         />
-                        <p className="relative font-mono text-[11px] tracking-[0.18em] text-fg-faint uppercase">
-                          Google Charts exports / pending
-                        </p>
                       </div>
-                    </div>
+                      <figcaption className="mt-3 font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase">
+                        Presented at the GMiS Research Posters Competition, Albuquerque
+                      </figcaption>
+                    </figure>
                   )}
 
                   {study.deliverables && (

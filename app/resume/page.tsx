@@ -29,7 +29,7 @@ const sections: { title: string; items: string[] }[] = [
     title: "Research",
     items: [
       "AI-Assisted Java Execution Visualizer · CRA UR2PhD-REU Fellowship, June 2026 to present. Competitively selected, $8,000 funded, 400 hours. Advisor Dr. Yan Ma.",
-      "Jobs vs. Wages · NSF IUSE Scholars Academy, May 2026 to present. Competitively selected, $1,400 funded. Advisor Dr. Pauline Wang. Presented at GMiS 2026, Albuquerque.",
+      "Jobs vs. Wages · NSF IUSE Scholars Academy, May 2026 to present. Competitively selected, $1,400 funded. Advisor Prof. Paolien Wang. Presented at GMiS 2026, Albuquerque.",
       "AI Debate Coach Evaluation · CRA UR2PhD, Feb to Apr 2026. Advisor Dr. Yan Ma. Presented at the UR2PhD Research Showcase, New Orleans.",
     ],
   },

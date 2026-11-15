@@ -30,7 +30,7 @@ const roles: { title: string; detail: string; completed?: string }[] = [
   },
   {
     title: "Researcher, IUSE Scholars Academy",
-    detail: "Data-driven economic research, advised by Prof. Pauline Wang",
+    detail: "Data-driven economic research, advised by Prof. Paolien Wang",
   },
   {
     title: "Lead Web Developer, Kean WiCyS",
@@ -62,6 +62,23 @@ const education = [
   {
     program: "CodePath TIP103",
     detail: "Advanced Technical Interview Prep, completed.",
+  },
+];
+
+/* Photos from the UR2PhD showcase in New Orleans. Square crops live in
+   /public/about/; swap a file in place and the tile follows. */
+const newOrleans = [
+  {
+    src: "/about/new-orleans-1.jpg",
+    alt: "Vincent Pronel standing beside the Debate Coach research poster at the UR2PhD showcase, the Mississippi river behind him",
+  },
+  {
+    src: "/about/new-orleans-2.jpg",
+    alt: "Vincent Pronel with Kiana Nunez and another presenter in front of their posters at the UR2PhD showcase",
+  },
+  {
+    src: "/about/new-orleans-3.jpg",
+    alt: "Canal Street in New Orleans at night, a streetcar passing lit hotel towers",
   },
 ];
 
@@ -305,7 +322,7 @@ export default function AboutPage() {
             <li key={role.title}>
               <Reveal delay={i * 0.05}>
                 <div className="grid gap-3 py-6 sm:grid-cols-12 sm:gap-8">
-                  <span className="font-mono text-xs text-accent sm:col-span-1">
+                  <span className="font-mono text-xs text-fg-faint sm:col-span-1">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p
@@ -365,21 +382,19 @@ export default function AboutPage() {
           <div className="lg:col-span-5">
             <Reveal delay={0.15}>
               <p className="eyebrow">The New Orleans showcase · UR2PhD</p>
-              {/* PLACEHOLDER: swap these three tiles for real photos from the
-                  New Orleans UR2PhD showcase trip. Drop them in
-                  /public/about/new-orleans-1.jpg (2, 3) and replace each div
-                  with an <Image> of the same dimensions. */}
               <div className="mt-5 grid grid-cols-3 gap-3">
-                {[1, 2, 3].map((n) => (
+                {newOrleans.map((photo) => (
                   <div
-                    key={n}
-                    role="img"
-                    aria-label={`New Orleans conference photo ${n}, coming soon`}
-                    className="flex aspect-square items-end rounded-[6px] border border-dashed border-line-strong bg-ink-900 p-3"
+                    key={photo.src}
+                    className="relative aspect-square overflow-hidden rounded-[6px] border border-line bg-ink-900"
                   >
-                    <span className="font-mono text-[10px] tracking-[0.14em] text-fg-faint uppercase">
-                      Photo 0{n}
-                    </span>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 1024px) 30vw, 12vw"
+                      className="object-cover"
+                    />
                   </div>
                 ))}
               </div>

@@ -82,7 +82,7 @@ export default async function ProjectDetailPage({
       <Reveal immediate delay={0.45} className="container-site mt-14">
         <div
           className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800 sm:aspect-[21/10]"
-          style={project.videoAspect ? { aspectRatio: project.videoAspect } : undefined}
+          style={project.videoAspect || project.imageAspect ? { aspectRatio: project.videoAspect ?? project.imageAspect } : undefined}
         >
           <ProjectVisual project={project} variant="hero" priority sizes="(max-width: 1440px) 100vw, 1440px" />
         </div>
@@ -142,7 +142,7 @@ export default async function ProjectDetailPage({
               <ul className="mt-6 flex flex-col divide-y divide-line border-y border-line">
                 {project.built.map((item, i) => (
                   <li key={item} className="flex gap-6 py-4 text-[1.0625rem] leading-relaxed text-fg-soft">
-                    <span className="shrink-0 font-mono text-xs text-accent">
+                    <span className="shrink-0 font-mono text-xs text-fg-faint">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {item}

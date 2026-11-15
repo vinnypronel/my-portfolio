@@ -29,8 +29,8 @@ export const researchNarratives: ResearchNarrative[] = [
     id: "jobs-vs-wages",
     program: "IUSE Scholars Academy",
     title: "Jobs vs. Wages",
-    advisor: "Faculty advisor: Prof. Pauline Wang",
-    timeframe: "2025–26 academic year",
+    advisor: "Faculty advisor: Prof. Paolien Wang",
+    timeframe: "2025-26 academic year",
     question:
       "Does having a job guarantee a living wage? If employment alone doesn't predict income, what actually does?",
     dataset:
@@ -72,7 +72,7 @@ export const researchNarratives: ResearchNarrative[] = [
     title: "Debate Coach",
     advisor: "Faculty mentor: Dr. Yan Ma",
     team: "Team: Kiana Nunez, Matthew Ngoy · Grad mentor: Karina Ponze",
-    timeframe: "2025–26 academic year",
+    timeframe: "2025-26 academic year",
     question:
       "How do different AI coaching configurations affect the quality, and the risks, of the argumentation advice they give?",
     methodology: [

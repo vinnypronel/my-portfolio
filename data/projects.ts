@@ -30,6 +30,8 @@ export interface Project {
    */
   image?: string;
   imageAlt?: string;
+  /** Preserve the complete screenshot in cards, home rows, and case-study heroes. */
+  imageAspect?: string;
   /**
    * Optional silent walkthrough clip (see scripts/process-videos.ps1). When set,
    * cards and the case-study hero loop it in view instead of the still.
@@ -52,8 +54,8 @@ export const projects: Project[] = [
     oneLiner:
       "Does having a job guarantee a living wage? A 52-state economic analysis built on MySQL, PHP, and Google Charts.",
     category: "research",
-    timeframe: "IUSE Scholars Academy · 2025–26 academic year",
-    role: "Solo researcher, advised by Prof. Pauline Wang",
+    timeframe: "IUSE Scholars Academy · 2025-26 academic year",
+    role: "Solo researcher, advised by Prof. Paolien Wang",
     stack: ["MySQL", "SQL", "PHP", "Google Charts"],
     problem:
       "Employment rates are treated as a proxy for economic health, but do jobs alone actually predict income? This project tested that assumption across all 52 U.S. states and territories.",
@@ -86,7 +88,7 @@ export const projects: Project[] = [
       "How do different AI coaching configurations shape argumentation? A within-subjects HCI study that uncovered a 100% citation fabrication rate.",
     category: "research",
     featured: true,
-    timeframe: "CRA UR2PhD · 2025–26 academic year",
+    timeframe: "CRA UR2PhD · 2025-26 academic year",
     role: "Team researcher",
     team: "With Kiana Nunez and Matthew Ngoy · faculty mentor Dr. Yan Ma · grad mentor Karina Ponze",
     stack: ["GPT-4o-mini", "HCI study design", "Within-subjects methodology"],
@@ -104,6 +106,9 @@ export const projects: Project[] = [
     links: [
       // PLACEHOLDER: add a GitHub repo or paper/poster link here when shareable.
     ],
+    image: "/projects/debate-coach.jpg",
+    imageAlt:
+      "The Debate Coach research poster on its easel at the UR2PhD showcase in New Orleans, the Mississippi river through the window behind it",
     researchAnchor: "/research#debate-coach",
   },
   {
@@ -129,7 +134,8 @@ export const projects: Project[] = [
       "In progress: the pilot study is running, and results will be published here once the data is in",
     ],
     links: [],
-    image: "/projects/java-execution-visualizer.png",
+    image: "/projects/java-execution-visualizer-hero.png",
+    imageAspect: "1917 / 1078",
     imageAlt: "Java Execution Visualizer showing code, stack, object memory, and reference arrows",
     researchAnchor: "/research#summer-visualization",
   },
@@ -162,7 +168,8 @@ export const projects: Project[] = [
       { label: "Visit the live site", href: "https://daysicecream.com" },
       // PLACEHOLDER: add a GitHub repo link here if you make the code public.
     ],
-    image: "/projects/days-ice-cream.jpg",
+    image: "/projects/days-ice-cream-hero.png",
+    imageAspect: "1917 / 1078",
     imageAlt: "Day's Ice Cream homepage: the hero with the shop logo over a counter of cones",
   },
   {
@@ -219,8 +226,9 @@ export const projects: Project[] = [
     ],
     outcome: ["Live in production at tedishairstudio.com"],
     links: [{ label: "Visit the live site", href: "https://tedishairstudio.com" }],
-    image: "/projects/tedis-hair-studio.jpg",
-    imageAlt: "Tedi's Hair Studio rebuild mockups",
+    image: "/projects/tedis-hair-studio-hero.png",
+    imageAspect: "1917 / 1078",
+    imageAlt: "Tedi's Hair Studio homepage: Personal private cuts over the Matawan studio interior, with a Book Now button",
   },
   {
     slug: "aio-training",
@@ -247,12 +255,9 @@ export const projects: Project[] = [
       "The business runs its own bookings and payments end to end, with no developer in the loop",
     ],
     links: [{ label: "Visit the live site", href: "https://trainingaio.com" }],
-    image: "/projects/aio-training.jpg",
+    image: "/projects/aio-training-hero.png",
+    imageAspect: "1917 / 1078",
     imageAlt: "AIO Training homepage: Build Your Athlete's Next Level over a batting cage",
-    video: "/video/project-aio.mp4",
-    videoSmall: "/video/project-aio-sm.mp4",
-    videoPoster: "/video/project-aio.webp",
-    videoAspect: "1280 / 572",
   },
 
   {
@@ -279,11 +284,9 @@ export const projects: Project[] = [
       "First client won by cold outreach rather than a personal connection",
     ],
     links: [{ label: "Visit the live site", href: "https://deafsharkcoffee.com" }],
-    imageAlt: "Deaf Shark Coffee homepage: Coffee from El Salvador, Roasted in Union, beside the beverages carousel",
-    video: "/video/project-deafshark.mp4",
-    videoSmall: "/video/project-deafshark-sm.mp4",
-    videoPoster: "/video/project-deafshark.webp",
-    videoAspect: "1280 / 576",
+    image: "/projects/deaf-shark-coffee-hero.png",
+    imageAspect: "1917 / 1078",
+    imageAlt: "Deaf Shark Coffee homepage: Coffee from El Salvador, Roasted in Union, beside the Chicken Pesto sandwich carousel",
   },
 
   // ── Hackathons & Leadership ─────────────────────────────────
@@ -349,6 +352,7 @@ export const projects: Project[] = [
     oneLiner:
       "The official Kean University WiCyS chapter site: events, a semester photo gallery, a resource hub, and a content editor the e-board runs without code.",
     category: "leadership",
+    featured: true,
     timeframe: "Jan 2026 to present",
     role: "Lead Web Developer, WiCyS Kean e-board",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Keystatic", "Neon Postgres", "Vercel"],
@@ -367,7 +371,8 @@ export const projects: Project[] = [
       "Maintained continuously since January 2026",
     ],
     links: [{ label: "Visit the live site", href: "https://wicyskean.me" }],
-    image: "/projects/wicys-kean.png",
+    image: "/projects/wicys-kean-hero.png",
+    imageAspect: "1917 / 1078",
     imageAlt: "WiCyS Kean University chapter homepage with the Kean University campus hero",
   },
 ];
@@ -387,8 +392,8 @@ export function getAdjacentProjects(slug: string): {
   };
 }
 
-/** Home page order: client work leads, the strongest research study closes. */
-const featuredOrder = ["deaf-shark-coffee", "aio-training", "days-ice-cream", "summer-data-code-visualization", "debate-coach"];
+/** Home page order: client work, campus leadership, then research. */
+const featuredOrder = ["deaf-shark-coffee", "aio-training", "days-ice-cream", "wicys-kean-website", "summer-data-code-visualization", "debate-coach"];
 export const featuredProjects = featuredOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is Project => Boolean(p));

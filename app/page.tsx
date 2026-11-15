@@ -61,12 +61,7 @@ export default function HomePage() {
 
       {/* Process, scroll-bound */}
       <div className="mt-28 sm:mt-40">
-        <ScrubVideo
-          src="/video/process-scrub.mp4"
-          poster="/video/process-scrub.webp"
-          eyebrow="How a project runs"
-          steps={processSteps}
-        />
+        <ScrubVideo eyebrow="How I build" steps={processSteps} />
       </div>
 
       {/* Tracks */}
