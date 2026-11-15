@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectsExplorer, type Filter } from "@/components/ProjectsExplorer";
+import { ProjectsExplorer } from "@/components/ProjectsExplorer";
 import { Reveal, RevealLines } from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -11,19 +11,15 @@ export const metadata: Metadata = {
     title: "Work · Vincent Pronel",
     description:
       "Client builds, research, and hackathon and leadership work, filterable by category.",
+    images: ["/opengraph-image"],
   },
 };
 
-const validFilters: Filter[] = ["all", "research", "freelance", "leadership"];
-
-export default async function ProjectsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ cat?: string }>;
-}) {
-  const { cat } = await searchParams;
-  const initialFilter: Filter = validFilters.includes(cat as Filter) ? (cat as Filter) : "all";
-
+/* The ?cat= filter is handled entirely inside ProjectsExplorer. Reading it
+   from a server `searchParams` prop forced this route to render on demand,
+   and reading it with useSearchParams would have forced a Suspense boundary
+   that drops the grid out of the prerendered HTML. */
+export default function ProjectsPage() {
   return (
     <div className="container-site pt-36 pb-8 sm:pt-44">
       <Reveal immediate>
@@ -44,7 +40,7 @@ export default async function ProjectsPage({
       </Reveal>
 
       <div className="mt-16">
-        <ProjectsExplorer initialFilter={initialFilter} />
+        <ProjectsExplorer />
       </div>
     </div>
   );

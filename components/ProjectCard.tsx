@@ -6,7 +6,7 @@ import { ProjectVisual } from "./ProjectVisual";
 
 /**
  * Work-index card: visual in a dark frame, then title, one-liner, and a mono
- * stack line. Hover scales the visual and sweeps a cyan hairline.
+ * stack line. Hover scales the visual and sweeps an accent hairline.
  */
 export function ProjectCard({ project }: { project: Project }) {
   return (

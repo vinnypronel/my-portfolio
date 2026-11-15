@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     title: "Resume · Vincent Pronel",
     description:
       "Resume for Vincent Pronel in three versions: software engineering, AI and ML, and data. Download the PDF.",
+    images: ["/opengraph-image"],
   },
 };
 

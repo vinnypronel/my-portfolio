@@ -87,7 +87,7 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="message" className="eyebrow">
-          Project
+          Message
         </label>
         <textarea
           id="message"
@@ -95,7 +95,7 @@ export function ContactForm() {
           required
           rows={5}
           className="field resize-y"
-          placeholder="What are you building, and what does it need to do for the business?"
+          placeholder="A role, a research collaboration, or a site for your business. Whichever it is, tell me what you need."
         />
       </div>
 

@@ -28,14 +28,18 @@ export function ProjectVisual({
   className?: string;
 }) {
   if (project.video && project.videoPoster) {
-    const src = variant === "card" && project.videoSmall ? project.videoSmall : project.video;
+    // Encode choice follows `priority`, not `variant`. Only the real hero on
+    // a case-study page is wide enough to justify the 1280px file; the home
+    // rows render at ~58vw and were pulling 2.7MB of full encodes for it.
+    const isFullBleedHero = variant === "hero" && priority;
+    const src = !isFullBleedHero && project.videoSmall ? project.videoSmall : project.video;
     return (
       <AmbientVideo
         src={src}
         poster={project.videoPoster}
         // Home case-study rows are not above-the-fold heroes. Keep both
         // walkthroughs lazy so they do not decode together on page load.
-        eager={variant === "hero" && priority}
+        eager={isFullBleedHero}
         className={`absolute inset-0 ${variant === "card" ? "bg-ink-900" : ""} ${className}`}
         videoClassName={`h-full w-full ${variant === "card" ? "object-contain" : "object-cover object-top"}`}
       />
@@ -63,7 +67,7 @@ export function ProjectVisual({
     >
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgb(0_229_255_/_0.10),transparent_55%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgb(216_162_74_/_0.10),transparent_55%)]"
       />
       <div
         aria-hidden

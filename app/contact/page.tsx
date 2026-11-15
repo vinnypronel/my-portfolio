@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     title: "Contact · Vincent Pronel",
     description:
       "Get in touch with Vincent Pronel about new grad software roles, summer internships, research collaborations, or a site for your business.",
+    images: ["/opengraph-image"],
   },
 };
 

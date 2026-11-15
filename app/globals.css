@@ -3,7 +3,7 @@
 /*
    Design tokens: the whole visual system lives here.
    Base: near-black surfaces, cool grey text (dark studio layer)
-   Signature accent: electric cyan #00E5FF, used on interactive states only
+   Signature accent: amber #d8a24a, used on interactive states only
    Type: Geist Sans (display + body), Geist Mono (labels, eyebrows, stacks)
 */
 @theme {

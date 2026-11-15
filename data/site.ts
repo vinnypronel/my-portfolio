@@ -66,13 +66,4 @@ export const site = {
   ],
   resumePath: "/resume/Vincent-Pronel-Software-Engineering.pdf",
   resumeDownloadName: "Vincent-Pronel-Software-Engineering.pdf",
-  /** Names shown in the hero marquee. All real clients or orgs. */
-  clients: [
-    "Day's Ice Cream",
-    "AIO Training",
-    "Adzio",
-    "Tedi's Hair Studio",
-    "WiCyS Kean",
-    "Kean University",
-  ],
 } as const;

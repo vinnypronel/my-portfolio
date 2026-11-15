@@ -4,6 +4,10 @@ import { site } from "@/data/site";
 /**
  * Sitewide Open Graph image, generated at the edge, so links shared on
  * LinkedIn/Discord/iMessage get a branded card with zero extra config.
+ *
+ * Candidate-first: this card is the single most-seen thing on the site when
+ * a link goes out, so it says who he is and what he is looking for, not what
+ * the studio sells.
  */
 export const runtime = "edge";
 export const alt = `${site.brand} · ${site.tagline}`;
@@ -25,21 +29,31 @@ export default function OpenGraphImage() {
           color: "#f2f2f5",
           fontFamily: "Helvetica, Arial, sans-serif",
           backgroundImage:
-            "radial-gradient(ellipse at 80% 20%, rgba(0,229,255,0.16), transparent 55%)",
+            "radial-gradient(ellipse at 80% 20%, rgba(216,162,74,0.16), transparent 55%)",
         }}
       >
         <div style={{ display: "flex", fontSize: 28, letterSpacing: 2 }}>
           {site.brand}
-          <span style={{ color: "#00e5ff" }}>.</span>
+          <span style={{ color: "#d8a24a" }}>.</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4, lineHeight: 0.98, display: "flex", flexDirection: "column" }}>
-            <span>Websites that sell.</span>
-            <span>Platforms that run themselves.</span>
+          <div
+            style={{
+              fontSize: 88,
+              fontWeight: 700,
+              letterSpacing: -4,
+              lineHeight: 0.98,
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <span>I build, study,</span>
+            <span>and ship software.</span>
           </div>
           <div style={{ fontSize: 28, color: "rgba(242,242,245,0.6)", maxWidth: 900 }}>
-            Production Next.js sites and booking platforms for real businesses.
+            Five production sites for paying clients, two studies presented at
+            national conferences.
           </div>
         </div>
 
@@ -52,7 +66,9 @@ export default function OpenGraphImage() {
             color: "rgba(242,242,245,0.45)",
           }}
         >
-          <div>INDEPENDENT WEB DEVELOPER · NEW JERSEY</div>
+          <div>
+            CS SENIOR · {site.school.toUpperCase()} · {site.location.toUpperCase()}
+          </div>
           <div>{site.url.replace("https://", "")}</div>
         </div>
       </div>

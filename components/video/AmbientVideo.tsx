@@ -119,7 +119,11 @@ export function AmbientVideo({
         <motion.video
           ref={videoRef}
           src={canLoad ? src : undefined}
-          poster={poster}
+          // Gate the poster too. A `poster` attribute is fetched eagerly even
+          // with preload="none", so leaving it set pulled every poster on the
+          // page at load, footer and tracks included. Nothing is visible this
+          // far outside the viewport, so there is nothing to lose by waiting.
+          poster={canLoad ? poster : undefined}
           muted
           loop
           playsInline

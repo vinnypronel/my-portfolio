@@ -170,7 +170,10 @@ export function ScrubVideo({
             <div
               key={s.index}
               data-step
-              className="absolute inset-x-0 top-0 max-w-3xl"
+              // `scrub-step` is the no-JS hook (see the <noscript> rule in
+              // app/layout.tsx). GSAP reveals steps 2 and 3 on scrub, so
+              // without JS they would stay hidden and the copy is lost.
+              className="scrub-step absolute inset-x-0 top-0 max-w-3xl"
               style={i > 0 ? { opacity: 0, visibility: "hidden" } : undefined}
             >
               <p className="font-mono text-sm text-accent">{s.index}</p>

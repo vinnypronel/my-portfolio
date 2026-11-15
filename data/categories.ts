@@ -2,7 +2,7 @@ export type Category = "research" | "freelance" | "leadership";
 
 /**
  * The three work categories. On the dark system a category is carried by
- * its label alone (mono, tracked caps), never by a color: the single cyan
+ * its label alone (mono, tracked caps), never by a color: the single accent
  * accent is reserved for interactive states.
  */
 export interface CategoryMeta {

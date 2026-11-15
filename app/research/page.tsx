@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     title: "Research · Vincent Pronel",
     description:
       "A 52-state economic analysis and an AI debate-coaching study that uncovered a 100% citation fabrication rate.",
+    images: ["/opengraph-image"],
   },
 };
 

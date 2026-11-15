@@ -219,7 +219,7 @@ export const projects: Project[] = [
     ],
     outcome: ["Live in production at tedishairstudio.com"],
     links: [{ label: "Visit the live site", href: "https://tedishairstudio.com" }],
-    image: "/projects/tedis-hair-studio.png",
+    image: "/projects/tedis-hair-studio.jpg",
     imageAlt: "Tedi's Hair Studio rebuild mockups",
   },
   {

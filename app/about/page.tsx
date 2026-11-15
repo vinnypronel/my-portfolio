@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: "About Vincent · Vincent Pronel",
     description:
       "First generation, no one to shadow. How a $250 Christmas build turned into five paying clients and two conference presentations.",
+    images: ["/opengraph-image"],
   },
 };
 

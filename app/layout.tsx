@@ -45,8 +45,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
-        {/* The hero poster is the LCP candidate on the home page */}
-        <link rel="preload" as="image" href="/video/hero-topo.webp" />
+        {/* Framer writes opacity:0 into the SSR markup for every scroll
+            reveal, so with JS off the whole page below the fold is blank.
+            This forces them visible; !important beats the inline style. */}
+        <noscript>
+          <style>{`.reveal-anim{opacity:1!important;transform:none!important}.scrub-step{position:static!important;opacity:1!important;visibility:visible!important;margin-bottom:3rem}`}</style>
+        </noscript>
       </head>
       <body>
         <MotionProvider>

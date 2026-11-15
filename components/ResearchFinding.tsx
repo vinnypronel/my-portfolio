@@ -2,7 +2,7 @@ import type { ResearchFindingData } from "@/data/research";
 
 /**
  * Highlighted callout for key research stats.
- * Default: bordered panel. Emphasis: giant numeral on a faint cyan field,
+ * Default: bordered panel. Emphasis: giant numeral on a faint accent field,
  * reserved for headline findings (r = 0.7872, the 100% fabrication rate).
  */
 export function ResearchFinding({ finding }: { finding: ResearchFindingData }) {

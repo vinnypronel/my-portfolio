@@ -41,7 +41,10 @@ export function Reveal({
 
   return (
     <motion.div
-      className={className}
+      // `reveal-anim` is the hook the <noscript> rule in app/layout.tsx uses
+      // to force these visible. Framer renders opacity:0 into the SSR markup,
+      // so without it the whole page below the fold is blank with JS off.
+      className={`reveal-anim ${className ?? ""}`}
       initial={{ opacity: 0, y: reduce ? 0 : y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
@@ -111,7 +114,7 @@ export function RevealLines({
           viewport={{ once: true, margin: "-60px" }}
         >
           <motion.span
-            className="block"
+            className="reveal-anim block"
             variants={variants}
             transition={{ duration: 1, delay: delay + i * 0.09, ease }}
           >

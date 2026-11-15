@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { getLenis } from "@/lib/lenis";
 import { SocialLinks } from "./SocialLinks";
@@ -41,6 +41,8 @@ export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -54,7 +56,7 @@ export function Nav() {
     setOpen(false);
   }, [pathname]);
 
-  // Scroll lock + Escape while open
+  // Scroll lock, Escape, and focus handling while open
   useEffect(() => {
     if (!open) return;
     const prevBody = document.body.style.overflow;
@@ -62,6 +64,13 @@ export function Nav() {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     getLenis()?.stop();
+
+    // Move focus into the menu, and remember where to put it back. Without
+    // this a keyboard or screen reader user opens the menu and stays parked
+    // on the button behind it.
+    const returnTo = document.activeElement as HTMLElement | null;
+    const first = menuRef.current?.querySelector<HTMLElement>("a[href]");
+    first?.focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -72,6 +81,11 @@ export function Nav() {
       document.documentElement.style.overflow = prevHtml;
       getLenis()?.start();
       window.removeEventListener("keydown", onKey);
+      // Only pull focus back if it is still inside the menu; a click on a
+      // link has already moved it on to the new page.
+      if (menuRef.current?.contains(document.activeElement)) {
+        (returnTo ?? buttonRef.current)?.focus();
+      }
     };
   }, [open]);
 
@@ -120,6 +134,7 @@ export function Nav() {
 
           {/* Three-bar hamburger that morphs into an X */}
           <button
+            ref={buttonRef}
             type="button"
             className="flex size-11 items-center justify-center md:hidden"
             aria-expanded={open}
@@ -153,6 +168,7 @@ export function Nav() {
 
       {/* Full-screen takeover, always mounted, under the header */}
       <div
+        ref={menuRef}
         id="site-menu"
         className={`nav-takeover md:hidden ${open ? "open" : ""}`}
         aria-hidden={!open}

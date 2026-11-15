@@ -24,7 +24,11 @@ export async function generateMetadata({
     title: project.title,
     description: project.oneLiner,
     alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: { title: `${project.title} · ${site.brand}`, description: project.oneLiner },
+    openGraph: {
+      title: `${project.title} · ${site.brand}`,
+      description: project.oneLiner,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
