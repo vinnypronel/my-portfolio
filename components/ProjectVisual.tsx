@@ -33,7 +33,9 @@ export function ProjectVisual({
       <AmbientVideo
         src={src}
         poster={project.videoPoster}
-        eager={variant === "hero"}
+        // Home case-study rows are not above-the-fold heroes. Keep both
+        // walkthroughs lazy so they do not decode together on page load.
+        eager={variant === "hero" && priority}
         className={`absolute inset-0 ${variant === "card" ? "bg-ink-900" : ""} ${className}`}
         videoClassName={`h-full w-full ${variant === "card" ? "object-contain" : "object-cover object-top"}`}
       />

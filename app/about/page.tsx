@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "About Vincent",
   description:
     "About Vincent Pronel, an independent web developer and researcher in New Jersey.",
+  alternates: { canonical: "/about" },
   openGraph: {
     title: "About Vincent · pronelweb",
     description:

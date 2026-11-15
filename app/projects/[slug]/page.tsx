@@ -22,6 +22,7 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.oneLiner,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: { title: `${project.title} · pronelweb`, description: project.oneLiner },
   };
 }

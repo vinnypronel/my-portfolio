@@ -25,9 +25,9 @@
   --color-line-strong: rgb(255 255 255 / 0.16);
 
   /* Signature accent */
-  --color-accent: #00e5ff;
-  --color-accent-dim: #00b8cc;
-  --color-accent-deep: #007a88;
+  --color-accent: #d8a24a;
+  --color-accent-dim: #b98536;
+  --color-accent-deep: #805b25;
 
   /* Back-compat aliases used by a few shared components */
   --color-cream: #f2f2f5;
@@ -295,11 +295,11 @@ main.rise {
 }
 html[data-route="out"] main {
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition: opacity 0.12s ease;
 }
 html[data-route="in"] main {
   opacity: 1;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .route-line {
   opacity: 0;
@@ -308,14 +308,14 @@ html[data-route="in"] main {
 .route-line-enter {
   opacity: 1;
   transform: scaleX(0.8);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .route-line-exit {
   opacity: 0;
   transform: scaleX(1);
   transition:
-    transform 0.18s ease-out,
-    opacity 0.22s ease 0.18s;
+    transform 0.14s ease-out,
+    opacity 0.16s ease 0.06s;
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-route] main {

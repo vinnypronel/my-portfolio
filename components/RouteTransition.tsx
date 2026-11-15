@@ -5,15 +5,15 @@ import { useEffect, useRef, useState } from "react";
 
 type Phase = "hidden" | "enter" | "exit";
 
-const COVER_MS = 180;
-const EXIT_MS = 420;
+// Navigate almost immediately; the top rule shows progress without blocking.
+const COVER_MS = 35;
+const EXIT_MS = 260;
 const FAILSAFE_MS = 4000;
 
 /**
  * Route fade transition. On an eligible internal link click the current
- * <main> fades up and out over 180ms while a thin accent line grows across
- * the top; navigation starts after the cover; the new page rises into place
- * over 420ms and the line completes and fades. Header and footer stay put.
+ * <main> fades quickly while a thin accent line grows across the top;
+ * navigation starts almost immediately and the new page settles in smoothly.
  *
  * Never intercepts: prevented events, modified or non-left clicks, reduced
  * motion, links without href, non-_self targets, downloads, hash / mailto /

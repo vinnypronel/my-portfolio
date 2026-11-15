@@ -95,8 +95,9 @@ export default function HomePage() {
                   {site.brand} is run by {site.fullName}, a developer and
                   researcher in New Jersey. Client work ships from here: ice
                   cream shops, salons, training gyms, and growing businesses
-                  them. Research happens here too, with findings presented at
-                  GMiS and the UR2PhD showcase in New Orleans.
+                  that need a site to actually earn its keep. Research happens
+                  here too, with findings presented at GMiS and the UR2PhD
+                  showcase in New Orleans.
                 </p>
                 <p>
                   Small on purpose. You talk to the person who designs, builds,

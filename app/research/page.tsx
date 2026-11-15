@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Research",
   description:
     "Data-driven and HCI research: a 52-state economic analysis and an AI debate-coaching study that uncovered a 100% citation fabrication rate.",
+  alternates: { canonical: "/research" },
   openGraph: {
     title: "Research · pronelweb",
     description:

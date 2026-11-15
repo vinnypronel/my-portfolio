@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Start a project with pronelweb: websites and booking platforms for businesses, research collaborations, or internships.",
+  alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact · pronelweb",
     description:

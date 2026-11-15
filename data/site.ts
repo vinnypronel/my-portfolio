@@ -14,9 +14,10 @@ export const site = {
     "pronelweb is the independent web practice of Vincent Pronel: production websites and platforms for real businesses, backed by published HCI and data research.",
   email: "vinnypronel050@gmail.com",
   location: "New Jersey",
-  // PLACEHOLDER: replace with your real production domain once deployed
-  // (used for canonical URLs, sitemap, and Open Graph).
-  url: "https://vinny-portfolio.vercel.app",
+  // Production domain. Registered but not pointed at the deployment yet:
+  // add it in the Vercel project's Domains tab, or canonical URLs, the
+  // sitemap, and Open Graph cards will all point at a host that 404s.
+  url: "https://pronelweb.tech",
   socials: {
     github: "https://github.com/vinnypronel",
     linkedin: "https://www.linkedin.com/in/vincent-pronel/",

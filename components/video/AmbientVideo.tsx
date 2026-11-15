@@ -9,8 +9,7 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
  *
  * Built for instant starts with no wasted bytes:
  *  - nothing downloads until the element is within `margin` px of the
- *    viewport; at that point `src` is attached with preload="auto", so the
- *    first seconds are already buffered by the time the clip scrolls into view
+ *    viewport; nearby clips load metadata first, then buffer once visible
  *  - playback starts on entering the viewport and pauses on leaving, so an
  *    off-screen clip never decodes
  *  - `eager` (case-study heroes) attaches the source on mount
@@ -74,10 +73,25 @@ export function AmbientVideo({
     };
 
     check();
-    window.addEventListener("scroll", check, { passive: true });
+    // Keep loading ahead of the viewport, but only play while the element is
+    // genuinely visible. Using the same root margin for both caused multiple
+    // previews to decode and stutter together during scrolling.
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setCanLoad(true);
+      },
+      { rootMargin: `${margin}px 0px` },
+    );
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    preloadObserver.observe(el);
+    visibilityObserver.observe(el);
     window.addEventListener("resize", check);
     return () => {
-      window.removeEventListener("scroll", check);
+      preloadObserver.disconnect();
+      visibilityObserver.disconnect();
       window.removeEventListener("resize", check);
     };
   }, [reduce, margin]);
@@ -111,7 +125,7 @@ export function AmbientVideo({
           playsInline
           disablePictureInPicture
           disableRemotePlayback
-          preload={canLoad ? "auto" : "none"}
+          preload={canLoad ? (inView ? "auto" : "metadata") : "none"}
           tabIndex={-1}
           className={videoClassName}
           style={parallax ? { y } : undefined}

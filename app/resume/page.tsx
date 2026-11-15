@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Resume",
   description:
     "Resume for Vincent Pronel in three versions: software engineering, AI and ML, and data. Download the PDF.",
+  alternates: { canonical: "/resume" },
   openGraph: {
     title: "Resume · pronelweb",
     description:

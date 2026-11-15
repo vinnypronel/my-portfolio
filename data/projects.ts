@@ -75,6 +75,8 @@ export const projects: Project[] = [
       // PLACEHOLDER: add a GitHub repo link here if/when you make one public, e.g.
       // { label: "View code on GitHub", href: "https://github.com/YOUR-GITHUB-USERNAME/jobs-vs-wages" },
     ],
+    image: "/projects/jobs-vs-wages.png",
+    imageAlt: "Jobs vs. Wages scatter plot comparing unemployment rate and median household income",
     researchAnchor: "/research#jobs-vs-wages",
   },
   {
@@ -110,6 +112,7 @@ export const projects: Project[] = [
     oneLiner:
       "An AI-assisted interactive Java execution visualizer for undergraduate CS education, with a live stack and heap renderer.",
     category: "research",
+    featured: true,
     status: "in-progress",
     timeframe: "CRA UR2PhD-REU · June 2026 to present",
     role: "Undergraduate Research Fellow, advised by Dr. Yan Ma",
@@ -126,6 +129,8 @@ export const projects: Project[] = [
       "In progress: the pilot study is running, and results will be published here once the data is in",
     ],
     links: [],
+    image: "/projects/java-execution-visualizer.png",
+    imageAlt: "Java Execution Visualizer showing code, stack, object memory, and reference arrows",
     researchAnchor: "/research#summer-visualization",
   },
 
@@ -214,6 +219,7 @@ export const projects: Project[] = [
     ],
     outcome: ["Live in production at tedishairstudio.com"],
     links: [{ label: "Visit the live site", href: "https://tedishairstudio.com" }],
+    image: "/projects/tedis-hair-studio.png",
     imageAlt: "Tedi's Hair Studio rebuild mockups",
   },
   {
@@ -252,28 +258,27 @@ export const projects: Project[] = [
   {
     slug: "deaf-shark-coffee",
     title: "Deaf Shark Coffee",
-    // PLACEHOLDER: every copy field below is a stub written from the walkthrough
-    // clip alone. Replace the one-liner, timeframe, role, stack, problem, built,
-    // outcome, and links with the real project details.
     oneLiner:
-      "PLACEHOLDER: an ordering-ready site for a coffee roaster, with a menu carousel and online ordering. Replace with the real one-liner.",
+      "A custom ordering and account system for a Union NJ coffee roaster, cold-pitched in person and now past 100 users and $1,500 in orders.",
     category: "freelance",
     featured: true,
-    status: "in-progress",
-    timeframe: "PLACEHOLDER timeframe",
+    timeframe: "Aug to Sep 2026",
     client: "Deaf Shark Coffee, Union NJ",
     role: "Freelance designer & developer (solo)",
     stack: ["Next.js", "Tailwind CSS"],
     problem:
-      "PLACEHOLDER: describe what the business needed from the site and what it had before.",
+      "A roaster with a storefront and no way to take an order online. This was the first client I walked into cold, with no introduction and no connection: I explained what a custom ordering and account system would do for the shop, and they let me build it.",
     built: [
-      "PLACEHOLDER: hero, menu carousel with add-to-order, story, events, visit, and apply pages (seen in the walkthrough)",
-      "PLACEHOLDER: online ordering flow",
+      "A custom online ordering flow, from the menu carousel through add-to-order and checkout",
+      "An account creation and sign-in system so regulars keep their details and order history",
+      "Hero, menu, story, events, visit, and apply pages across the full site",
     ],
-    outcome: ["PLACEHOLDER: outcome once the site is live"],
-    links: [
-      // PLACEHOLDER: add the live URL once the site is announced.
+    outcome: [
+      "Over 100 users registered since launch",
+      "Over $1,500 in revenue generated for the business through the site",
+      "First client won by cold outreach rather than a personal connection",
     ],
+    links: [{ label: "Visit the live site", href: "https://deafsharkcoffee.com" }],
     imageAlt: "Deaf Shark Coffee homepage: Coffee from El Salvador, Roasted in Union, beside the beverages carousel",
     video: "/video/project-deafshark.mp4",
     videoSmall: "/video/project-deafshark-sm.mp4",
@@ -362,6 +367,8 @@ export const projects: Project[] = [
       "Maintained continuously since January 2026",
     ],
     links: [{ label: "Visit the live site", href: "https://wicyskean.me" }],
+    image: "/projects/wicys-kean.png",
+    imageAlt: "WiCyS Kean University chapter homepage with the Kean University campus hero",
   },
 ];
 
@@ -381,7 +388,7 @@ export function getAdjacentProjects(slug: string): {
 }
 
 /** Home page order: client work leads, the strongest research study closes. */
-const featuredOrder = ["deaf-shark-coffee", "aio-training", "days-ice-cream", "debate-coach"];
+const featuredOrder = ["deaf-shark-coffee", "aio-training", "days-ice-cream", "summer-data-code-visualization", "debate-coach"];
 export const featuredProjects = featuredOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is Project => Boolean(p));

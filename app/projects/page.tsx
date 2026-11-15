@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Work",
   description:
     "Client builds, research, and hackathon and leadership work, filterable by category.",
+  alternates: { canonical: "/projects" },
   openGraph: {
     title: "Work · pronelweb",
     description:

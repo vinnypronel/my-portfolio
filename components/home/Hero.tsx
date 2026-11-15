@@ -21,17 +21,14 @@ export function Hero() {
     <section ref={ref} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void">
       <motion.div
         style={{ y: copyY }}
-        className="container-site flex flex-1 items-center py-32 sm:py-40"
+        className="container-site flex flex-1 items-start py-20 sm:py-24"
       >
         <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Reveal immediate delay={0.2} y={16}>
-              <p className="eyebrow flex flex-wrap items-center gap-3 text-fg-soft"><span className="text-fg">{site.handle}</span><span aria-hidden className="h-px w-6 bg-line-strong" /><span>Independent web developer</span><span aria-hidden className="h-px w-6 bg-line-strong" /><span>{site.location}</span></p>
+              <p className="eyebrow text-fg-soft"><span className="text-fg">{site.fullName}</span>, Independent web developer, {site.location}</p>
             </Reveal>
-            <RevealLines immediate delay={0.35} as="h1" className="display-xl mt-8 max-w-[11ch] font-semibold text-fg" lines={["Websites that", "work hard."]} />
-            <p className="prose-measure">
-              I&rsquo;m {site.fullName}, an independent web developer building thoughtful, high-performing websites and platforms for people with something worth putting online.
-            </p>
+            <RevealLines immediate delay={0.35} as="h1" className="display-xl mt-8 max-w-[11ch] font-semibold text-fg" lines={["I build, study,", "and ship software."]} />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-primary">
                 Start a project
@@ -41,7 +38,7 @@ export function Hero() {
               </Link>
             </div>
           </div>
-          <Reveal immediate delay={0.45} y={16} className="lg:col-span-5"><div className="relative mx-auto aspect-[4/5] w-full max-w-[430px] overflow-hidden rounded-[6px] border border-line bg-ink-800"><Image src="/about/headshot.jpg" alt={`${site.fullName}, independent web developer`} fill priority sizes="(max-width: 1024px) 90vw, 36vw" className="object-cover object-top" /></div></Reveal>
+          <Reveal immediate delay={0.45} y={16} className="lg:col-span-5"><div className="relative mx-auto aspect-[1086/1448] w-full max-w-[390px] overflow-hidden rounded-[6px]"><Image src="/about/headshot.jpg" alt={`${site.fullName}, independent web developer`} fill priority sizes="(max-width: 1024px) 90vw, 32vw" className="object-cover object-top" /></div></Reveal>
         </div>
       </motion.div>
     </section>
