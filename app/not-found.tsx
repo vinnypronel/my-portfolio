@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { AmbientVideo } from "@/components/video/AmbientVideo";
 
 export default function NotFound() {
   return (
     <div className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <AmbientVideo
-          src="/video/particles.mp4"
-          poster="/video/particles.webp"
-          className="absolute inset-0 opacity-60"
-        />
         <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-void/70" />
       </div>
       <div className="container-site pb-20 sm:pb-28">

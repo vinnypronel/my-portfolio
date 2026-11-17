@@ -51,7 +51,14 @@ export default function OpenGraphImage() {
             <span>I build, study,</span>
             <span>and ship software.</span>
           </div>
-          <div style={{ fontSize: 28, color: "rgba(242,242,245,0.6)", maxWidth: 900 }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 28,
+              color: "rgba(242,242,245,0.6)",
+              maxWidth: 900,
+            }}
+          >
             Five production sites for paying clients, two studies presented at
             national conferences.
           </div>
@@ -66,10 +73,12 @@ export default function OpenGraphImage() {
             color: "rgba(242,242,245,0.45)",
           }}
         >
-          <div>
-            CS SENIOR · {site.school.toUpperCase()} · {site.location.toUpperCase()}
+          {/* Satori needs an explicit display on any div with more than one
+              child, so these two stay single text children. */}
+          <div style={{ display: "flex" }}>
+            {`CS SENIOR · ${site.school.toUpperCase()} · ${site.location.toUpperCase()}`}
           </div>
-          <div>{site.url.replace("https://", "")}</div>
+          <div style={{ display: "flex" }}>{site.url.replace("https://", "")}</div>
         </div>
       </div>
     ),

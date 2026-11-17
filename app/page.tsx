@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { Tracks } from "@/components/home/Tracks";
 import { CaseStudyRow } from "@/components/CaseStudyRow";
+import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StatBlock } from "@/components/StatBlock";
 import { Reveal } from "@/components/Reveal";
@@ -34,7 +35,7 @@ const processSteps = [
 const proof = [
   { value: "600+", label: "Monthly visitors", detail: "Day's Ice Cream, live in production" },
   { value: "2 wks", label: "Brief to live", detail: "AIO Training booking platform" },
-  { value: "52", label: "States analyzed", detail: "Jobs vs. Wages, presented at GMiS" },
+  { value: "52", label: "States and territories", detail: "Jobs vs. Wages, presented at GMiS" },
   { value: "100%", label: "Fabrication rate found", detail: "Debate Coach, presented in New Orleans" },
 ];
 
@@ -50,12 +51,25 @@ export default function HomePage() {
           lines={["Built to be used,", "not just looked at."]}
           link={{ label: "All work", href: "/projects" }}
         />
-        <div className="mt-16 flex flex-col gap-24 sm:gap-32">
-          {featuredProjects.map((project, i) => (
+        {/* One lead project at full size, then the rest compact. Six equally
+            large alternating rows gave every project the same weight and made
+            the page very long before anyone reached the research. */}
+        <div className="mt-16">
+          {featuredProjects.slice(0, 1).map((project) => (
             <Reveal key={project.slug}>
-              <CaseStudyRow project={project} index={i} flip={i % 2 === 1} />
+              <CaseStudyRow project={project} index={0} />
             </Reveal>
           ))}
+
+          <ul className="mt-20 grid gap-x-6 gap-y-12 sm:mt-24 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProjects.slice(1).map((project, i) => (
+              <li key={project.slug}>
+                <Reveal delay={i * 0.05}>
+                  <ProjectCard project={project} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -116,7 +130,7 @@ export default function HomePage() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] border border-line bg-ink-800">
                 <Image
                   src="/about/headshot.jpg"
-                  alt={`${site.fullName}, founder of ${site.brand}`}
+                  alt={`${site.fullName}, founder of ${site.studio}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-top"

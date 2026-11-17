@@ -82,6 +82,44 @@ const newOrleans = [
   },
 ];
 
+/* The arc, compressed. Nine lines carry what used to take several
+   paragraphs, so a reader gets the whole shape before deciding how much of
+   the prose below to read. Every entry is from his own account. */
+const timeline = [
+  {
+    when: "Age 12",
+    what: "Asked for computer parts for Christmas and built a $250 PC with my older brother, to play game mods on.",
+  },
+  {
+    when: "Freshman year",
+    what: "Came to Kean for computer engineering, missed the application window, got placed in computer science without knowing what it was.",
+  },
+  {
+    when: "TECH 1010",
+    what: "First thing I ever built: a storefront website in plain HTML, CSS and JavaScript, hosted for the class. A fake shop.",
+  },
+  {
+    when: "Christmas Eve",
+    what: "First paying client at a family party. My cousin had just bought an ice cream shop. I offered to build it for free and he tipped me anyway.",
+  },
+  {
+    when: "Feb 2026",
+    what: "AI debate coach evaluation with CRA UR2PhD, which found a 100% citation fabrication rate in one condition. Presented in New Orleans.",
+  },
+  {
+    when: "Jun 2026",
+    what: "UR2PhD-REU fellowship under Dr. Yan Ma, building an AI-assisted Java execution visualizer. Competitively selected, $8,000 funded.",
+  },
+  {
+    when: "Aug 2026",
+    what: "Walked into Deaf Shark Coffee with no introduction and pitched a custom ordering and account system. Over 100 users and $1,500 in orders since launch.",
+  },
+  {
+    when: "May 2027",
+    what: "Graduating, then a one-year MS. Open to summer internships and new grad software roles.",
+  },
+];
+
 /* Jobs before this one. They belong on the page: they are most of the reason
    the client work is as patient as it is. */
 const beforeThis = [
@@ -93,13 +131,20 @@ const beforeThis = [
 ];
 
 /* Static on purpose. A Spotify embed is a third-party iframe that fights the
-   dark theme and costs more than it returns. PLACEHOLDER: if you want these
-   to link out, add a `href` per track and wrap the title in an <a>. */
-const onRepeat = [
+   theme and costs more than it returns.
+   PLACEHOLDER: `art` is the cover image for each row, and none are supplied
+   yet, so every row falls back to a marked tile. Drop square images in
+   /public/about/ and set the path here, e.g. art: "/about/art-vienna.jpg".
+   They are album covers, so they are someone else's artwork: that is a call
+   for Vincent to make, which is why nothing was fetched automatically.
+   PLACEHOLDER: to link a row out, add `href` and wrap the title in an <a>. */
+const onRepeat: { title: string; artist: string; art?: string }[] = [
   { title: "Teams", artist: "Lorde" },
   { title: "Semi-Charmed Life", artist: "Third Eye Blind" },
   { title: "Landslide", artist: "Fleetwood Mac" },
   { title: "We Are the People", artist: "Empire of the Sun" },
+  { title: "Vienna", artist: "Billy Joel" },
+  { title: "Can’t Take My Eyes Off You", artist: "Frankie Valli" },
 ];
 
 export default function AboutPage() {
@@ -153,8 +198,32 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* The arc, before any of the prose. A reader who stops here still
+          leaves knowing the shape of it. */}
+      <section aria-labelledby="timeline-title" className="mt-24">
+        <h2 id="timeline-title" className="eyebrow">
+          A brief timeline
+        </h2>
+        <ul className="mt-6 flex flex-col divide-y divide-line border-y border-line">
+          {timeline.map((row) => (
+            <li key={row.when}>
+              <Reveal>
+                <div className="grid gap-1.5 py-4 sm:grid-cols-12 sm:gap-8">
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase sm:col-span-3">
+                    {row.when}
+                  </span>
+                  <p className="text-[15px] leading-relaxed text-fg-soft sm:col-span-9">
+                    {row.what}
+                  </p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* The machine */}
-      <section aria-labelledby="machine-title" className="mt-32">
+      <section aria-labelledby="machine-title" className="mt-24">
         <SectionHeading
           id="machine-title"
           eyebrow="Where it started"
@@ -207,7 +276,7 @@ export default function AboutPage() {
       </section>
 
       {/* The wrong major */}
-      <section aria-labelledby="major-title" className="mt-32">
+      <section aria-labelledby="major-title" className="mt-24">
         <SectionHeading
           id="major-title"
           eyebrow="The turn"
@@ -241,7 +310,7 @@ export default function AboutPage() {
       </section>
 
       {/* What it cost */}
-      <section aria-labelledby="cost-title" className="mt-32">
+      <section aria-labelledby="cost-title" className="mt-24">
         <SectionHeading
           id="cost-title"
           eyebrow="What it cost"
@@ -280,42 +349,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* The sales thread */}
-      <section aria-labelledby="clients-title" className="mt-32">
+      {/* The thread under the client work. The two stories themselves are in
+          the timeline now, so this keeps only what they add up to. */}
+      <section aria-labelledby="clients-title" className="mt-24">
         <SectionHeading
           id="clients-title"
           eyebrow="How the work started"
-          lines={["A family party,", "then a cold walk-in."]}
+          lines={["What I actually", "inherited."]}
         />
         <Reveal>
-          <div className="prose-measure mt-12 flex flex-col gap-5">
-            <p>
-              My first paying client came from a Christmas Eve family party. My
-              cousin mentioned he&rsquo;d just bought an ice cream shop, and I
-              asked if he&rsquo;d let me build his website. I offered to do it
-              for free. He paid me anyway, as a tip. It&rsquo;s the project
-              I&rsquo;m quietly embarrassed by and the reason there was a second
-              one.
-            </p>
-            <p>
-              The one I&rsquo;m proudest of is Deaf Shark Coffee, because
-              nobody introduced me. I walked in, explained what a custom
-              ordering and account system would do for the shop, and they let me
-              build it. It has over 100 users and has generated more than $1,500
-              for the business since launch.
-            </p>
-            <p>
-              It took me a while to notice the obvious thing: both of my parents
-              sell for a living. I didn&rsquo;t inherit a path into software.
-              What I inherited was the nerve to walk into a room and make the
-              case.
-            </p>
-          </div>
+          <p className="prose-measure mt-10">
+            It took me a while to notice the obvious thing: both of my parents
+            sell for a living. I didn&rsquo;t inherit a path into software. What
+            I inherited was the nerve to walk into a room and make the case.
+            That is the only reason there was ever a second client.
+          </p>
         </Reveal>
       </section>
 
       {/* Roles */}
-      <section aria-labelledby="roles-title" className="mt-32">
+      <section aria-labelledby="roles-title" className="mt-24">
         <SectionHeading id="roles-title" eyebrow="Roles" lines={["Five hats,", "worn this year."]} />
         <ul className="mt-12 flex flex-col divide-y divide-line border-y border-line">
           {roles.map((role, i) => (
@@ -348,7 +401,7 @@ export default function AboutPage() {
       </section>
 
       {/* Skills */}
-      <section aria-labelledby="skills-title" className="mt-32">
+      <section aria-labelledby="skills-title" className="mt-24">
         <SectionHeading id="skills-title" eyebrow="Toolbox" lines={["The stack,", "in practice."]} />
         <Reveal delay={0.1}>
           <div className="mt-12">
@@ -358,7 +411,7 @@ export default function AboutPage() {
       </section>
 
       {/* Education */}
-      <section aria-labelledby="education-title" className="mt-32">
+      <section aria-labelledby="education-title" className="mt-24">
         <SectionHeading
           id="education-title"
           eyebrow="Education and training"
@@ -404,7 +457,7 @@ export default function AboutPage() {
       </section>
 
       {/* Away from the screen */}
-      <section aria-labelledby="offline-title" className="mt-32">
+      <section aria-labelledby="offline-title" className="mt-24">
         <SectionHeading
           id="offline-title"
           eyebrow="Away from the screen"
@@ -429,23 +482,84 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5">
-            <p className="eyebrow">On repeat while I work</p>
-            <ul className="mt-5 flex flex-col divide-y divide-line border-y border-line">
-              {onRepeat.map((track) => (
-                <li key={track.title} className="flex items-baseline justify-between gap-6 py-3.5">
-                  <span className="text-sm text-fg">{track.title}</span>
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase">
-                    {track.artist}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {/* Built as a dark panel rather than four Spotify iframes. Real
+                embeds are third-party frames that would undo the page-weight
+                work, and they impose their own colours on a warm page. This
+                borrows the track-list shape instead. */}
+            <div className="rounded-[10px] bg-dark p-5 text-dark-fg sm:p-6">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-dark-accent"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4 translate-x-px" fill="var(--color-dark)">
+                    <path d="M8 5.5v13l11-6.5z" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] tracking-[0.18em] text-dark-fg-soft uppercase">
+                    On repeat while I work
+                  </p>
+                  <p className="mt-0.5 text-sm text-dark-fg">{onRepeat.length} tracks</p>
+                </div>
+              </div>
+
+              <ol className="mt-5 flex flex-col">
+                {onRepeat.map((track, i) => (
+                  <li
+                    key={track.title}
+                    className="group flex items-center gap-3 rounded-[6px] px-2 py-2 transition-colors duration-200 hover:bg-dark-soft"
+                  >
+                    <span className="w-4 shrink-0 text-right font-mono text-[11px] text-dark-fg-soft tabular-nums">
+                      {i + 1}
+                    </span>
+
+                    {track.art ? (
+                      <span className="relative size-10 shrink-0 overflow-hidden rounded-[3px]">
+                        <Image
+                          src={track.art}
+                          alt={`${track.title} by ${track.artist}, album artwork`}
+                          fill
+                          sizes="40px"
+                          className="object-cover"
+                        />
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="flex size-10 shrink-0 items-center justify-center rounded-[3px] bg-dark-soft"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="size-4"
+                          fill="none"
+                          stroke="var(--color-dark-fg-soft)"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        >
+                          <path d="M9 18V5l10-2v13" />
+                          <circle cx="6.5" cy="18" r="2.5" />
+                          <circle cx="16.5" cy="16" r="2.5" />
+                        </svg>
+                      </span>
+                    )}
+
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm text-dark-fg">{track.title}</span>
+                      <span className="block truncate text-[13px] text-dark-fg-soft">
+                        {track.artist}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </Reveal>
         </div>
       </section>
 
       {/* Closing */}
-      <section aria-labelledby="why-title" className="mt-32 border-t border-line pt-12">
+      <section aria-labelledby="why-title" className="mt-24 border-t border-line pt-12">
         <Reveal>
           <p className="eyebrow">Why</p>
           <h2 id="why-title" className="display-md mt-6 max-w-[22ch] font-medium text-fg">

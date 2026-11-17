@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { tracks } from "@/data/tracks";
-import { AmbientVideo } from "@/components/video/AmbientVideo";
 import { Reveal } from "@/components/Reveal";
 
 /**
@@ -32,22 +31,6 @@ export function Tracks() {
               onBlur={() => setEngaged((c) => (c === track.index ? null : c))}
               className="group relative isolate flex h-full min-h-[26rem] flex-col justify-between overflow-hidden rounded-[6px] border border-line bg-ink-900 p-7 transition-colors duration-500 hover:border-line-strong lg:min-h-[34rem]"
             >
-              <div
-                className={`absolute inset-0 -z-10 transition-opacity duration-700 ${
-                  canHover ? (on ? "opacity-100" : "opacity-50") : "opacity-80"
-                }`}
-              >
-                <AmbientVideo
-                  src={track.video}
-                  poster={track.poster}
-                  mode={canHover ? "manual" : "in-view"}
-                  active={on}
-                  className="absolute inset-0"
-                  videoClassName="h-full w-full object-cover scale-105 transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-void via-void/55 to-void/20" />
-              </div>
-
               <div className="flex items-start justify-between">
                 <span className="font-mono text-sm text-fg-faint">{track.index}</span>
                 <span

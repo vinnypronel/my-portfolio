@@ -25,6 +25,41 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function isVisible(el: HTMLElement) {
+  return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
+}
+
+/**
+ * Make every element outside `keep` inert, walking down from the body so
+ * siblings of the kept subtrees get the attribute and the kept subtrees do
+ * not. Returns a function that undoes exactly what it set.
+ */
+function inertOutside(keep: HTMLElement[]) {
+  const touched: HTMLElement[] = [];
+
+  const walk = (parent: Element) => {
+    for (const child of Array.from(parent.children)) {
+      if (!(child instanceof HTMLElement)) continue;
+      if (keep.includes(child)) continue;
+      if (keep.some((k) => child.contains(k))) {
+        walk(child);
+        continue;
+      }
+      if (child.inert) continue;
+      child.inert = true;
+      touched.push(child);
+    }
+  };
+
+  walk(document.body);
+  return () => {
+    for (const el of touched) el.inert = false;
+  };
+}
+
 /**
  * Fixed header plus a full-screen takeover menu underneath it.
  *
@@ -34,7 +69,11 @@ function isActive(pathname: string, href: string) {
  *    pointer-events, links stagger up via nth-child transition delays
  *  - body and html scroll are locked while open (and Lenis is stopped),
  *    restored on close; Escape closes; route changes close
- *  - hidden links are removed from the tab order
+ *  - while open it behaves like a modal: everything outside the header and
+ *    the takeover is made inert, and Tab cycles through the takeover plus the
+ *    close button, so keyboard focus cannot reach the page behind it
+ *  - while closed the whole takeover is inert, so its links are out of the
+ *    tab order and out of the accessibility tree
  *  - short viewports compact the type (see .nav-takeover in globals.css)
  */
 export function Nav() {
@@ -43,6 +82,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -72,14 +112,48 @@ export function Nav() {
     const first = menuRef.current?.querySelector<HTMLElement>("a[href]");
     first?.focus();
 
+    // Nothing behind the takeover may be reached by keyboard while it is up.
+    // The header stays out of it so the close button keeps working.
+    const keep = [headerRef.current, menuRef.current].filter(
+      (el): el is HTMLElement => el !== null
+    );
+    const releaseInert = inertOutside(keep);
+
+    // Tab cycle: the takeover's own focusables plus the close button, which
+    // sits in the header rather than inside the overlay.
+    const focusables = () => {
+      const inMenu = Array.from(
+        menuRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []
+      ).filter(isVisible);
+      const close = buttonRef.current;
+      return close && isVisible(close) ? [...inMenu, close] : inMenu;
+    };
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      e.preventDefault();
+      const current = document.activeElement as HTMLElement | null;
+      const at = current ? items.indexOf(current) : -1;
+      const next =
+        at === -1
+          ? e.shiftKey
+            ? items.length - 1
+            : 0
+          : (at + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
       getLenis()?.start();
+      releaseInert();
       window.removeEventListener("keydown", onKey);
       // Only pull focus back if it is still inside the menu; a click on a
       // link has already moved it on to the new page.
@@ -92,6 +166,7 @@ export function Nav() {
   return (
     <>
       <header
+        ref={headerRef}
         data-site-header
         className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 ${
           scrolled && !open ? "bg-void/70 backdrop-blur-md" : "bg-transparent"
@@ -172,6 +247,7 @@ export function Nav() {
         id="site-menu"
         className={`nav-takeover md:hidden ${open ? "open" : ""}`}
         aria-hidden={!open}
+        inert={!open ? true : undefined}
       >
         <nav aria-label="Menu" className="container-site flex flex-1 flex-col justify-end !px-0">
           <ul className="flex flex-col">
@@ -211,7 +287,7 @@ export function Nav() {
               {site.email}
             </a>
           </div>
-          <div inert={!open ? true : undefined}>
+          <div>
             <SocialLinks />
           </div>
         </div>

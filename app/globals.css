@@ -7,31 +7,47 @@
    Type: Geist Sans (display + body), Geist Mono (labels, eyebrows, stacks)
 */
 @theme {
-  /* Surfaces, darkest first */
-  --color-void: #050507;
-  --color-ink-900: #0a0a0c;
-  --color-ink-800: #111115;
-  --color-ink-700: #1a1a20;
-  --color-ink-600: #25252d;
+  /* Surfaces, lightest first. The names are historical: this used to be a
+     near-black site, so `void` is the page ground and `ink-N` are the raised
+     surfaces. Keeping the names means every component restyles from here
+     without being touched. */
+  --color-void: #faf8f4;
+  --color-ink-900: #f2efe8;
+  --color-ink-800: #eae6dd;
+  --color-ink-700: #ded9ce;
+  --color-ink-600: #cdc7b9;
 
-  /* Text */
-  --color-fg: #f2f2f5;
-  --color-fg-soft: #a1a1aa;
-  /* 4.5:1 or better on every surface above, so 11px labels pass WCAG AA */
-  --color-fg-faint: #7e7e89;
+  /* Text. Measured against #faf8f4, #f2efe8 and #eae6dd: the weakest pairing
+     is fg-faint on a card at 4.52:1, so every one of these clears WCAG AA
+     even at 11px. */
+  --color-fg: #1c1b19;
+  --color-fg-soft: #56534c;
+  --color-fg-faint: #6b6760;
 
   /* Lines */
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-line: rgb(28 27 25 / 0.12);
+  --color-line-strong: rgb(28 27 25 / 0.24);
 
-  /* Signature accent */
-  --color-accent: #d8a24a;
-  --color-accent-dim: #b98536;
-  --color-accent-deep: #805b25;
+  /* Signature accent: burnt amber. The brighter #d8a24a only reaches 2.16:1
+     on this ground, so the light-surface accent is this deeper version of the
+     same hue. 6.37:1 on the page, 5.43:1 on a card, and off-white on a filled
+     button is the same 6.37:1. */
+  --color-accent: #8c4a16;
+  --color-accent-dim: #733c11;
+  --color-accent-deep: #52290b;
+
+  /* Deliberate dark sections. Teal falls to 3.73:1 on this ground, so the
+     accent on dark is amber, not teal. Light amber here is 7.92:1. */
+  --color-dark: #14161a;
+  --color-dark-soft: #1c1f24;
+  --color-dark-fg: #f2f0ea;
+  --color-dark-fg-soft: #a8a59d;
+  --color-dark-accent: #d8a24a;
+  --color-dark-line: rgb(242 240 234 / 0.14);
 
   /* Back-compat aliases used by a few shared components */
-  --color-cream: #f2f2f5;
-  --color-ink: #050507;
+  --color-cream: #faf8f4;
+  --color-ink: #1c1b19;
 
   /* Typography, wired to the geist package in app/layout.tsx */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -48,7 +64,7 @@
   html {
     @apply scroll-pt-24;
     background: var(--color-void);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -64,7 +80,7 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.05;
+    opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
@@ -135,20 +151,22 @@
   }
 
   /* Oversized display sizes */
+  /* Cut from a 128px ceiling. Reference portfolios sit at 40 to 48px; this
+     lands at about 49px at 1440 wide, which restores density. */
   .display-xl {
-    font-size: clamp(2.75rem, 7.2vw, 8rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
   }
   .display-lg {
-    font-size: clamp(2.25rem, 5vw, 5.5rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
   .display-md {
-    font-size: clamp(1.75rem, 3.2vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
 
   /* Link underline that sweeps in from the left */
@@ -266,7 +284,7 @@ html.overlay-scrollbar::-webkit-scrollbar {
   z-index: 70;
   width: 4px;
   border-radius: 999px;
-  background: rgb(242 242 245 / 0.55);
+  background: rgb(28 27 25 / 0.42);
   opacity: 0;
   pointer-events: none;
   touch-action: none;
@@ -284,44 +302,12 @@ html.overlay-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* Route fade transition (components/RouteTransition.tsx): only <main> moves */
-/* Opacity only on <main>: a transform on it would become the containing
-   block for the fixed pinned sections ScrollTrigger creates inside it.
-   The route states use transitions, not animations, so they never fight
-   the first-paint .rise animation; that one fills backwards on main so it
-   releases the opacity property once it has played. */
+/* The first-paint entrance on <main>. It fills backwards so it releases the
+   opacity property once it has played. There is no route transition: Next's
+   own client navigation is immediate, and intercepting it to fade <main> only
+   added latency and a progress rule at the top of the page. */
 main.rise {
   animation-fill-mode: backwards;
-}
-html[data-route="out"] main {
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-html[data-route="in"] main {
-  opacity: 1;
-  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.route-line {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.route-line-enter {
-  opacity: 1;
-  transform: scaleX(0.8);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.route-line-exit {
-  opacity: 0;
-  transform: scaleX(1);
-  transition:
-    transform 0.14s ease-out,
-    opacity 0.16s ease 0.06s;
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-route] main {
-    opacity: 1;
-    transition: none;
-  }
 }
 
 /* Footer link hover: nudge right, brighten, underline grows left to right */

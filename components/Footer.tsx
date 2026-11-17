@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { AmbientVideo } from "./video/AmbientVideo";
 import { SocialLinks } from "./SocialLinks";
 import { Reveal } from "./Reveal";
 
@@ -16,18 +15,6 @@ const footerLinks = [
 export function Footer() {
   return (
     <footer className="relative isolate mt-32 overflow-hidden border-t border-line bg-void">
-      {/* Cyan ink in water, loading only once the footer nears the viewport */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <AmbientVideo
-          src="/video/footer-ink.mp4"
-          poster="/video/footer-ink.webp"
-          parallax={10}
-          className="absolute -inset-y-[12%] inset-x-0 opacity-70"
-          videoClassName="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-void via-void/55 to-void" />
-      </div>
-
       <div className="container-site pt-28 pb-10 sm:pt-40">
         <Reveal>
           <p className="eyebrow">What&rsquo;s next</p>

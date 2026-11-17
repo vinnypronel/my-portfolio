@@ -6,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Cursor } from "@/components/Cursor";
 import { Scrollbar } from "@/components/Scrollbar";
-import { RouteTransition } from "@/components/RouteTransition";
 import { StackSections } from "@/components/StackSections";
 import { MotionProvider } from "@/components/MotionProvider";
 import { site } from "@/data/site";
@@ -35,8 +34,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
-  colorScheme: "dark",
+  themeColor: "#faf8f4",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -63,8 +62,7 @@ export default function RootLayout({
           <SmoothScroll />
           <Cursor />
           <Nav />
-          {/* `rise` is the first-paint entrance (CSS only); RouteTransition
-            animates <main> on client-side navigations after that. The page's
+          {/* `rise` is the first-paint entrance, CSS only. The page's
             top-level sections are direct children, so StackSections can
             turn them into cards. */}
           <main
@@ -76,7 +74,6 @@ export default function RootLayout({
           </main>
           <Footer />
           <Scrollbar />
-          <RouteTransition />
           <StackSections />
         </MotionProvider>
       </body>

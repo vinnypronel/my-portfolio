@@ -29,13 +29,14 @@ export default function ContactPage() {
             delay={0.1}
             as="h1"
             className="display-xl mt-6 font-semibold text-fg"
-            lines={["Let's build", "something that", "pays for itself."]}
+            lines={["Let's talk", "about the work."]}
           />
           <Reveal immediate delay={0.45}>
             <p className="prose-measure mt-8">
-              Run a business and need a site that brings in customers, or a
-              booking flow you own instead of rent? Start here. Research
-              collaborations and internships are welcome too.
+              I&rsquo;m looking for summer 2027 internships and new grad
+              software roles, and I&rsquo;m open to research collaborations. If
+              you run a business and need a site or a booking flow built, that
+              still goes here too.
             </p>
           </Reveal>
 

@@ -143,7 +143,10 @@ export function ParticleField({
     if (!ctx) return;
 
     const accent = getComputedStyle(document.documentElement)
-      .getPropertyValue("--color-accent")
+      // The field is additive, so it only reads on a dark ground. It lives in
+      // the one deliberately dark section, where the accent is amber: teal
+      // only reaches 3.73:1 there, amber reaches 7.92:1.
+      .getPropertyValue("--color-dark-accent")
       .trim();
     const rgb = hexToRgb(accent || "#d8a24a");
     // A touch of near-white keeps the field from reading as a single flat hue.

@@ -48,7 +48,7 @@ export function Hero() {
               </Link>
             </div>
           </div>
-          <Reveal immediate delay={0.45} y={16} className="lg:col-span-5"><div className="relative mx-auto aspect-[1086/1448] w-full max-w-[390px] overflow-hidden rounded-[6px]"><Image src="/about/headshot.jpg" alt={`${site.fullName}, independent web developer`} fill priority sizes="(max-width: 1024px) 90vw, 32vw" className="object-cover object-top" /></div></Reveal>
+          <Reveal immediate delay={0.45} y={16} className="lg:col-span-5"><div className="relative mx-auto aspect-[1086/1448] w-full max-w-[220px] sm:max-w-[300px] lg:max-w-[390px] overflow-hidden rounded-[6px]"><Image src="/about/headshot.jpg" alt={`${site.fullName}, independent web developer`} fill priority sizes="(max-width: 1024px) 90vw, 32vw" className="object-cover object-top" /></div></Reveal>
         </div>
       </motion.div>
     </section>

@@ -1,6 +1,7 @@
 /**
- * The three service tracks on the home page. Each one owns a graded silk
- * clip (see scripts/process-videos.ps1) that plays on hover or in view.
+ * The three service tracks on the home page. The graded silk clips that used
+ * to sit behind these cards are gone: they were low-resolution and blue, and
+ * fought the light palette.
  */
 export interface Track {
   index: string;
@@ -8,8 +9,6 @@ export interface Track {
   blurb: string;
   points: string[];
   href: string;
-  video: string;
-  poster: string;
 }
 
 export const tracks: Track[] = [
@@ -20,8 +19,6 @@ export const tracks: Track[] = [
       "Marketing sites that owners update themselves. Designed from scratch, built in Next.js, live on a custom domain.",
     points: ["Brand system", "Custom CMS edit mode", "SEO and performance"],
     href: "/projects?cat=freelance",
-    video: "/video/track-web.mp4",
-    poster: "/video/track-web.webp",
   },
   {
     index: "02",
@@ -30,8 +27,6 @@ export const tracks: Track[] = [
       "Scheduling, payments, and accounts that replace the manual process, so the business runs without a developer in the loop.",
     points: ["Real-time availability", "Payments", "Supabase and Postgres"],
     href: "/projects/aio-training",
-    video: "/video/track-platforms.mp4",
-    poster: "/video/track-platforms.webp",
   },
   {
     index: "03",
@@ -40,7 +35,5 @@ export const tracks: Track[] = [
       "HCI and data analysis work, presented at GMiS and the UR2PhD showcase. The same rigor that goes into a study goes into every build.",
     points: ["HCI study design", "Data pipelines", "Visualization"],
     href: "/research",
-    video: "/video/track-research.mp4",
-    poster: "/video/track-research.webp",
   },
 ];
