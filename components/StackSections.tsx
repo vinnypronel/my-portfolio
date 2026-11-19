@@ -30,10 +30,14 @@ export function StackSections() {
     if (!root) return;
     let cards: HTMLElement[] = [];
     let observer: ResizeObserver | null = null;
+    let pendingFrame = 0;
 
     const measure = (targets: HTMLElement[]) => {
       for (const card of targets) {
-        card.style.setProperty("--stack-card-h", `${Math.ceil(card.offsetHeight)}px`);
+        const height = `${Math.ceil(card.offsetHeight)}px`;
+        if (card.style.getPropertyValue("--stack-card-h") !== height) {
+          card.style.setProperty("--stack-card-h", height);
+        }
       }
     };
     const stop = () => {
@@ -69,11 +73,42 @@ export function StackSections() {
       cards.forEach((card) => observer?.observe(card));
     };
 
+    const needsSync = () => {
+      const nextCards = root.getAttribute("data-stack") === "off"
+        ? []
+        : Array.from(root.children).filter(isCard);
+      if (nextCards.length < 2) return cards.length > 0 || root.classList.contains("stack-root");
+      return !root.classList.contains("stack-root") || nextCards.length !== cards.length ||
+        nextCards.some((card, index) => card !== cards[index] ||
+          !card.classList.contains("stack-card") ||
+          card.classList.contains("stack-card-first") !== (index === 0) ||
+          card.classList.contains("stack-card-last") !== (index === nextCards.length - 1) ||
+          card.style.zIndex !== String(index + 1) ||
+          card.style.getPropertyValue("--stack-card-h") !== `${Math.ceil(card.offsetHeight)}px`);
+    };
+
     start();
-    const sections = new MutationObserver(() => requestAnimationFrame(start));
-    sections.observe(root, { childList: true });
+    // React refreshes can replace a section's class/style without replacing
+    // its DOM node. Restore its layer before it scrolls behind an older card.
+    // Ignore descendant animations and our own already-synchronized writes.
+    const sections = new MutationObserver((records) => {
+      const touchesStack = records.some(({ target }) =>
+        target === root || target.parentNode === root);
+      if (!touchesStack || !needsSync() || pendingFrame) return;
+      pendingFrame = requestAnimationFrame(() => {
+        pendingFrame = 0;
+        if (needsSync()) start();
+      });
+    });
+    sections.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style", "data-stack", "data-stack-skip"],
+    });
     return () => {
       sections.disconnect();
+      cancelAnimationFrame(pendingFrame);
       stop();
     };
   }, [pathname]);

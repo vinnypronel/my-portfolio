@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { getLenis } from "@/lib/lenis";
+import { DesktopNavLink } from "./DesktopNavLink";
 import { SocialLinks } from "./SocialLinks";
+import { ShowcaseLink } from "./work-experience/ShowcaseLink";
 
 /**
  * Candidate-first order: the work and the resume are what a hiring manager
@@ -96,6 +98,77 @@ export function Nav() {
     setOpen(false);
   }, [pathname]);
 
+  /**
+   * The wordmark must land at the very top of the home page every time.
+   *
+   * A bare <Link href="/"> does not manage that on its own. Already on "/",
+   * Next treats it as a no-op and nothing scrolls. Arriving from another
+   * route, Next resets the window but Lenis keeps its own scroll position,
+   * so the page can settle back where it was. A stale "#work-showcase" in
+   * the URL will also pull the page back down on the next reload.
+   */
+  /**
+   * `animate` is for the case where the visitor is already on the home page
+   * and can watch the page travel. Arriving from another route it is off:
+   * there is nothing to animate from, and easing a brand new page down from
+   * the top just looks like a bug.
+   */
+  const scrollHome = (animate: boolean) => {
+    const lenis = getLenis();
+    const distance = window.scrollY;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!animate || reduce || distance < 8) {
+      // The native call is what moves the page; telling Lenis as well keeps
+      // its internal position in sync, otherwise the next wheel event resumes
+      // from wherever it still thinks the page is.
+      window.scrollTo({ top: 0, behavior: "instant" });
+      lenis?.scrollTo(0, { immediate: true, force: true });
+      return;
+    }
+
+    if (lenis) {
+      // Distance-aware: a short hop stays quick, and the full page does not
+      // crawl. `force` because Lenis is stopped while the menu is open.
+      lenis.scrollTo(0, {
+        duration: Math.min(1.2, Math.max(0.5, distance / 5000)),
+        force: true,
+        easing: (t: number) => 1 - Math.pow(1 - t, 3),
+      });
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Set when the wordmark starts a real navigation, so the snap happens once
+  // the new route has actually rendered rather than before it.
+  const topOnArrival = useRef(false);
+
+  useEffect(() => {
+    if (!topOnArrival.current) return;
+    topOnArrival.current = false;
+    const frame = requestAnimationFrame(() => scrollHome(false));
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  const goHome = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    // Leave modified clicks alone: they open a new tab or window.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    setOpen(false);
+    if (pathname === "/") {
+      event.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      scrollHome(true);
+      return;
+    }
+    topOnArrival.current = true;
+  };
+
   // Scroll lock, Escape, and focus handling while open
   useEffect(() => {
     if (!open) return;
@@ -178,6 +251,7 @@ export function Nav() {
         >
           <Link
             href="/"
+            onClick={goHome}
             className="font-mono text-sm font-medium tracking-[0.08em] text-fg"
             aria-label={`${site.brand}, home`}
           >
@@ -187,24 +261,10 @@ export function Nav() {
 
           {/* Desktop links */}
           <div className="hidden items-center gap-7 md:flex lg:gap-9">
-            {navLinks.slice(0, 4).map((link) => {
-              const active = isActive(pathname, link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`link-sweep font-mono text-[13px] tracking-[0.08em] uppercase transition-colors duration-300 ${
-                    active ? "text-fg" : "text-fg-soft hover:text-fg"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <Link href="/contact" className="btn btn-ghost !px-5 !py-2.5">
-              Get in touch
-            </Link>
+            {navLinks.slice(0, 4).map(({ href, label }) => (
+              <DesktopNavLink key={href} href={href} label={label} active={isActive(pathname, href)} />
+            ))}
+            <ShowcaseLink href="/contact">Get in touch</ShowcaseLink>
           </div>
 
           {/* Three-bar hamburger that morphs into an X */}

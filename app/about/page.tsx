@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { AboutTimeline, type Milestone } from "@/components/about/AboutTimeline";
 import { Reveal, RevealLines } from "@/components/Reveal";
 import { SkillsGrid } from "@/components/SkillsGrid";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -61,8 +63,15 @@ const education = [
   },
   {
     program: "CodePath TIP103",
-    detail: "Advanced Technical Interview Prep, completed.",
+    detail: "Advanced Technical Interview Prep, completed Spring 2026.",
+    certificate: "/about/codepath-certificate.pdf",
   },
+];
+
+const educationLogos = [
+  { file: "kean.png", alt: "Kean University", width: 500, height: 136, tile: "bg-[#003057]" },
+  { file: "ur2phd.png", alt: "CRA UR2PhD", width: 540, height: 159, tile: "bg-ink-900/60" },
+  { file: "codepath.png", alt: "CodePath", width: 520, height: 48, tile: "bg-ink-900/60" },
 ];
 
 /* Photos from the UR2PhD showcase in New Orleans. Square crops live in
@@ -82,40 +91,62 @@ const newOrleans = [
   },
 ];
 
-/* The arc, compressed. Nine lines carry what used to take several
-   paragraphs, so a reader gets the whole shape before deciding how much of
-   the prose below to read. Every entry is from his own account. */
-const timeline = [
+const timeline: readonly Milestone[] = [
   {
     when: "Age 12",
+    title: "A PC built for mods",
+    graphic: "computer",
     what: "Asked for computer parts for Christmas and built a $250 PC with my older brother, to play game mods on.",
   },
   {
     when: "Freshman year",
+    title: "Kean, by a different route",
+    image: { src: "/work-experience/wicys-poster.webp", alt: "Kean University at dusk" },
     what: "Came to Kean for computer engineering, missed the application window, got placed in computer science without knowing what it was.",
   },
   {
     when: "TECH 1010",
+    title: "The first storefront",
+    graphic: "storefront",
     what: "First thing I ever built: a storefront website in plain HTML, CSS and JavaScript, hosted for the class. A fake shop.",
   },
   {
     when: "Christmas Eve",
+    title: "The first paying client",
+    image: {
+      src: "/work-experience/days-background.webp",
+      alt: "Ice cream cones at Day’s Ice Cream",
+      logo: { src: "/work-experience/days-logo.webp", width: 680, height: 564 },
+    },
     what: "First paying client at a family party. My cousin had just bought an ice cream shop. I offered to build it for free and he tipped me anyway.",
   },
   {
     when: "Feb 2026",
+    title: "Testing an AI debate coach",
+    image: {
+      src: "/research/debate-coach-poster.jpg",
+      alt: "Debate Coach Bias & Persuasion Analysis research poster",
+      contain: true,
+    },
     what: "AI debate coach evaluation with CRA UR2PhD, which found a 100% citation fabrication rate in one condition. Presented in New Orleans.",
   },
   {
     when: "Jun 2026",
+    title: "Making Java execution visible",
+    image: { src: "/projects/java-execution-visualizer-hero.png", alt: "A Java Execution Visualizer screen with the stack and heap", contain: true },
     what: "UR2PhD-REU fellowship under Dr. Yan Ma, building an AI-assisted Java execution visualizer. Competitively selected, $8,000 funded.",
   },
   {
     when: "Aug 2026",
+    title: "A cold pitch to Deaf Shark",
+    image: { src: "/work-experience/deaf-opening.webp", alt: "Iced coffee splashing above a Deaf Shark Coffee cup" },
+    video: "/work-experience/deaf-opening.mp4",
     what: "Walked into Deaf Shark Coffee with no introduction and pitched a custom ordering and account system. Over 100 users and $1,500 in orders since launch.",
   },
   {
     when: "May 2027",
+    title: "Graduation, then a master’s",
+    graphic: "graduation",
     what: "Graduating, then a one-year MS. Open to summer internships and new grad software roles.",
   },
 ];
@@ -130,26 +161,66 @@ const beforeThis = [
   "Food service, The Villas senior living, Holmdel NJ",
 ];
 
+const tradingCards = [
+  { name: "Rayquaza C", src: "/about/rayquaza-c.webp", alt: "Rayquaza C Pokémon card", scale: 1.12 },
+  { name: "James Wood", src: "/about/james-wood.webp", alt: "James Wood autographed Topps Chrome rookie card", scale: 1.045 },
+  { name: "Raikou ex", src: "/about/raikou-ex.webp", alt: "Raikou ex Pokémon card", scale: 1 },
+];
+
 /* Static on purpose. A Spotify embed is a third-party iframe that fights the
    theme and costs more than it returns.
-   PLACEHOLDER: `art` is the cover image for each row, and none are supplied
-   yet, so every row falls back to a marked tile. Drop square images in
-   /public/about/ and set the path here, e.g. art: "/about/art-vienna.jpg".
-   They are album covers, so they are someone else's artwork: that is a call
-   for Vincent to make, which is why nothing was fetched automatically.
+   Covers come from the iTunes Search API, which returns the artwork for the
+   actual release, and are stored at 300px in /public/about/. A row without
+   `art` falls back to a marked tile, so a new track can be added before its
+   cover is.
    PLACEHOLDER: to link a row out, add `href` and wrap the title in an <a>. */
-const onRepeat: { title: string; artist: string; art?: string }[] = [
-  { title: "Teams", artist: "Lorde" },
-  { title: "Semi-Charmed Life", artist: "Third Eye Blind" },
-  { title: "Landslide", artist: "Fleetwood Mac" },
-  { title: "We Are the People", artist: "Empire of the Sun" },
-  { title: "Vienna", artist: "Billy Joel" },
-  { title: "Can’t Take My Eyes Off You", artist: "Frankie Valli" },
+const onRepeat: { title: string; artist: string; duration: string; art?: string }[] = [
+  { title: "Team", artist: "Lorde", duration: "3:13", art: "/about/art-team.jpg" },
+  {
+    title: "Semi-Charmed Life",
+    artist: "Third Eye Blind",
+    duration: "4:28",
+    art: "/about/art-semi-charmed-life.jpg",
+  },
+  { title: "Landslide", artist: "Fleetwood Mac", duration: "3:19", art: "/about/art-landslide.jpg" },
+  {
+    title: "We Are the People",
+    artist: "Empire of the Sun",
+    duration: "4:27",
+    art: "/about/art-we-are-the-people.jpg",
+  },
+  { title: "Vienna", artist: "Billy Joel", duration: "3:33", art: "/about/art-vienna.jpg" },
+  {
+    title: "Can’t Take My Eyes Off You",
+    artist: "Frankie Valli",
+    duration: "3:23",
+    art: "/about/art-cant-take-my-eyes-off-you.jpg",
+  },
 ];
+
+function StoryFigure({ src, alt, caption, href }: {
+  src: string;
+  alt: string;
+  caption: string;
+  href?: string;
+}) {
+  return (
+    <Reveal delay={0.1} className="lg:border-t lg:border-line lg:pt-6">
+      <figure>
+        <div className="relative aspect-video overflow-hidden rounded-[8px] border border-line bg-ink-900">
+          <Image src={src} alt={alt} fill sizes="(min-width: 1440px) 580px, (min-width: 1024px) 43vw, 90vw" className="object-cover" />
+        </div>
+        <figcaption className="mt-3 border-b border-line pb-3 text-sm text-fg-soft">
+          {href ? <Link href={href} className="link-sweep">{caption} <span aria-hidden="true">↗</span></Link> : caption}
+        </figcaption>
+      </figure>
+    </Reveal>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <div className="container-site pt-28 pb-8 sm:pt-32">
+    <div className="container-site pt-28 sm:pt-32">
       {/* Opening */}
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <header className="lg:col-span-7">
@@ -164,9 +235,7 @@ export default function AboutPage() {
               <p>
                 I&rsquo;m {site.fullName}, a computer science senior at{" "}
                 {site.school}, graduating {site.graduation}. Neither of my
-                parents went to college. My mother sells makeup and manages an
-                indoor pickleball court. My father sells insurance and
-                investments. College was never discussed in my house. It
+                parents went to college. College was never discussed in my house. It
                 didn&rsquo;t mean anything there.
               </p>
               <p>
@@ -185,9 +254,9 @@ export default function AboutPage() {
             content width, and the `w-full` inside then resolves to ~0. Push
             the inner frame right with auto margins instead. */}
         <div className="lg:col-span-5">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:mr-0 lg:ml-auto">
+          <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:mr-0 lg:ml-auto">
             <Image
-              src="/about/headshot.jpg"
+              src="/about/headshot-formal.webp"
               alt={`${site.fullName}, computer science senior at ${site.school}`}
               fill
               priority
@@ -198,37 +267,11 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* The arc, before any of the prose. A reader who stops here still
-          leaves knowing the shape of it. */}
-      <section aria-labelledby="timeline-title" className="mt-24">
-        <h2 id="timeline-title" className="eyebrow">
-          A brief timeline
-        </h2>
-        <ul className="mt-6 flex flex-col divide-y divide-line border-y border-line">
-          {timeline.map((row) => (
-            <li key={row.when}>
-              <Reveal>
-                <div className="grid gap-1.5 py-4 sm:grid-cols-12 sm:gap-8">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase sm:col-span-3">
-                    {row.when}
-                  </span>
-                  <p className="text-[15px] leading-relaxed text-fg-soft sm:col-span-9">
-                    {row.what}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <AboutTimeline milestones={timeline} />
 
       {/* The machine */}
       <section aria-labelledby="machine-title" className="mt-24">
-        <SectionHeading
-          id="machine-title"
-          eyebrow="Where it started"
-          lines={["A $250 computer", "and a lot of guessing."]}
-        />
+        <SectionHeading id="machine-title" title="It started with a $250 PC." />
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="prose-measure flex flex-col gap-5">
@@ -276,46 +319,41 @@ export default function AboutPage() {
       </section>
 
       {/* The wrong major */}
-      <section aria-labelledby="major-title" className="mt-24">
-        <SectionHeading
-          id="major-title"
-          eyebrow="The turn"
-          lines={["I was put in", "the wrong major."]}
-        />
-        <Reveal>
-          <div className="prose-measure mt-12 flex flex-col gap-5">
-            <p>
-              I came to Kean to be a computer engineer. I wanted to work with
-              hardware. When I got here they told me I&rsquo;d missed the proper
-              application window for that program, so they put me in my second
-              choice, computer science, and I genuinely did not know what that
-              was. I rode it out.
-            </p>
-            <p>
-              First week of an intro Python course there were seniors in the
-              room, because it counted as an elective, and they were asking my
-              buddy and me for help. I spent that week doubting myself and
-              seriously reconsidering whether this was the major for me.
-            </p>
-            <p className="text-lg leading-relaxed text-fg">
-              I never quit anything in my life, especially academically, and I
-              wasn&rsquo;t going to start there.
-            </p>
-            <p>
-              So I stayed. I&rsquo;m now approaching my final semester, and I
-              could not be happier about the way that form closing turned out.
-            </p>
-          </div>
-        </Reveal>
+      <section aria-labelledby="major-title" className="mt-24 grid items-start gap-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+        <div>
+          <SectionHeading id="major-title" title="The wrong major, the right turn." />
+          <Reveal>
+            <div className="prose-measure mt-8 flex flex-col gap-5">
+              <p>
+                I came to Kean to be a computer engineer. I wanted to work with
+                hardware. When I got here they told me I&rsquo;d missed the proper
+                application window for that program, so they put me in my second
+                choice, computer science, and I genuinely did not know what that
+                was. I rode it out.
+              </p>
+              <p>
+                First week of an intro Python course there were seniors in the
+                room, because it counted as an elective, and they were asking my
+                buddy and me for help. I spent that week doubting myself and
+                seriously reconsidering whether this was the major for me.
+              </p>
+              <p className="text-lg leading-relaxed text-fg">
+                I never quit anything in my life, especially academically, and I
+                wasn&rsquo;t going to start there.
+              </p>
+              <p>
+                So I stayed. I&rsquo;m now approaching my final semester, and I
+                could not be happier about the way that form closing turned out.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+        <StoryFigure src="/work-experience/wicys-poster.webp" alt="Kean University campus at dusk" caption="Kean University, Union, NJ" />
       </section>
 
       {/* What it cost */}
       <section aria-labelledby="cost-title" className="mt-24">
-        <SectionHeading
-          id="cost-title"
-          eyebrow="What it cost"
-          lines={["The parts nobody", "puts on a resume."]}
-        />
+        <SectionHeading id="cost-title" title="What it cost to get here." />
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="prose-measure flex flex-col gap-5">
@@ -349,27 +387,51 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* The thread under the client work. The two stories themselves are in
-          the timeline now, so this keeps only what they add up to. */}
-      <section aria-labelledby="clients-title" className="mt-24">
-        <SectionHeading
-          id="clients-title"
-          eyebrow="How the work started"
-          lines={["What I actually", "inherited."]}
+      {/* Client work */}
+      <section aria-labelledby="clients-title" className="mt-24 grid items-start gap-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+        <div>
+          <SectionHeading id="clients-title" title="The nerve to make the pitch." />
+          <Reveal>
+            <div className="prose-measure mt-8 flex flex-col gap-5">
+              <p>
+                It took me a while to see how much I&rsquo;d picked up from my
+                parents. They both sell for a living, and watching them gave me
+                the nerve to walk into a room and make the case for what I could
+                build.
+              </p>
+              <p>
+                Day&rsquo;s Ice Cream was my first paying client. I built the
+                owner a site he could update himself. For AIO Training, I
+                replaced manual scheduling with online booking and payments.
+                For Tedi&rsquo;s Hair Studio, I built a site where people could
+                see the studio&rsquo;s cuts, read reviews, and book an appointment.
+              </p>
+              <p>
+                Deaf Shark Coffee was the first client I won with a cold pitch.
+                I walked into the shop in Union without an introduction and
+                pitched a site where customers could place orders online and
+                see their order history.
+              </p>
+            </div>
+            <Link
+              href="/projects?cat=freelance"
+              className="link-sweep mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent"
+            >
+              Explore client work <span aria-hidden="true">↗</span>
+            </Link>
+          </Reveal>
+        </div>
+        <StoryFigure
+          src="/projects/deaf-shark-coffee-hero.png"
+          alt="The Deaf Shark Coffee storefront built after the cold pitch"
+          caption="Deaf Shark Coffee case study"
+          href="/projects/deaf-shark-coffee"
         />
-        <Reveal>
-          <p className="prose-measure mt-10">
-            It took me a while to notice the obvious thing: both of my parents
-            sell for a living. I didn&rsquo;t inherit a path into software. What
-            I inherited was the nerve to walk into a room and make the case.
-            That is the only reason there was ever a second client.
-          </p>
-        </Reveal>
       </section>
 
       {/* Roles */}
       <section aria-labelledby="roles-title" className="mt-24">
-        <SectionHeading id="roles-title" eyebrow="Roles" lines={["Five hats,", "worn this year."]} />
+        <SectionHeading id="roles-title" title="Five roles this year." />
         <ul className="mt-12 flex flex-col divide-y divide-line border-y border-line">
           {roles.map((role, i) => (
             <li key={role.title}>
@@ -402,7 +464,7 @@ export default function AboutPage() {
 
       {/* Skills */}
       <section aria-labelledby="skills-title" className="mt-24">
-        <SectionHeading id="skills-title" eyebrow="Toolbox" lines={["The stack,", "in practice."]} />
+        <SectionHeading id="skills-title" title="My stack in practice." />
         <Reveal delay={0.1}>
           <div className="mt-12">
             <SkillsGrid />
@@ -412,12 +474,40 @@ export default function AboutPage() {
 
       {/* Education */}
       <section aria-labelledby="education-title" className="mt-24">
-        <SectionHeading
-          id="education-title"
-          eyebrow="Education and training"
-          lines={["Programs that", "shaped the work."]}
-        />
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <SectionHeading id="education-title" title="Education and training." />
+            <Reveal delay={0.08}>
+              <ul aria-label="Education and research organizations" className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4">
+                {educationLogos.map(({ file, alt, width, height, tile }) => (
+                  <li key={file} className={`flex min-h-24 items-center justify-center rounded-lg border border-line px-3 py-5 sm:px-5 ${tile}`}>
+                    <Image
+                      src={`/about/education/${file}`}
+                      alt={alt}
+                      width={width}
+                      height={height}
+                      sizes="(min-width: 640px) 160px, 36vw"
+                      className="h-auto w-full max-w-40"
+                    />
+                  </li>
+                ))}
+                <li className="flex min-h-24 items-center justify-center gap-2 rounded-lg border border-line bg-ink-900/60 px-3 py-4 sm:gap-3 sm:px-5">
+                  <Image
+                    src="/about/education/nsf.png"
+                    alt="U.S. National Science Foundation"
+                    width={240}
+                    height={241}
+                    sizes="(min-width: 640px) 56px, 36px"
+                    className="h-auto w-9 shrink-0 sm:w-14"
+                  />
+                  <p className="text-xs leading-snug font-semibold text-fg sm:text-sm">
+                    IUSE Scholars Academy
+                    <span className="mt-1 block text-[11px] font-normal text-fg-soft sm:text-xs">NSF-funded program</span>
+                  </p>
+                </li>
+              </ul>
+            </Reveal>
+          </div>
           <ul className="flex flex-col divide-y divide-line border-y border-line lg:col-span-7">
             {education.map((item, i) => (
               <li key={item.program}>
@@ -425,45 +515,47 @@ export default function AboutPage() {
                   <div className="py-6">
                     <p className="text-lg font-semibold text-fg">{item.program}</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-fg-soft">{item.detail}</p>
+                    {item.certificate && (
+                      <a
+                        href={item.certificate}
+                        target="_blank"
+                        rel="noopener"
+                        className="link-sweep mt-3 inline-flex items-center gap-2 py-1 text-sm font-medium text-accent"
+                      >
+                        View certificate (PDF) <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </div>
                 </Reveal>
               </li>
             ))}
           </ul>
 
-          {/* New Orleans photo moment */}
-          <div className="lg:col-span-5">
-            <Reveal delay={0.15}>
-              <p className="eyebrow">The New Orleans showcase · UR2PhD</p>
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                {newOrleans.map((photo) => (
-                  <div
-                    key={photo.src}
-                    className="relative aspect-square overflow-hidden rounded-[6px] border border-line bg-ink-900"
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 1024px) 30vw, 12vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
         </div>
+        <Reveal delay={0.1} className="mt-10 sm:mt-14">
+          <figure>
+            <figcaption className="eyebrow">The New Orleans showcase · UR2PhD</figcaption>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {newOrleans.map((photo) => (
+                <div key={photo.src} className="relative aspect-square overflow-hidden rounded-[8px] border border-line bg-ink-900">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1440px) 438px, (min-width: 640px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </figure>
+        </Reveal>
       </section>
 
-      {/* Away from the screen */}
+      {/* Hobbies */}
       <section aria-labelledby="offline-title" className="mt-24">
-        <SectionHeading
-          id="offline-title"
-          eyebrow="Away from the screen"
-          lines={["Cards, baseball,", "and a short playlist."]}
-        />
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+        <SectionHeading id="offline-title" title="Cards, baseball, and music." />
+        <div className="mt-9 grid gap-12 sm:mt-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="prose-measure flex flex-col gap-5">
               <p>
@@ -480,13 +572,32 @@ export default function AboutPage() {
                 comfortably.
               </p>
             </div>
+            <ul aria-label="Pokémon and sports cards" className="mt-6 grid max-w-[20rem] grid-cols-3 gap-3 sm:mt-7 sm:max-w-[28rem] sm:gap-4">
+              {tradingCards.map((card) => (
+                <li key={card.src} className="min-w-0">
+                  <figure>
+                    <div className="relative aspect-[5/7] overflow-hidden rounded-[5%] bg-ink-900 shadow-sm">
+                      <Image
+                        src={card.src}
+                        alt={card.alt}
+                        fill
+                        sizes="(min-width: 640px) 139px, (min-width: 360px) 99px, 28vw"
+                        className="object-cover"
+                        style={{ transform: `scale(${card.scale})` }}
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-xs font-medium text-fg-soft sm:text-sm">{card.name}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5">
+          <Reveal delay={0.1} className="lg:col-span-5 lg:-mt-6 lg:-ml-6 lg:self-center">
             {/* Built as a dark panel rather than four Spotify iframes. Real
                 embeds are third-party frames that would undo the page-weight
                 work, and they impose their own colours on a warm page. This
                 borrows the track-list shape instead. */}
-            <div className="rounded-[10px] bg-dark p-5 text-dark-fg sm:p-6">
+            <div className="rounded-[10px] bg-dark p-5 text-dark-fg sm:p-6 lg:p-7">
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden
@@ -496,38 +607,56 @@ export default function AboutPage() {
                     <path d="M8 5.5v13l11-6.5z" />
                   </svg>
                 </span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="font-mono text-[11px] tracking-[0.18em] text-dark-fg-soft uppercase">
                     On repeat while I work
                   </p>
                   <p className="mt-0.5 text-sm text-dark-fg">{onRepeat.length} tracks</p>
                 </div>
+
+                {/* Spotify's mark, in their green, unmodified, which is what
+                    their brand guidelines ask for. PLACEHOLDER: this is not
+                    linked to anything yet. Give it the playlist URL and wrap
+                    it in an <a>, otherwise the mark implies a connection to
+                    Spotify that the card does not actually have. */}
+                <svg
+                  viewBox="0 0 24 24"
+                  role="img"
+                  aria-label="Spotify"
+                  className="size-6 shrink-0"
+                  fill="#1DB954"
+                >
+                  <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.24-.899-.6-.12-.421.24-.781.6-.901 4.561-1.021 8.52-.6 11.64 1.32.42.18.479.659.241 1.082zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                </svg>
               </div>
 
               <ol className="mt-5 flex flex-col">
                 {onRepeat.map((track, i) => (
                   <li
                     key={track.title}
-                    className="group flex items-center gap-3 rounded-[6px] px-2 py-2 transition-colors duration-200 hover:bg-dark-soft"
+                    className="group flex items-center gap-2 rounded-[6px] px-2 py-2 transition-colors duration-200 hover:bg-dark-soft sm:gap-3 lg:py-2.5"
                   >
                     <span className="w-4 shrink-0 text-right font-mono text-[11px] text-dark-fg-soft tabular-nums">
                       {i + 1}
                     </span>
 
+                    {/* `block` matters on the art wrapper: a bare span is
+                        display:inline, so the size utilities never apply, the
+                        box collapses and a `fill` image never loads. */}
                     {track.art ? (
-                      <span className="relative size-10 shrink-0 overflow-hidden rounded-[3px]">
+                      <span className="relative block size-9 shrink-0 overflow-hidden rounded-[3px] sm:size-10 lg:size-11">
                         <Image
                           src={track.art}
                           alt={`${track.title} by ${track.artist}, album artwork`}
                           fill
-                          sizes="40px"
+                          sizes="80px"
                           className="object-cover"
                         />
                       </span>
                     ) : (
                       <span
                         aria-hidden
-                        className="flex size-10 shrink-0 items-center justify-center rounded-[3px] bg-dark-soft"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-[3px] bg-dark-soft sm:size-10 lg:size-11"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -550,6 +679,12 @@ export default function AboutPage() {
                         {track.artist}
                       </span>
                     </span>
+                    <time
+                      dateTime={`PT${track.duration.replace(":", "M")}S`}
+                      className="shrink-0 text-right font-mono text-[11px] text-dark-fg-soft tabular-nums sm:text-xs"
+                    >
+                      {track.duration}
+                    </time>
                   </li>
                 ))}
               </ol>
@@ -559,13 +694,17 @@ export default function AboutPage() {
       </section>
 
       {/* Closing */}
-      <section aria-labelledby="why-title" className="mt-24 border-t border-line pt-12">
-        <Reveal>
-          <p className="eyebrow">Why</p>
-          <h2 id="why-title" className="display-md mt-6 max-w-[22ch] font-medium text-fg">
-            I&rsquo;m building for myself and for my mother. I want to be able
-            to give her everything she has ever deserved in this life.
-          </h2>
+      <section
+        aria-labelledby="why-title"
+        data-about-closing
+        className="mt-16 rounded-[12px] border border-line bg-ink-900/55 px-5 py-8 sm:mt-20 sm:px-10 sm:py-11 lg:px-12"
+      >
+        <Reveal className="grid items-start gap-5 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,3fr)] lg:gap-10">
+          <h2 id="why-title" className="display-lg font-semibold text-fg">Why I build.</h2>
+          <p className="max-w-[36ch] text-[clamp(1.35rem,2.45vw,2.5rem)] leading-[1.2] font-medium tracking-[-0.035em] text-balance text-fg">
+            I&rsquo;m building for myself and my family. I want to give them
+            what&rsquo;s always been out of reach.
+          </p>
         </Reveal>
       </section>
     </div>

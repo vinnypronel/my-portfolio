@@ -14,7 +14,7 @@ const footerLinks = [
 /** Full-bleed CTA band on the inverted ink clip, then the link columns. */
 export function Footer() {
   return (
-    <footer className="relative isolate mt-32 overflow-hidden border-t border-line bg-void">
+    <footer data-site-footer className="relative isolate mt-32 overflow-hidden border-t border-line bg-void">
       <div className="container-site pt-28 pb-10 sm:pt-40">
         <Reveal>
           <p className="eyebrow">What&rsquo;s next</p>

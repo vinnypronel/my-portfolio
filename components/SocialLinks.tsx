@@ -8,7 +8,7 @@ import { site } from "@/data/site";
  * the live site never ships a dead link.
  */
 
-type SocialKey = keyof typeof site.socials;
+export type SocialKey = keyof typeof site.socials;
 
 const ICONS: Record<SocialKey, ReactNode> = {
   instagram: (
@@ -30,6 +30,14 @@ const LABELS: Record<SocialKey, string> = {
 
 const ORDER: SocialKey[] = ["instagram", "linkedin", "github"];
 
+export function SocialIcon({ name, className = "size-[18px]" }: { name: SocialKey; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false" fill="currentColor" className={className}>
+      {ICONS[name]}
+    </svg>
+  );
+}
+
 export function SocialLinks() {
   const links = ORDER.map((key) => ({
     key,
@@ -50,9 +58,7 @@ export function SocialLinks() {
             aria-label={`${link.label} (opens in a new tab)`}
             className="flex size-11 items-center justify-center rounded-[4px] border border-line text-fg-soft transition-all duration-300 hover:border-accent hover:text-accent"
           >
-            <svg viewBox="0 0 24 24" aria-hidden focusable="false" fill="currentColor" className="size-[18px]">
-              {ICONS[link.key]}
-            </svg>
+            <SocialIcon name={link.key} />
           </a>
         </li>
       ))}

@@ -51,7 +51,13 @@ export default function RootLayout({
           <style>{`.reveal-anim{opacity:1!important;transform:none!important}.scrub-step{position:static!important;opacity:1!important;visibility:visible!important;margin-bottom:3rem}`}</style>
         </noscript>
       </head>
-      <body>
+      {/* Browser extensions write their own attributes onto <body> before
+          React hydrates. Grammarly adds data-gr-ext-installed and
+          data-new-gr-c-s-check-loaded, which React then reports as a
+          hydration mismatch that no code change can fix. This suppresses the
+          comparison for this element's own attributes only: its children are
+          still checked, so a real mismatch anywhere inside still surfaces. */}
+      <body suppressHydrationWarning>
         <MotionProvider>
           <a
             href="#main"

@@ -1,0 +1,70 @@
+/* Adapted from Uiverse.io by cssbuttons-io. */
+.link {
+  --link-line: 1px;
+  --link-ink: var(--color-fg);
+  --link-surface: var(--color-void);
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: var(--link-line) solid var(--link-ink);
+  padding: 1em 1.65em 1em 3.9em;
+  color: var(--link-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transition: background-color 300ms ease-in-out, color 300ms ease-in-out;
+}
+
+.link[data-tone="dark"] {
+  --link-ink: #fffaf1;
+  --link-surface: var(--experience-bg);
+}
+
+.link[data-tone="accent"] { --link-ink: var(--color-accent); }
+
+.link[data-tone="dark"]:focus-visible { outline-color: #ffd8a1; }
+
+.link::before {
+  position: absolute;
+  top: 50%;
+  left: 1.5em;
+  width: 1.5625rem;
+  height: var(--link-line);
+  background: currentColor;
+  transform: translateY(-50%);
+  transition: width 300ms linear;
+  content: "";
+}
+
+.label { transition: transform 300ms ease-in-out; }
+
+.link[data-compact] { padding: 0.65em 1em 0.65em 2.9em; font-size: 0.75rem; }
+.link[data-icon="back"]::before { display: none; }
+.arrow { position: absolute; left: 0.8rem; width: 1.1rem; height: 1.1rem; }
+.link[data-icon="back"]:is(:hover, :focus-visible) .label { transform: none; }
+
+.topKey,
+.bottomKey,
+.bottomKeySmall {
+  position: absolute;
+  height: var(--link-line);
+  background: var(--link-surface);
+  transition: width 500ms ease-out, left 300ms ease-out, right 300ms ease-out;
+}
+
+.topKey { top: calc(var(--link-line) * -1); left: 0.625rem; width: 1.5625rem; }
+.bottomKey { right: 1.875rem; bottom: calc(var(--link-line) * -1); width: 1.5625rem; }
+.bottomKeySmall { right: 0.625rem; bottom: calc(var(--link-line) * -1); width: 0.625rem; }
+
+.link:is(:hover, :focus-visible) { background: var(--link-ink); color: var(--link-surface); }
+.link:is(:hover, :focus-visible)::before { width: 0.9375rem; }
+.link:is(:hover, :focus-visible) .label { transform: translateX(-0.4em); }
+.link:is(:hover, :focus-visible) .topKey { left: calc(var(--link-line) * -1); width: 0; }
+.link:is(:hover, :focus-visible) :is(.bottomKey, .bottomKeySmall) { right: 0; width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .link::before, .label, .topKey, .bottomKey, .bottomKeySmall { transition: none; }
+}

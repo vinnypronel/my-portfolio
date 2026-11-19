@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { RevealLines } from "./Reveal";
 
-/** Eyebrow + display heading, with an optional "view all" style link. */
+/** Display heading with an optional eyebrow and "view all" style link. */
 export function SectionHeading({
   eyebrow,
   id,
@@ -9,7 +9,7 @@ export function SectionHeading({
   lines,
   link,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   /** id for the h2, so a parent section can point aria-labelledby at it */
   id?: string;
   /** single-line title; or pass `lines` for a deliberate multi-line reveal */
@@ -21,12 +21,12 @@ export function SectionHeading({
   return (
     <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
       <div>
-        <p className="eyebrow">{eyebrow}</p>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <RevealLines
           as="h2"
           id={id}
           lines={content}
-          className="display-lg mt-5 font-semibold text-fg"
+          className={`display-lg font-semibold text-fg${eyebrow ? " mt-5" : ""}`}
         />
       </div>
       {link && (

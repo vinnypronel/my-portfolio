@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal, RevealLines } from "@/components/Reveal";
+import { SocialIcon } from "@/components/SocialLinks";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default function ContactPage() {
   return (
     <div className="container-site pt-36 pb-8 sm:pt-44">
       <div className="grid gap-16 lg:grid-cols-12">
-        <header className="lg:col-span-5">
+        <header className="lg:col-span-5 lg:-mt-10">
           <Reveal immediate>
             <p className="eyebrow">Contact</p>
           </Reveal>
@@ -53,14 +54,14 @@ export default function ContactPage() {
               <div>
                 <dt className="eyebrow">Elsewhere</dt>
                 <dd className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
-                  <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep text-fg hover:text-accent">
-                    LinkedIn &#8599;
+                  <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2.5 text-fg hover:text-accent">
+                    <SocialIcon name="linkedin" /> LinkedIn &#8599;
                   </a>
-                  <a href={site.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep text-fg hover:text-accent">
-                    GitHub &#8599;
+                  <a href={site.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2.5 text-fg hover:text-accent">
+                    <SocialIcon name="github" /> GitHub &#8599;
                   </a>
-                  <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="link-sweep text-fg hover:text-accent">
-                    Instagram &#8599;
+                  <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2.5 text-fg hover:text-accent">
+                    <SocialIcon name="instagram" /> Instagram &#8599;
                   </a>
                 </dd>
               </div>

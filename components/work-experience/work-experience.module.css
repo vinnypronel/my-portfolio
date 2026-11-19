@@ -1,0 +1,471 @@
+@font-face {
+  font-family: "Showcase Barlow";
+  src: url("/work-experience/aio-barlow.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.experience {
+  --experience-bg: #161614;
+  --edge: clamp(1.2rem, 4.3vw, 5.5rem);
+  --credit-height: 4.1rem;
+  --peek-height: clamp(7.8rem, 20svh, 12rem);
+  position: relative;
+  isolation: isolate;
+  background: var(--experience-bg);
+  color: #fffaf1;
+  color-scheme: dark;
+}
+
+.chapter,
+.stage {
+  position: relative;
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.sceneVisual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--scene-bg);
+  color: var(--scene-ink);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(38rem, 78svh);
+  overflow: clip;
+}
+
+.mediaLayer,
+.heroShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mediaLayer img,
+.mediaLayer video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaLayer video {
+  opacity: 0;
+  transition: opacity 180ms linear;
+}
+
+.mediaLayer video[data-playing="true"] {
+  opacity: 1;
+}
+
+.sceneIndex,
+.scrollCue {
+  position: absolute;
+  top: max(1.25rem, env(safe-area-inset-top));
+  z-index: 1;
+  margin: 0;
+  color: #fffaf1;
+  font: 500 0.65rem/1.25 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sceneIndex {
+  left: var(--edge);
+  padding-block: 0.48rem;
+  font-weight: 650;
+  text-shadow: 0 1px 4px #151411, 0 0 12px #151411;
+}
+
+.deaf .sceneIndex,
+.days .sceneIndex {
+  color: var(--scene-ink);
+  text-shadow: 0 0 8px #fff7e8;
+}
+
+.scrollCue {
+  right: var(--edge);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 100vw;
+  background: #191916;
+  padding: 0.48rem 0.74rem;
+}
+
+.scrollCue span { margin-left: 0.3rem; }
+
+.kicker {
+  font: 600 0.71rem/1.35 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.credits {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  min-height: var(--credit-height);
+  padding: 0.5rem max(10rem, var(--edge)) 0.5rem clamp(0.75rem, 1.3vw, 1.5rem);
+  border-top: 1px solid #fff2;
+  background: #181817;
+  color: #e0d9ce;
+  font-size: clamp(0.76rem, 1.2vw, 0.95rem);
+  line-height: 1.35;
+}
+
+.creditCopy {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 0.25rem 2rem;
+}
+
+.creditIdentity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.creditIcon {
+  flex: none;
+  width: clamp(1.5rem, 2.2vw, 2.1rem);
+  height: clamp(1.5rem, 2.2vw, 2.1rem);
+  object-fit: contain;
+}
+
+.creditAioLogo {
+  width: clamp(2.5rem, 3.6vw, 3.4rem);
+}
+
+.credits .creditTediLogo {
+  margin: 0;
+  background: #fff;
+  mask: url("/work-experience/tedi-logo.webp") center / contain no-repeat;
+  mask-mode: luminance;
+}
+
+.creditDaysLogo {
+  filter: brightness(0) invert(1);
+}
+
+.credits p { margin: 0; }
+.credits strong, .credits span { display: block; }
+.credits strong { color: #fffaf1; font-size: clamp(0.91rem, 1.6vw, 1.24rem); line-height: 1.25; letter-spacing: -0.025em; }
+.credits span { margin-top: 0.18rem; color: #c9b8a4; font: 500 0.63rem/1.28 var(--font-mono); text-transform: uppercase; letter-spacing: 0.09em; }
+
+.peek {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 26%);
+  align-items: center;
+  gap: clamp(0.8rem, 3.5vw, 4rem);
+  min-height: var(--peek-height);
+  padding: 1rem var(--edge);
+  border-top: 1px solid color-mix(in srgb, var(--peek-ink), transparent 80%);
+  background: var(--peek-bg);
+  color: var(--peek-ink);
+}
+
+.peek > div { min-width: 0; }
+.peek h3 {
+  max-width: 26ch;
+  font-size: clamp(1.3rem, 3.4vw, 3.2rem);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+}
+
+.peekArtwork { position: relative; }
+
+.peekImage {
+  width: 100%;
+  height: calc(var(--peek-height) - 2rem);
+  border-radius: 0.32rem;
+  object-fit: cover;
+}
+
+.peekImageLabel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #482a22;
+  font: 600 clamp(1rem, 2.4vw, 2.65rem)/1 Georgia, serif;
+}
+
+.experience[data-motion="on"] .chapter { min-height: 245svh; }
+.experience[data-motion="on"] .chapter + .chapter { margin-top: -100svh; }
+.experience[data-motion="on"] .stage { position: sticky; top: 0; height: 100svh; }
+.experience[data-motion="on"] .frame { height: 100%; }
+.experience[data-motion="on"] .sceneVisual { flex: 1; min-height: 0; }
+.experience[data-motion="on"] .hero { flex: 1; min-height: 0; }
+.experience[data-motion="on"] .credits { flex: none; }
+.experience[data-motion="on"] .peek { position: absolute; inset-inline: 0; bottom: 0; }
+
+/* Adapted from Uiverse.io by cssbuttons-io. */
+.exit {
+  --exit-spring: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --exit-hover-spring: cubic-bezier(0.3, 0.7, 0.4, 1.5);
+  position: fixed;
+  isolation: isolate;
+  right: max(1.25rem, env(safe-area-inset-right));
+  /* Center the 44px hit area inside the bottom credits bar. */
+  bottom: max(8px, calc((var(--credit-height) - 44px) / 2), env(safe-area-inset-bottom));
+  z-index: 20;
+  display: block;
+  min-width: 6.75rem;
+  min-height: 44px;
+  padding-block: 4px;
+  border-radius: 10px;
+  outline-offset: 12px;
+  transition: filter 250ms ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.exit::before {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
+  z-index: -1;
+  border: 1px solid #50504b;
+  border-radius: 14px;
+  background: linear-gradient(#353631, #252621);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 3px 0 #11120f, 0 4px 8px rgb(0 0 0 / 0.3);
+}
+
+.exitShadow,
+.exitEdge {
+  position: absolute;
+  inset: 4px 0;
+  border-radius: inherit;
+}
+
+.exitShadow {
+  background: rgb(0 0 0 / 0.25);
+  transform: translateY(2px);
+  transition: transform 600ms var(--exit-spring);
+}
+
+.exitEdge {
+  background: linear-gradient(
+    to left,
+    hsl(340 100% 16%) 0%,
+    hsl(340 100% 32%) 8%,
+    hsl(340 100% 32%) 92%,
+    hsl(340 100% 16%) 100%
+  );
+}
+
+.exitFront {
+  position: relative;
+  display: grid;
+  min-height: 36px;
+  place-items: center;
+  padding-inline: 1.5rem;
+  border-radius: inherit;
+  background: hsl(345 100% 42%);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 650;
+  transform: translateY(-4px);
+  transition: transform 600ms var(--exit-spring);
+}
+
+@media (hover: hover) {
+  .exit:hover { filter: brightness(110%); }
+  .exit:hover .exitFront { transform: translateY(-6px); transition: transform 250ms var(--exit-hover-spring); }
+  .exit:hover .exitShadow { transform: translateY(4px); transition: transform 250ms var(--exit-hover-spring); }
+}
+
+.exit:active .exitFront { transform: translateY(-2px); transition-duration: 34ms; }
+.exit:active .exitShadow { transform: translateY(1px); transition-duration: 34ms; }
+.exit:focus-visible { outline-color: #ffd8a1; }
+
+.outro {
+  display: grid;
+  justify-items: center;
+  gap: clamp(3.5rem, 6vw, 6rem);
+  padding: clamp(5rem, 16svh, 11rem) var(--edge);
+  text-align: center;
+}
+.outro h2 { font-size: clamp(2.4rem, 7vw, 6rem); font-weight: 650; line-height: 0.98; letter-spacing: -0.065em; }
+
+/* Deaf Shark uses the original transparent cup and bag as independent layers. */
+.deaf { --scene-bg: #efe0c6; --scene-ink: #2c1a11; --peek-bg: #362219; --peek-ink: #fff0d9; }
+.deafHero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(0.8rem, 2vw, 3rem); padding: 5.2rem var(--edge) 2.2rem; }
+.deafLogo { width: clamp(3.5rem, 7vh, 5.8rem); margin-bottom: 1.15rem; }
+.deafCopy { position: relative; z-index: 1; }
+.deafCopy h2 {
+  margin-top: 0.65rem;
+  font-family: Georgia, serif;
+  font-size: clamp(2.85rem, min(7.2vw, 10vh), 7.25rem);
+  font-weight: 700;
+  line-height: 0.87;
+  letter-spacing: -0.082em;
+}
+.deafCopy h2 em { display: inline-block; margin-top: 0.13em; color: #895226; font-size: 0.72em; font-weight: 500; letter-spacing: -0.07em; white-space: nowrap; }
+.deafProduct {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(112%, 46rem);
+  height: clamp(13rem, 62svh, 38rem);
+  justify-self: end;
+  transform: translateX(4%);
+}
+.deafProductBack { position: absolute; inset: 3% 2% 4%; z-index: -1; border: 1px solid #3f26152e; border-radius: 49% 49% 0.55rem 0.55rem; background: radial-gradient(ellipse at 55% 36%, #f3deae, #c4a076 70%, #826142); }
+.deafCup { position: absolute; z-index: 2; left: 13%; width: 43%; transform-origin: 50% 55%; }
+.deafCup img { width: 100%; height: min(45svh, 27rem); object-fit: contain; filter: drop-shadow(0.8rem 1.1rem 1rem #35200b60); }
+.deafBag { position: absolute; z-index: 3; left: -4%; bottom: 17%; width: 22%; transform: rotate(-10deg); filter: drop-shadow(0.45rem 0.6rem 0.55rem #35200b55); }
+.deafArtwork { position: absolute; right: -3%; top: 22%; z-index: 1; overflow: hidden; width: 43%; aspect-ratio: 1.28; border: 1px solid #3f26152e; border-radius: 48% 48% 0.6rem 0.6rem; box-shadow: 0.75rem 1rem 1.5rem #35200b35; }
+.deafArtwork img { position: absolute; top: 50%; left: 50%; width: 135%; max-width: none; height: auto; transform: translate(-50%, -50%); }
+.deafProductLabel { position: absolute; right: 3%; bottom: 7%; border-radius: 50vw; background: #fff2d9; padding: 0.38rem 0.68rem; font: 600 0.64rem/1.1 var(--font-mono); text-transform: uppercase; }
+
+.aio { --scene-bg: #181815; --scene-ink: #fff; --peek-bg: #f3eee7; --peek-ink: #201b17; }
+.aio .heroShade { background: linear-gradient(180deg, #080c10ad, #080a0b45 40%, #08090bd9); }
+.aio .peek h3 { font-family: "Showcase Barlow", sans-serif; font-size: clamp(1.75rem, 4vw, 3.8rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.025em; }
+.aio .peekImage { object-position: 50% 38%; }
+.aioCopy, .wicysCopy, .daysCopy { position: relative; padding: 5rem var(--edge) 2rem; }
+.aioCopy { justify-self: center; max-width: 65rem; text-align: center; }
+.aioLogo { width: clamp(6rem, 13vw, 11rem); margin: 0 auto 1.25rem; }
+.aioCopy h2 { font-family: "Showcase Barlow", sans-serif; font-size: clamp(3rem, min(8.5vw, 12.5vh), 8rem); font-weight: 900; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.02em; }
+.aioCopy h2 span { display: block; color: #ff4b43; }
+.aioCopy p, .wicysCopy p { margin: 1.08rem auto 0; max-width: 39ch; font-size: clamp(0.85rem, 1.45vw, 1.1rem); line-height: 1.45; text-wrap: balance; }
+
+.wicys { --scene-bg: #261a3b; --scene-ink: #fff; --peek-bg: #f0edfb; --peek-ink: #251b43; }
+.wicys .heroShade { background: linear-gradient(90deg, #110b1b22, #2115375b 42%, #130d24de), linear-gradient(0deg, #120c23a0, transparent 55%); }
+.wicysCopy { justify-self: end; display: grid; justify-items: end; text-align: right; }
+.wicysCopy h2 { width: clamp(12.5rem, 32vw, 25rem); }
+.wicysCopy h2 img { width: 100%; height: auto; }
+.wicysKean { display: flex; flex-direction: column; align-items: center; width: 83%; margin: 0.45rem 0 0 auto; }
+.wicysKean span { margin-top: 0.1rem; color: #6abcf2; font: 700 clamp(0.62rem, 1.25vw, 1rem)/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.28em; }
+.wicysCopy p { margin-right: 0; }
+.wicys .peekImage { object-fit: contain; object-position: center; }
+
+.tedi { --scene-bg: #202c21; --scene-ink: #fbf3dd; --peek-bg: #242f25; --peek-ink: #f3e6cc; }
+.tedi .heroShade { background: linear-gradient(90deg, #0d180ee0, #0d180e66 52%, #13191236), linear-gradient(0deg, #0912096e, transparent 55%); }
+.tedi .mediaLayer img { object-position: 56% 52%; }
+.tediLogo {
+  display: block;
+  width: clamp(3rem, 8vw, 5.5rem);
+  aspect-ratio: 1;
+  margin-bottom: 1.15rem;
+  background: #fff;
+  mask-image: url("/work-experience/tedi-logo.webp");
+  mask-mode: luminance;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.tediCopy {
+  position: relative;
+  padding: clamp(2rem, 5svh, 3.25rem) var(--edge) clamp(3.25rem, 10svh, 5.75rem);
+}
+
+.tediCopy .kicker {
+  font-size: clamp(0.75rem, 1.05vw, 0.88rem);
+  text-wrap: balance;
+}
+
+.tediCopy h2 {
+  max-width: 10ch;
+  margin-top: 0.62rem;
+  font-family: Georgia, serif;
+  font-size: clamp(3.4rem, min(10.5vw, 16.2svh), 10rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.088em;
+}
+.tediCopy h2 em { color: #e9cf99; }
+.tedi .peek h3 { font-family: Georgia, serif; font-weight: 400; }
+.tedi .peekImage { object-position: 50% 36%; }
+
+.adzio { --scene-bg: #0b101a; --scene-ink: #f8fafc; --peek-bg: #131d2a; --peek-ink: #e8f4fa; }
+.adzio .hero { background: radial-gradient(ellipse at 70% 15%, #1a3448, transparent 55%), radial-gradient(ellipse at 8% 95%, #102c39, transparent 58%); }
+.adzioHero { display: grid; grid-template-columns: 0.86fr 1.2fr; align-items: center; gap: clamp(1rem, 3.4vw, 4rem); padding: 5rem var(--edge) 2.35rem; }
+.adzioWordmark { display: flex; align-items: center; gap: 0.46rem; margin-bottom: 1rem; font-size: clamp(1rem, 2.1vw, 1.65rem); font-weight: 700; }
+.adzioWordmark img { width: 1.5em; }
+.adzioCopy h2 { font-size: clamp(3rem, min(7.6vw, 11vh), 7.5rem); font-weight: 700; line-height: 0.83; letter-spacing: -0.085em; }
+.adzioCopy h2 strong { display: block; color: #83e1f2; font-weight: inherit; }
+.adzioCopy h2 span { display: block; margin-top: 0.26em; color: #b0bdcd; font-size: 0.52em; letter-spacing: -0.07em; }
+.adzioReel { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid #b6f4ff36; border-radius: 0.75rem; background: #202632; box-shadow: 0 14px 65px #0007, 0 0 70px #38a8c52e; }
+.adzio .peek { grid-template-columns: minmax(0, 1fr) minmax(35%, max-content); }
+.platforms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem; }
+.platforms li { border: 1px solid #a7d2e949; border-radius: 0.3rem; padding: 0.5rem 0.9rem; font-size: clamp(0.72rem, 1.3vw, 1.1rem); text-align: center; }
+
+.days { --scene-bg: #eeebe1; --scene-ink: #2e1b15; --peek-bg: #f6eee4; --peek-ink: #482a22; }
+.days .heroShade { background: radial-gradient(ellipse at 50% 41%, #fff9eeeb 4%, #fff9ee98 36%, transparent 66%), linear-gradient(0deg, #341e1c35, transparent 40%); }
+.daysCopy { justify-self: center; text-align: center; }
+.daysCopy h2 { width: clamp(11rem, min(47vw, 48vh), 34rem); margin: 0 auto; }
+.daysCopy h2 img { width: 100%; height: auto; }
+.daysCopy p { margin-top: 0.4rem; font: 650 clamp(0.66rem, 1.3vw, 0.92rem)/1.3 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.daysDivider { display: flex; justify-content: center; align-items: center; gap: 0.5rem; width: 80%; margin: 0.35rem auto 0; color: #432c23; }
+.daysDivider::before, .daysDivider::after { content: ""; width: min(28%, 3.8rem); height: 1px; background: currentColor; }
+.days .peek h3 { font-family: Georgia, serif; }
+
+@media (max-width: 680px) {
+  .experience { --credit-height: 5.2rem; --peek-height: 7.4rem; }
+  .hero { min-height: min(38rem, 77svh); }
+  .experience[data-motion="on"] .chapter { min-height: 223svh; }
+  .creditCopy { grid-template-columns: minmax(0, 1fr); }
+  .credits span { letter-spacing: 0.06em; }
+  .peek { grid-template-columns: minmax(0, 1fr) minmax(4rem, 32%); }
+  .exit { right: max(1rem, env(safe-area-inset-right)); }
+  .exitFront { padding-inline: 1.15rem; }
+  .deafHero, .adzioHero { grid-template-columns: 1fr; gap: 0.9rem; padding-top: 4rem; padding-bottom: 1.15rem; }
+  .deafLogo { width: clamp(2.3rem, 6svh, 3.75rem); margin-bottom: 0.6rem; }
+  .deafCopy h2 { font-size: clamp(2.6rem, min(10.8vw, 7.25svh), 4.65rem); }
+  .deafCopy h2 br:nth-of-type(1) { display: none; }
+  .deafProduct { height: clamp(9rem, 29svh, 16rem); width: min(104%, 26rem); transform: translateX(2%); }
+  .deafCup { left: 14%; width: 45%; }
+  .deafCup img { height: min(27svh, 14rem); }
+  .deafBag { left: -1%; bottom: 16%; width: 21%; }
+  .deafArtwork { right: -1%; top: 18%; width: 43%; }
+  .deafProductLabel { font-size: 0.55rem; }
+  .deafProductBack { inset: 0 2% 4%; }
+  .aioCopy, .wicysCopy, .daysCopy { padding-top: 4rem; }
+  .aio .mediaLayer img, .aio .mediaLayer video { object-position: 62% center; }
+  .aioLogo { width: min(7.7rem, 23vw); }
+  .wicys .heroShade { background: linear-gradient(90deg, #130d2433, #130d24bf), linear-gradient(0deg, #120c23a0, transparent 55%); }
+  .wicysCopy h2 { width: clamp(10.25rem, 56vw, 20rem); }
+  .tediCopy { padding-block: 2.75rem 4.25rem; }
+  .tediCopy h2 { font-size: clamp(3.75rem, 15.5vw, 6.5rem); }
+  .adzioCopy h2 { font-size: clamp(2.6rem, min(12.5vw, 8svh), 5.2rem); }
+  .adzioCopy h2 br { display: none; }
+  .adzioWordmark { margin-bottom: 0.6rem; }
+  .adzioReel { width: min(100%, 28rem); max-height: 33svh; justify-self: center; }
+  .platforms li { padding: 0.34rem 0.45rem; }
+  .days .mediaLayer img { object-position: 16% center; }
+  .daysCopy h2 { width: min(62vw, 38vh); }
+}
+
+@media (max-height: 650px) and (min-width: 681px) {
+  .deafHero, .adzioHero { padding-top: 3.5rem; padding-bottom: 1rem; }
+  .deafProduct { height: 57svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaLayer video,
+  .exit,
+  .exit .exitFront,
+  .exit .exitShadow,
+  .exit:is(:hover, :active) .exitFront,
+  .exit:is(:hover, :active) .exitShadow { transition: none; }
+}

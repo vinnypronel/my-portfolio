@@ -392,8 +392,9 @@ export function getAdjacentProjects(slug: string): {
   };
 }
 
-/** Home page order: client work, campus leadership, then research. */
-const featuredOrder = ["deaf-shark-coffee", "aio-training", "days-ice-cream", "wicys-kean-website", "summer-data-code-visualization", "debate-coach"];
+/* Home page shows three full-width case-study rows, sides alternating.
+   Everything else lives on /projects and the research page. */
+const featuredOrder = ["deaf-shark-coffee", "wicys-kean-website", "aio-training"];
 export const featuredProjects = featuredOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is Project => Boolean(p));

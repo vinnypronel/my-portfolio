@@ -302,12 +302,91 @@ html.overlay-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* The first-paint entrance on <main>. It fills backwards so it releases the
-   opacity property once it has played. There is no route transition: Next's
-   own client navigation is immediate, and intercepting it to fade <main> only
-   added latency and a progress rule at the top of the page. */
+/* Release <main>'s opacity when the first-paint animation ends. */
 main.rise {
   animation-fill-mode: backwards;
+}
+
+html:has([data-work-experience]) {
+  scroll-padding-top: 0;
+}
+
+html[data-experience-entering] {
+  overflow: hidden;
+}
+
+html[data-experience-returning] [data-intro-menu] { view-transition-name: experience-menu; }
+html[data-experience-returning] [data-intro-header] { view-transition-name: experience-header; }
+html[data-experience-returning] [data-intro-copy] { view-transition-name: experience-copy; }
+
+html[data-experience-returning]::view-transition-group(root) { z-index: 0; }
+html[data-experience-returning]::view-transition-group(deaf-shark-footage) { z-index: 1; }
+html[data-experience-returning]::view-transition-group(experience-copy) { z-index: 2; }
+html[data-experience-returning]::view-transition-group(experience-menu) { z-index: 3; }
+html[data-experience-returning]::view-transition-group(experience-header) { z-index: 4; }
+
+html[data-experience-returning]::view-transition-old(experience-menu) {
+  animation: experience-menu-out 350ms cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+
+html[data-experience-returning]::view-transition-old(experience-header) {
+  animation: experience-header-out 180ms ease-out both;
+}
+
+html[data-experience-returning]::view-transition-old(experience-copy) {
+  animation: experience-copy-out 180ms ease-out both;
+}
+
+@keyframes experience-menu-out {
+  to { transform: translateX(100%); }
+}
+@keyframes experience-header-out {
+  to { transform: translateY(-100%); opacity: 0; }
+}
+@keyframes experience-copy-out {
+  to { transform: translateX(-24px); opacity: 0; }
+}
+
+html[data-experience-returning]::view-transition-group(deaf-shark-footage) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+  overflow: clip;
+  border-radius: 4px;
+}
+
+html[data-experience-returning]::view-transition-old(deaf-shark-footage),
+html[data-experience-returning]::view-transition-new(deaf-shark-footage) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 350ms;
+}
+
+html[data-experience-returning]::view-transition-old(root),
+html[data-experience-returning]::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+
+html[data-site-cursor="active"],
+html[data-site-cursor="active"] * {
+  cursor: none !important;
+}
+
+body:has([data-work-experience]) [data-site-header],
+body:has([data-work-experience]) #site-menu,
+body:has([data-work-experience]) [data-site-footer] {
+  display: none;
+}
+
+body:has([data-about-closing]) [data-site-footer] {
+  margin-top: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+body:has([data-about-closing]) [data-site-footer] > .container-site {
+  padding-top: clamp(2.75rem, 4.5vw, 4.75rem);
+}
+
+main:has([data-work-experience]) {
+  animation: none;
 }
 
 /* Footer link hover: nudge right, brighten, underline grows left to right */

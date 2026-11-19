@@ -1,0 +1,144 @@
+.section {
+  background: var(--color-void);
+  padding-block: clamp(1.75rem, 4.4vw, 3.75rem) clamp(1.6rem, 3.2vw, 3rem);
+}
+
+.section,
+.section + section {
+  --stack-shadow: 0 -1px 0 rgb(28 27 25 / 0.13), 0 -8px 24px rgb(28 27 25 / 0.09);
+}
+
+/* The page reserves 6rem of scroll padding. Align this entry to the fixed header. */
+.section:global(#work-showcase) {
+  scroll-margin-top: -2rem;
+}
+
+/* Keep the card edge while entering; blend into the page at the header. */
+.section:global(#work-showcase)[data-docked] {
+  --stack-radius: 0px;
+  --stack-shadow: none;
+}
+.section:global(#work-showcase) + section { padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+
+@media (min-width: 640px) {
+  .section:global(#work-showcase) { scroll-margin-top: -1rem; }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 7vw, 7.5rem);
+  align-items: center;
+  padding-top: clamp(1.25rem, 2.4vw, 2.3rem);
+}
+
+.copy {
+  padding-bottom: clamp(0.75rem, 2.3vw, 2.25rem);
+}
+
+.title {
+  font-size: clamp(2.5rem, 3.95vw, 3.75rem);
+  font-weight: 550;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: nowrap;
+}
+
+.title em {
+  display: block;
+  color: var(--color-accent);
+  margin-top: 0.03em;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.085em;
+}
+
+.description {
+  max-width: 30ch;
+  text-wrap: balance;
+  color: var(--color-fg-soft);
+  margin-top: clamp(1.15rem, 2.3vw, 2rem);
+  font-size: clamp(1rem, 1.55vw, 1.19rem);
+  line-height: 1.55;
+}
+
+.enter {
+  --link-ink: #281c13;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.figure { min-width: 0; }
+
+.screen {
+  view-transition-name: deaf-shark-footage;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1248 / 810;
+  border-radius: 4px;
+  background: #281c13;
+}
+
+.screen img,
+.screen video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.screen video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.screen video[data-playing="true"] { opacity: 1; }
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.78rem;
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+
+@media (min-width: 761px) {
+  .section {
+    --showcase-top-space: clamp(1.5rem, 2.6vw, 2.5rem);
+    min-height: calc(100svh - var(--stack-header-h, 80px));
+    padding-block: var(--showcase-top-space) 1rem;
+  }
+
+  .layout { padding-top: 0; }
+
+  .screen {
+    max-height: max(16rem, calc(100svh - var(--stack-header-h, 80px) - var(--showcase-top-space) - 3.75rem));
+  }
+}
+
+/* Extra scroll distance holds the composed view before the next card enters.
+   The existing section stack supplies the sticky positioning. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .section:global(.stack-card) {
+    margin-bottom: clamp(3rem, 8svh, 5rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 1.95rem; }
+  .copy { padding-bottom: 0; }
+  .title { font-size: clamp(2.3rem, 7.6vw, 3.5rem); }
+}
+
+@media (max-width: 390px) {
+  .title { text-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen video { transition: none; }
+}
