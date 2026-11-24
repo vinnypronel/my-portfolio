@@ -537,3 +537,106 @@ main:has([data-work-experience]) {
 .stack-root > .stack-card-last {
   position: relative;
 }
+
+/* Trading cards on /about lean toward the cursor. The rotation values come
+   from TiltCard as custom properties; the transition is what smooths a
+   stream of pointer events into motion. While the pointer is over the card
+   it is short, so the card tracks the cursor; on leave the longer duration
+   takes over and it eases back to flat. */
+.tilt-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.04);
+    box-shadow: 0 18px 38px rgb(28 27 25 / 0.22);
+    transition-duration: 110ms;
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero social marks. The glyph carries the destination's own colour on hover
+   and the name slides out beside it, wiped in with clip-path rather than
+   faded so it reads as lettering being drawn rather than a tooltip. */
+.social-link {
+  transition: color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--brand);
+}
+.social-glyph {
+  transition: transform 460ms cubic-bezier(0.34, 1.4, 0.44, 1);
+}
+.social-word {
+  position: absolute;
+  left: calc(100% + 0.4rem);
+  top: 50%;
+  white-space: nowrap;
+  color: var(--brand);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-0.6rem, -50%);
+  clip-path: inset(0 100% 0 0);
+  transition:
+    opacity 300ms ease,
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-link:hover .social-word,
+.social-link:focus-visible .social-word {
+  opacity: 1;
+  transform: translate(0, -50%);
+  clip-path: inset(0 0 0 0);
+}
+
+/* All three lift and tilt the same way, so the column reads as one set
+   rather than three marks each doing their own thing. */
+.social-link:hover .social-glyph,
+.social-link:focus-visible .social-glyph {
+  transform: translateY(-3px) scale(1.1) rotate(-7deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-glyph,
+  .social-word {
+    transition-duration: 1ms;
+  }
+  .social-link:hover .social-glyph,
+  .social-link:focus-visible .social-glyph {
+    transform: none;
+  }
+}
+
+/* Instagram is the one mark that is not a flat colour: the real logo and
+   logotype are both drawn in the brand gradient, so the hover state swaps
+   the glyph's paint to the gradient defined in HeroSocials and clips the
+   same ramp through the word. */
+.social-link[data-brand="instagram"]:hover .social-glyph,
+.social-link[data-brand="instagram"]:focus-visible .social-glyph {
+  fill: url(#ig-gradient);
+}
+.social-link[data-brand="instagram"] .social-word {
+  background-image: linear-gradient(
+    95deg,
+    #f58529 0%,
+    #dd2a7b 42%,
+    #8134af 72%,
+    #515bd4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DeafSharkCarousel } from "./DeafSharkCarousel";
 import { ShowcaseLink } from "./ShowcaseLink";
 import { returnToPortfolio } from "./return-to-portfolio";
 import { getLenis } from "@/lib/lenis";
 import {
   createDeafSharkFootage,
   deafSharkFootage,
-  playDeafSharkFootage,
   takeDeafSharkFootage,
 } from "./deaf-shark-footage";
 import styles from "./deaf-shark-intro.module.css";
@@ -23,32 +24,62 @@ export function DeafSharkIntro({ opening = false }: { opening?: boolean }) {
     if (opening || !media.current || !hero.current) return;
     const container = media.current;
     const visual = hero.current;
+    const stack = visual.closest<HTMLElement>("[data-intro-stack]");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     footage.current ??= takeDeafSharkFootage();
-    let visible = false;
+    let trigger: ScrollTrigger | undefined;
+    let frame = 0;
+    let progress = 0;
 
-    function update() {
-      if (motion.matches || !visible) {
+    const seek = () => {
+      frame = 0;
+      const video = footage.current;
+      if (!video || video.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(video.duration)) return;
+      video.currentTime = Math.min(progress * video.duration, Math.max(0, video.duration - 0.04));
+      video.dataset.playing = "true";
+    };
+
+    const scheduleSeek = (nextProgress: number) => {
+      progress = nextProgress;
+      if (!frame) frame = requestAnimationFrame(seek);
+    };
+
+    const setup = () => {
+      trigger?.kill();
+      trigger = undefined;
+      cancelAnimationFrame(frame);
+      frame = 0;
+
+      if (motion.matches || !stack) {
         footage.current?.pause();
-        if (motion.matches) footage.current?.remove();
+        footage.current?.remove();
         return;
       }
+
       const video = footage.current ??= createDeafSharkFootage();
+      video.pause();
+      video.loop = false;
+      video.preload = "auto";
       if (video.parentNode !== container) container.append(video);
-      playDeafSharkFootage(video);
-    }
+      video.addEventListener("loadedmetadata", seek, { once: true });
 
-    if (footage.current && !motion.matches) container.append(footage.current);
+      trigger = ScrollTrigger.create({
+        trigger: stack,
+        start: "top top",
+        end: "bottom bottom",
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress: nextProgress }) => scheduleSeek(nextProgress),
+      });
+      scheduleSeek(trigger.progress);
+    };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= 0.02;
-      update();
-    }, { threshold: 0.02 });
-    observer.observe(visual);
-    motion.addEventListener("change", update);
+    setup();
+    motion.addEventListener("change", setup);
     return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", update);
+      trigger?.kill();
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", setup);
+      footage.current?.removeEventListener("loadedmetadata", seek);
       footage.current?.pause();
       footage.current?.remove();
     };
@@ -108,24 +139,18 @@ export function DeafSharkIntro({ opening = false }: { opening?: boolean }) {
             <span data-intro-line>El Salvador,</span>
             <em data-intro-line>Roasted in Union</em>
           </h2>
-          <a className={styles.proceed} href="#showcase-scenes" onClick={scrollToShowcase} data-intro-line>
-            Scroll to explore <span aria-hidden="true">↓</span>
-          </a>
+          <div className={styles.actions} data-intro-line>
+            <a className={styles.proceed} href="#showcase-scenes" onClick={scrollToShowcase}>
+              Scroll to explore <span aria-hidden="true">↓</span>
+            </a>
+            <a className={styles.viewSite} href="https://deafsharkcoffee.com" target="_blank" rel="noreferrer">
+              View site <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <figure className={styles.menu} data-intro-menu>
-        <p className={styles.category}>Sandwiches</p>
-        <div className={styles.product} data-intro-product>
-          <img
-            src="/work-experience/deaf-pesto.webp"
-            alt="Deaf Shark Coffee’s chicken pesto sandwich"
-            width={460}
-            height={460}
-          />
-        </div>
-        <figcaption className={styles.productName}>Chicken Pesto</figcaption>
-      </figure>
+      <DeafSharkCarousel active={!opening} />
     </section>
   );
 }

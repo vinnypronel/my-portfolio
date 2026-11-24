@@ -7,7 +7,9 @@ import { useRef } from "react";
 import { site } from "@/data/site";
 import { Reveal, RevealLines } from "@/components/Reveal";
 import { ShowcaseLink } from "@/components/work-experience/ShowcaseLink";
-import Image from "next/image";
+import { HeroSocials } from "./HeroSocials";
+import { PortraitDistortion } from "./PortraitDistortion";
+
 
 /**
  * A focused introduction: one person, one portrait, and one clear offer.
@@ -48,15 +50,15 @@ export function Hero() {
             </div>
           </div>
           <Reveal immediate delay={0.45} y={16}>
-            <Image
-              src="/about/headshot.jpg"
-              alt={`Portrait of ${site.fullName}`}
-              width={1086}
-              height={1448}
-              priority
-              sizes="(min-width: 1024px) 390px, (min-width: 640px) 280px, 220px"
-              className="mx-auto h-auto w-full max-w-[220px] rounded-[6px] sm:max-w-[280px] lg:mr-0 lg:ml-auto lg:max-w-[390px]"
-            />
+            {/* justify-between pins the icon column to the left edge of this
+                grid cell, which lands it in the middle of the white space
+                between the copy and the portrait. Below lg there is no gap to
+                fill, so column-reverse drops the row under the portrait
+                instead of squeezing it alongside. */}
+            <div className="flex flex-col-reverse items-center gap-7 lg:flex-row lg:justify-between lg:gap-9">
+              <HeroSocials />
+              <PortraitDistortion alt={`Portrait of ${site.fullName}`} />
+            </div>
           </Reveal>
         </div>
       </motion.div>

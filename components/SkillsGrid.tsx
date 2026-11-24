@@ -5,6 +5,11 @@ const iconNames: Record<string, string> = {
 };
 
 const localIcons: Record<string, string> = {
+  Java: "/skills/java.svg",
+  Flask: "/skills/flask.svg",
+  Docker: "/skills/docker.svg",
+  "Cloudflare D1": "/skills/cloudflare.svg",
+  "Cloudflare R2": "/skills/cloudflare.svg",
   SQL: "/skills/database.svg",
   C: "/skills/c.svg",
   "Sanity.io": "/skills/sanity.svg",
@@ -17,28 +22,25 @@ const localIcons: Record<string, string> = {
 /** Categorized skills with visual marks so the stack reads at a glance. */
 export function SkillsGrid() {
   return (
-    <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-      {skillGroups.map((group, index) => {
-        const exploring = group.label === "Currently exploring";
-        return (
-          <div key={group.label} className={`border-t border-line pt-5 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${index === skillGroups.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
-            <h3 className={`eyebrow ${exploring ? "text-accent" : ""}`}>{group.label}</h3>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+    <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+      {skillGroups.map((group) => (
+          <div key={group.label} className="border-t border-line pt-4">
+            <h3 className="eyebrow">{group.label}</h3>
+            <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
               {group.skills.map((skill) => {
                 const iconName = iconNames[skill];
                 const src = localIcons[skill] ?? (iconName && `https://cdn.simpleicons.org/${iconName}`);
 
                 return (
-                  <li key={skill} className="flex items-center gap-3 rounded border border-line bg-ink-900/60 px-3 py-2.5 text-sm text-fg">
-                    {src && <img src={src} alt="" width={20} height={20} className="size-5 shrink-0 object-contain opacity-85" />}
+                  <li key={skill} className="flex items-center gap-2.5 rounded border border-line bg-ink-900/60 px-2.5 py-1.5 text-[13px] text-fg">
+                    {src && <img src={src} alt="" width={18} height={18} className="size-[18px] shrink-0 object-contain opacity-85" />}
                     <span>{skill}</span>
                   </li>
                 );
               })}
             </ul>
           </div>
-        );
-      })}
+      ))}
     </div>
   );
 }

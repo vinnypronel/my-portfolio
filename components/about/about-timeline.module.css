@@ -11,11 +11,11 @@
   --timeline-accent: #485762;
   --timeline-rule: rgb(34 38 42 / 0.14);
   isolation: isolate;
+  width: 92%;
+  max-width: 94rem;
   margin-top: clamp(4rem, 8vw, 7.5rem);
+  margin-inline: auto;
   padding: clamp(1.3rem, 4.25vw, 4rem);
-  border: 1px solid var(--timeline-rule);
-  border-radius: clamp(1rem, 2.5vw, 2rem);
-  background: color-mix(in srgb, var(--color-void) 89%, #dde2e5);
   color: var(--timeline-ink);
 }
 
@@ -27,7 +27,7 @@
 }
 
 .heading {
-  font-size: clamp(2.45rem, 5.4vw, 5.5rem);
+  font-size: clamp(2.45rem, 5vw, 5rem);
   font-weight: 550;
   line-height: 0.94;
   letter-spacing: -0.075em;
@@ -226,6 +226,7 @@
 }
 
 @media (max-width: 670px) {
+  .timeline { width: 100%; }
   .heading { font-size: clamp(2rem, 10vw, 2.45rem); }
   .panel { grid-template-columns: 1fr; }
   .story h3 { max-width: 18ch; }

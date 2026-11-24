@@ -6,7 +6,7 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
-    skills: ["JavaScript", "TypeScript", "PHP", "SQL", "Python", "C"],
+    skills: ["JavaScript", "TypeScript", "Java", "PHP", "SQL", "Python"],
   },
   {
     label: "Frontend",
@@ -14,7 +14,14 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: "Backend & Data",
-    skills: ["Node.js / Express", "MySQL", "Supabase (Postgres)"],
+    skills: [
+      "Node.js / Express",
+      "Flask",
+      "MySQL",
+      "Supabase (Postgres)",
+      "Cloudflare D1",
+      "Cloudflare R2",
+    ],
   },
   {
     label: "Tools & Platforms",
@@ -22,13 +29,10 @@ export const skillGroups: SkillGroup[] = [
       "Git / GitHub",
       "Figma",
       "Vercel",
+      "Docker",
       "Sanity.io",
       "Google Charts",
       "FileZilla",
     ],
-  },
-  {
-    label: "Currently exploring",
-    skills: ["Claude Code", "Antigravity", "Agentic dev workflows"],
   },
 ];

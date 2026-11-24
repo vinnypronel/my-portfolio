@@ -208,6 +208,10 @@
   font: 600 clamp(1rem, 2.4vw, 2.65rem)/1 Georgia, serif;
 }
 
+.experience[data-motion="on"] .introStack { height: 240svh; position: relative; }
+.experience[data-motion="on"] .introStack > section { position: sticky; top: 0; height: 100svh; }
+/* Let the first showcase scene enter only during the final stretch of the intro scrub. */
+.experience[data-motion="on"] .introStack + .chapter { margin-top: -12svh; }
 .experience[data-motion="on"] .chapter { min-height: 245svh; }
 .experience[data-motion="on"] .chapter + .chapter { margin-top: -100svh; }
 .experience[data-motion="on"] .stage { position: sticky; top: 0; height: 100svh; }
@@ -308,13 +312,13 @@
 
 /* Deaf Shark uses the original transparent cup and bag as independent layers. */
 .deaf { --scene-bg: #efe0c6; --scene-ink: #2c1a11; --peek-bg: #362219; --peek-ink: #fff0d9; }
-.deafHero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(0.8rem, 2vw, 3rem); padding: 5.2rem var(--edge) 2.2rem; }
+.deafHero { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: clamp(0.8rem, 2vw, 3rem); padding: 5.2rem var(--edge) 2.2rem; }
 .deafLogo { width: clamp(3.5rem, 7vh, 5.8rem); margin-bottom: 1.15rem; }
 .deafCopy { position: relative; z-index: 1; }
 .deafCopy h2 {
   margin-top: 0.65rem;
   font-family: Georgia, serif;
-  font-size: clamp(2.85rem, min(7.2vw, 10vh), 7.25rem);
+  font-size: clamp(2.85rem, min(5.6vw, 9vh), 5.75rem);
   font-weight: 700;
   line-height: 0.87;
   letter-spacing: -0.082em;
@@ -325,18 +329,16 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  width: min(112%, 46rem);
+  width: 100%;
   height: clamp(13rem, 62svh, 38rem);
   justify-self: end;
-  transform: translateX(4%);
 }
-.deafProductBack { position: absolute; inset: 3% 2% 4%; z-index: -1; border: 1px solid #3f26152e; border-radius: 49% 49% 0.55rem 0.55rem; background: radial-gradient(ellipse at 55% 36%, #f3deae, #c4a076 70%, #826142); }
-.deafCup { position: absolute; z-index: 2; left: 13%; width: 43%; transform-origin: 50% 55%; }
+.deafProducts { position: absolute; inset: 0; z-index: 2; display: grid; align-items: center; }
+.deafCup { position: absolute; z-index: 2; left: -3%; width: 35%; transform: rotate(9deg); transform-origin: 50% 55%; }
 .deafCup img { width: 100%; height: min(45svh, 27rem); object-fit: contain; filter: drop-shadow(0.8rem 1.1rem 1rem #35200b60); }
-.deafBag { position: absolute; z-index: 3; left: -4%; bottom: 17%; width: 22%; transform: rotate(-10deg); filter: drop-shadow(0.45rem 0.6rem 0.55rem #35200b55); }
-.deafArtwork { position: absolute; right: -3%; top: 22%; z-index: 1; overflow: hidden; width: 43%; aspect-ratio: 1.28; border: 1px solid #3f26152e; border-radius: 48% 48% 0.6rem 0.6rem; box-shadow: 0.75rem 1rem 1.5rem #35200b35; }
-.deafArtwork img { position: absolute; top: 50%; left: 50%; width: 135%; max-width: none; height: auto; transform: translate(-50%, -50%); }
-.deafProductLabel { position: absolute; right: 3%; bottom: 7%; border-radius: 50vw; background: #fff2d9; padding: 0.38rem 0.68rem; font: 600 0.64rem/1.1 var(--font-mono); text-transform: uppercase; }
+.deafBag { position: absolute; z-index: 3; left: -18%; bottom: 17%; width: 24%; transform: rotate(-10deg); filter: drop-shadow(0.45rem 0.6rem 0.55rem #35200b55); }
+.deafArtwork { position: absolute; inset: 3% 5% 4% 11%; z-index: 1; overflow: hidden; border: 1px solid #3f26152e; border-radius: 49% 49% 0.55rem 0.55rem; background: #d67c36; box-shadow: 0.5rem 0.8rem 1.4rem #35200b25; }
+.deafArtwork img { position: absolute; inset: -6% -12%; width: 124%; max-width: none; height: 112%; object-fit: cover; }
 
 .aio { --scene-bg: #181815; --scene-ink: #fff; --peek-bg: #f3eee7; --peek-ink: #201b17; }
 .aio .heroShade { background: linear-gradient(180deg, #080c10ad, #080a0b45 40%, #08090bd9); }
@@ -433,13 +435,11 @@
   .deafLogo { width: clamp(2.3rem, 6svh, 3.75rem); margin-bottom: 0.6rem; }
   .deafCopy h2 { font-size: clamp(2.6rem, min(10.8vw, 7.25svh), 4.65rem); }
   .deafCopy h2 br:nth-of-type(1) { display: none; }
-  .deafProduct { height: clamp(9rem, 29svh, 16rem); width: min(104%, 26rem); transform: translateX(2%); }
-  .deafCup { left: 14%; width: 45%; }
+  .deafProduct { height: clamp(9rem, 29svh, 16rem); width: min(100%, 26rem); }
+  .deafCup { left: 15%; width: 35%; }
   .deafCup img { height: min(27svh, 14rem); }
   .deafBag { left: -1%; bottom: 16%; width: 21%; }
-  .deafArtwork { right: -1%; top: 18%; width: 43%; }
-  .deafProductLabel { font-size: 0.55rem; }
-  .deafProductBack { inset: 0 2% 4%; }
+  .deafArtwork { inset: 0 0 4% 24%; }
   .aioCopy, .wicysCopy, .daysCopy { padding-top: 4rem; }
   .aio .mediaLayer img, .aio .mediaLayer video { object-position: 62% center; }
   .aioLogo { width: min(7.7rem, 23vw); }

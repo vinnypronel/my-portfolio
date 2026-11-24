@@ -49,17 +49,17 @@ function DeafSharkHero() {
         <h2>Coffee from<br /> El Salvador,<br /><em>Roasted in Union</em></h2>
       </div>
       <div className={styles.deafProduct}>
-        <div className={styles.deafProductBack} aria-hidden="true" data-scene-depth />
-        <div className={styles.deafBag} data-scene-object="bag">
-          <SceneImage file="deaf-bag.webp" eager />
-        </div>
-        <div className={styles.deafCup} data-scene-object="cup">
-          <SceneImage file="deaf-matcha.webp" alt="Deaf Shark strawberry matcha" eager />
-        </div>
         <div className={styles.deafArtwork}>
           <SceneImage file="deaf-artwork.png" alt="Deaf Shark coffee artwork" eager />
         </div>
-        <p className={styles.deafProductLabel}>Strawberry Matcha</p>
+        <div className={styles.deafProducts} data-scene-object="products">
+          <div className={styles.deafBag}>
+            <SceneImage file="deaf-bag.webp" eager />
+          </div>
+          <div className={styles.deafCup}>
+            <SceneImage file="deaf-matcha.webp" alt="Deaf Shark strawberry matcha" eager />
+          </div>
+        </div>
       </div>
     </div>
   );

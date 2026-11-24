@@ -1,0 +1,51 @@
+.frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.surface {
+  transform: perspective(900px) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg));
+  transition: transform 400ms cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .surface { transform: none; transition: none; }
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* A shallow backing and a paper-colored mat lift the photo off the page.
+   They sit outside its measured bounds so the fluid still aligns exactly. */
+.frame::before {
+  z-index: -1;
+  border: 1px solid #d5cec4;
+  background: #fffcf7;
+  box-shadow: 0 2px 4px #32271c0d, 0 18px 38px -16px #32271c40;
+}
+
+.frame::after {
+  z-index: -2;
+  transform: translate(11px, 13px);
+  border: 1px solid #c9bbaa;
+  background: #e5dacc;
+  box-shadow: 0 12px 24px -16px #32271c38;
+}
+
+@media (max-width: 639px) {
+  .frame::before,
+  .frame::after {
+    inset: -7px;
+    border-radius: 10px;
+  }
+
+  .frame::after {
+    transform: translate(7px, 9px);
+  }
+}

@@ -6,29 +6,8 @@ import { WorkExperienceEntry } from "@/components/home/WorkExperienceEntry";
 import { CaseStudyRow } from "@/components/CaseStudyRow";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
-import { ScrubVideo } from "@/components/video/ScrubVideo";
 import { featuredProjects } from "@/data/projects";
 import { site } from "@/data/site";
-
-/* Candidate-first: this used to be a client-intake explainer. It now says how
-   I think about building, which is the thing a hiring manager is reading for. */
-const processSteps = [
-  {
-    index: "01",
-    title: "Design the system first",
-    body: "Knowing how to shape a system matters more than writing syntax from memory. Schema, data flow, and failure cases get decided before the first component, because those are the decisions that are expensive to undo.",
-  },
-  {
-    index: "02",
-    title: "Ship it where it counts",
-    body: "Every client build runs in production with real money moving through it. An ordering flow with 100 users behind it teaches you things no course project can, starting with what happens when it breaks at 7pm on a Saturday.",
-  },
-  {
-    index: "03",
-    title: "Then check whether it worked",
-    body: "The research half exists for this. Designing a study, running it, and reading the result honestly is the same discipline as shipping software, and it is why I trust the things I build.",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -55,11 +34,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Process, scroll-bound */}
-      <div className="mt-28 sm:mt-40">
-        <ScrubVideo eyebrow="How I build" steps={processSteps} />
-      </div>
 
       {/* Tracks */}
       <section className="w-full pt-28 pb-20 sm:pt-36 lg:pb-24">

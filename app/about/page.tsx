@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AboutTimeline, type Milestone } from "@/components/about/AboutTimeline";
+import { TiltCard } from "@/components/about/TiltCard";
 import { Reveal, RevealLines } from "@/components/Reveal";
 import { SkillsGrid } from "@/components/SkillsGrid";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -466,7 +467,7 @@ export default function AboutPage() {
       <section aria-labelledby="skills-title" className="mt-24">
         <SectionHeading id="skills-title" title="My stack in practice." />
         <Reveal delay={0.1}>
-          <div className="mt-12">
+          <div className="mt-8">
             <SkillsGrid />
           </div>
         </Reveal>
@@ -575,19 +576,7 @@ export default function AboutPage() {
             <ul aria-label="Pokémon and sports cards" className="mt-6 grid max-w-[20rem] grid-cols-3 gap-3 sm:mt-7 sm:max-w-[28rem] sm:gap-4">
               {tradingCards.map((card) => (
                 <li key={card.src} className="min-w-0">
-                  <figure>
-                    <div className="relative aspect-[5/7] overflow-hidden rounded-[5%] bg-ink-900 shadow-sm">
-                      <Image
-                        src={card.src}
-                        alt={card.alt}
-                        fill
-                        sizes="(min-width: 640px) 139px, (min-width: 360px) 99px, 28vw"
-                        className="object-cover"
-                        style={{ transform: `scale(${card.scale})` }}
-                      />
-                    </div>
-                    <figcaption className="mt-2 text-xs font-medium text-fg-soft sm:text-sm">{card.name}</figcaption>
-                  </figure>
+                  <TiltCard {...card} />
                 </li>
               ))}
             </ul>

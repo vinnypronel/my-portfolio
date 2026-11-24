@@ -23,8 +23,7 @@ const masks = {
   days: ["inset(0% 0% 100% 0% round 64px)", "inset(0% 0% 0% 0% round 0px)"],
 };
 const objectMotion = {
-  bag: { xPercent: -58, yPercent: -27, scale: 1.12, rotation: -24 },
-  cup: { xPercent: 8, yPercent: -49, scale: 1.45, rotation: -12 },
+  products: { yPercent: -7, scale: 1.035 },
   standard: { yPercent: -13, scale: 1.07 },
 };
 
@@ -106,12 +105,17 @@ export function WorkExperience() {
         if (copy) local.to(copy, { yPercent: -8, duration: 1, ease: "none" }, 0);
         objects.forEach((object) => {
           const name = object.dataset.sceneObject;
-          const motion = name === "bag" || name === "cup" ? objectMotion[name] : objectMotion.standard;
+          const motion = name === "products" ? objectMotion.products : objectMotion.standard;
           local.to(object, { ...motion, duration: 1, ease: "power1.inOut" }, 0);
         });
         if (peek) local.fromTo(peek, { yPercent: 105 }, { yPercent: 0, duration: 0.22, ease: "power2.out" }, 0.16);
 
-        if (id !== "deaf") {
+        if (id === "deaf") {
+          gsap.fromTo(visual, { borderRadius: "48px 48px 0 0" }, {
+            borderRadius: "0px 0px 0 0", ease: "none",
+            scrollTrigger: { trigger: chapter, start: "top bottom", end: "top top", scrub: true },
+          });
+        } else {
           const [from, to] = masks[id];
           const transition = gsap.timeline({
             scrollTrigger: {
@@ -166,7 +170,7 @@ export function WorkExperience() {
         <span className={styles.exitFront}>Exit</span>
       </Link>
 
-      <DeafSharkIntro />
+      <div className={styles.introStack} data-intro-stack><DeafSharkIntro /></div>
 
       {scenes.map(({ id, project, role, contribution, Hero, peek }, index) => (
         <section
