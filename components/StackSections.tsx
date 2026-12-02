@@ -32,6 +32,16 @@ export function StackSections() {
     let observer: ResizeObserver | null = null;
     let pendingFrame = 0;
 
+    const collect = () => {
+      if (root.getAttribute("data-stack") === "off") return [];
+      const found = Array.from(root.children).filter(isCard);
+      // The footer is a sibling of <main>, not a child, but it is the last
+      // panel in the stack: it slides over the pinned sections.
+      const footer = document.querySelector("footer[data-site-footer]");
+      if (found.length && footer && isCard(footer)) found.push(footer);
+      return found;
+    };
+
     const measure = (targets: HTMLElement[]) => {
       for (const card of targets) {
         const height = `${Math.ceil(card.offsetHeight)}px`;
@@ -54,7 +64,7 @@ export function StackSections() {
     const start = () => {
       stop();
       if (root.getAttribute("data-stack") === "off") return;
-      cards = Array.from(root.children).filter(isCard);
+      cards = collect();
       if (cards.length < 2) {
         cards = [];
         return;
@@ -74,9 +84,7 @@ export function StackSections() {
     };
 
     const needsSync = () => {
-      const nextCards = root.getAttribute("data-stack") === "off"
-        ? []
-        : Array.from(root.children).filter(isCard);
+      const nextCards = collect();
       if (nextCards.length < 2) return cards.length > 0 || root.classList.contains("stack-root");
       return !root.classList.contains("stack-root") || nextCards.length !== cards.length ||
         nextCards.some((card, index) => card !== cards[index] ||
@@ -93,7 +101,8 @@ export function StackSections() {
     // Ignore descendant animations and our own already-synchronized writes.
     const sections = new MutationObserver((records) => {
       const touchesStack = records.some(({ target }) =>
-        target === root || target.parentNode === root);
+        target === root || target.parentNode === root ||
+        (target instanceof Element && target.matches("footer[data-site-footer]")));
       if (!touchesStack || !needsSync() || pendingFrame) return;
       pendingFrame = requestAnimationFrame(() => {
         pendingFrame = 0;

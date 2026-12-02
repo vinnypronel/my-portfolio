@@ -10,7 +10,6 @@ import { getLenis } from "@/lib/lenis";
 import {
   createDeafSharkFootage,
   deafSharkFootage,
-  takeDeafSharkFootage,
 } from "./deaf-shark-footage";
 import styles from "./deaf-shark-intro.module.css";
 
@@ -26,7 +25,6 @@ export function DeafSharkIntro({ opening = false }: { opening?: boolean }) {
     const visual = hero.current;
     const stack = visual.closest<HTMLElement>("[data-intro-stack]");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    footage.current ??= takeDeafSharkFootage();
     let trigger: ScrollTrigger | undefined;
     let frame = 0;
     let progress = 0;

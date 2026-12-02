@@ -1,62 +1,79 @@
+"use client";
+
+import { useState } from "react";
 import { site } from "@/data/site";
 
-/**
- * Resume block. Candidate-first: the software engineering version is the
- * answer to "what are you", so it gets the page. The AI/ML and data cuts stay
- * downloadable underneath for roles that lean that way, but they no longer
- * sit as three equal tabs, which read as hedging.
- *
- * Files live in public/resume/ and are listed in data/site.ts; the first
- * entry is the default. No client state, so this ships no JS.
- */
+type ResumeKey = (typeof site.resumes)[number]["key"];
+
 export function ResumeSwitcher() {
-  const [primary, ...secondary] = site.resumes;
+  const [activeKey, setActiveKey] = useState<ResumeKey>(site.resumes[0].key);
+  const active = site.resumes.find((resume) => resume.key === activeKey) ?? site.resumes[0];
 
   return (
-    <div>
-      <p className="eyebrow">{primary.label}</p>
-      <p className="prose-measure mt-5">{primary.blurb}</p>
+    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-4">
+        <p className="eyebrow">Resume</p>
+        <h1 className="display-xl mt-6 font-semibold text-fg">Three versions.<br />Read them here.</h1>
+        <p className="prose-measure mt-8">
+          Pick the version that fits the role. Every resume is available to read here and download as a PDF.
+        </p>
 
-      <ul className="mt-6 flex flex-col gap-2 font-mono text-[12px] tracking-[0.06em] text-fg-soft">
-        {primary.focus.map((f) => (
-          <li key={f} className="flex gap-3">
-            <span aria-hidden className="mt-2 h-px w-4 shrink-0 bg-accent" />
-            {f}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-10 flex flex-wrap gap-3">
-        <a href={primary.file} download={primary.downloadName} className="btn btn-primary">
-          Download PDF
-        </a>
-        <a
-          href={primary.file}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-ghost"
-        >
-          Open in new tab
-        </a>
-      </div>
-
-      <div className="mt-12 border-t border-line pt-6">
-        <p className="eyebrow">Also available</p>
-        <ul className="mt-5 flex flex-col divide-y divide-line border-y border-line">
-          {secondary.map((r) => (
-            <li key={r.key} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-4">
-              <span className="text-sm text-fg">{r.label}</span>
-              <a
-                href={r.file}
-                download={r.downloadName}
-                className="footer-link font-mono text-[11px] tracking-[0.14em] uppercase"
-              >
-                Download PDF
-              </a>
-            </li>
+        <div className="mt-10" role="tablist" aria-label="Resume versions">
+          {site.resumes.map((resume, index) => (
+            <button
+              key={resume.key}
+              id={`resume-tab-${resume.key}`}
+              type="button"
+              role="tab"
+              aria-selected={resume.key === active.key}
+              aria-controls="resume-preview"
+              onClick={() => setActiveKey(resume.key)}
+              className={`group flex w-full items-center gap-5 border-t border-line py-5 text-left transition-colors last:border-b focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${resume.key === active.key ? "text-fg" : "text-fg-soft hover:text-fg"}`}
+            >
+              <span className="font-mono text-xs text-fg-faint">{String(index + 1).padStart(2, "0")}</span>
+              <span className="flex-1 text-base font-medium">{resume.label}</span>
+              <span aria-hidden="true" className={`text-accent transition-opacity ${resume.key === active.key ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>↗</span>
+            </button>
           ))}
-        </ul>
+        </div>
+
+        <div className="mt-8" aria-live="polite">
+          <p className="eyebrow">{active.label} focus</p>
+          <p className="mt-4 leading-relaxed text-fg-soft">{active.blurb}</p>
+          <ul className="mt-5 space-y-2 font-mono text-xs text-fg-soft">
+            {active.focus.map((item) => (
+              <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-accent" />{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={active.file} download={active.downloadName} className="btn btn-primary">Download PDF</a>
+          <a href={active.file} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Open PDF ↗</a>
+        </div>
       </div>
+
+      <section
+        id="resume-preview"
+        role="tabpanel"
+        aria-labelledby={`resume-tab-${active.key}`}
+        className="min-w-0 lg:col-span-8"
+      >
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
+          <p className="eyebrow">On-page preview</p>
+          <p className="font-mono text-xs text-fg-soft">{active.label}</p>
+        </div>
+        <iframe
+          key={active.key}
+          src={`${active.file}#view=FitH`}
+          title={`${active.label} resume PDF`}
+          className="w-full border border-line bg-white"
+          style={{ height: "min(85svh, 1050px)" }}
+        />
+        <p className="mt-3 text-sm text-fg-soft">
+          If your browser cannot show the PDF here, <a href={active.file} target="_blank" rel="noopener noreferrer" className="link-sweep text-fg">open it directly ↗</a>.
+        </p>
+      </section>
     </div>
   );
 }

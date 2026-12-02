@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { getLenis } from "@/lib/lenis";
 import { DeafSharkIntro } from "./DeafSharkIntro";
-import { createDeafSharkFootage, passDeafSharkFootage, playDeafSharkFootage } from "./deaf-shark-footage";
 import styles from "./deaf-shark-intro.module.css";
 
 export function ExperienceEntrance({ origin, navigate, dismiss }: {
@@ -22,10 +21,6 @@ export function ExperienceEntrance({ origin, navigate, dismiss }: {
     if (!layer || !media) return;
 
     const target = media.getBoundingClientRect();
-    const footage = createDeafSharkFootage();
-    media.append(footage);
-    playDeafSharkFootage(footage);
-
     const lenis = getLenis();
     const wasScrolling = lenis && !lenis.isStopped;
     if (wasScrolling) lenis.stop();
@@ -35,7 +30,6 @@ export function ExperienceEntrance({ origin, navigate, dismiss }: {
     const context = gsap.context(() => {
       gsap.timeline({
         onComplete: () => {
-          passDeafSharkFootage(footage);
           navigate();
         },
       })
@@ -73,10 +67,6 @@ export function ExperienceEntrance({ origin, navigate, dismiss }: {
       window.removeEventListener("popstate", dismiss);
       window.removeEventListener("keydown", onEscape);
       context.revert();
-      if (footage.parentNode === media) {
-        footage.pause();
-        footage.remove();
-      }
       delete document.documentElement.dataset.experienceEntering;
       if (wasScrolling) lenis.start();
     };

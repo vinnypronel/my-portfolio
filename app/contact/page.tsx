@@ -75,9 +75,7 @@ export default function ContactPage() {
 
         <div className="lg:col-span-6 lg:col-start-7">
           <Reveal immediate delay={0.4}>
-            <div className="rounded-[6px] border border-line bg-ink-900 p-7 sm:p-10">
-              <ContactForm />
-            </div>
+            <ContactForm />
           </Reveal>
         </div>
       </div>

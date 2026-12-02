@@ -1,6 +1,8 @@
 .link {
   position: relative;
   display: inline-block;
+  padding: 14px 13px;
+  margin: -14px -13px;
   white-space: nowrap;
   transition: color 180ms ease;
 }
@@ -10,7 +12,7 @@
 .link::before,
 .link::after {
   position: absolute;
-  top: 0;
+  top: 14px;
   color: var(--color-accent);
   opacity: 0;
   pointer-events: none;
@@ -18,13 +20,13 @@
 }
 
 .link::before {
-  right: calc(100% + 0.15em);
+  right: calc(100% - 13px + 0.15em);
   transform: translate(-0.18em, -0.65em) rotate(-12deg);
   content: "[";
 }
 
 .link::after {
-  left: calc(100% + 0.15em);
+  left: calc(100% - 13px + 0.15em);
   transform: translate(0.18em, -0.9em) rotate(12deg);
   content: "]";
 }
@@ -42,6 +44,8 @@
     opacity: 1;
   }
 }
+
+.label { position: relative; display: inline-block; }
 
 .label[data-scrambled] { color: transparent; }
 
@@ -63,4 +67,67 @@
   .link, .link::before, .link::after { transition: none; }
   .label[data-scrambled] { color: inherit; }
   .label[data-scrambled]::after { display: none; }
+}
+
+/* The wordmark gets the same brackets as the nav links, but it cannot reuse
+   .link: that class carries the nav links' own padding, which would fight
+   the leading space the home page reserves for the portrait chip, and its
+   bracket offsets are measured from that padding. These sit on an inner
+   span wrapped tight around the name and its accent period, so the brackets
+   land either side of "Vincent Pronel." wherever the link itself is padded. */
+.brandLink {
+  position: relative;
+}
+
+.wordmark {
+  position: relative;
+  display: inline-block;
+  /* The link is a shrinkable flex item, so without this the accent period
+     can wrap onto its own line inside this span. */
+  white-space: nowrap;
+}
+
+.wordmark::before,
+.wordmark::after {
+  position: absolute;
+  top: 0;
+  color: var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+.wordmark::before {
+  right: calc(100% + 0.2em);
+  transform: translate(-0.18em, -0.65em) rotate(-12deg);
+  content: "[";
+}
+
+.wordmark::after {
+  left: calc(100% + 0.2em);
+  transform: translate(0.18em, -0.9em) rotate(12deg);
+  content: "]";
+}
+
+.brandLink:focus-visible .wordmark::before,
+.brandLink:focus-visible .wordmark::after {
+  transform: none;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .brandLink:hover .wordmark::before,
+  .brandLink:hover .wordmark::after {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark::before,
+  .wordmark::after {
+    transition: none;
+  }
 }

@@ -270,7 +270,7 @@ export const projects: Project[] = [
     timeframe: "Aug to Sep 2026",
     client: "Deaf Shark Coffee, Union NJ",
     role: "Freelance designer & developer (solo)",
-    stack: ["Next.js", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     problem:
       "A roaster with a storefront and no way to take an order online. This was the first client I walked into cold, with no introduction and no connection: I explained what a custom ordering and account system would do for the shop, and they let me build it.",
     built: [

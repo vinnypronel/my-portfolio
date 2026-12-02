@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { categoryMeta } from "@/data/categories";
 import { ProjectVisual } from "./ProjectVisual";
+import { TechStackLogos } from "./TechStackLogos";
 
 /**
  * Large alternating case-study row for the home page: oversized visual on
@@ -44,19 +45,16 @@ export function CaseStudyRow({
           <span className="text-fg-faint">{String(index + 1).padStart(2, "0")}</span>
           <span>{meta.shortLabel}</span>
           {project.timeframe && (
-            <>
-              <span aria-hidden className="h-px w-6 bg-line-strong" />
-              <span>{project.timeframe}</span>
-            </>
+            <span>{project.timeframe}</span>
           )}
         </div>
         <h3 className="display-md mt-5 font-semibold text-fg transition-colors duration-300 group-hover:text-accent">
           {project.title}
         </h3>
         <p className="prose-measure mt-4">{project.oneLiner}</p>
-        <p className="mt-6 font-mono text-xs tracking-[0.08em] text-fg-faint">
-          {project.stack.slice(0, 4).join("  /  ")}
-        </p>
+        <div className="mt-6">
+          <TechStackLogos stack={project.stack} />
+        </div>
         <span className="link-sweep mt-8 inline-block font-mono text-[13px] tracking-[0.08em] text-fg uppercase">
           View case study
         </span>

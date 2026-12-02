@@ -4,6 +4,7 @@ import { researchNarratives } from "@/data/research";
 import { ResearchFinding } from "@/components/ResearchFinding";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Reveal, RevealLines } from "@/components/Reveal";
+import { SocialIcon } from "@/components/SocialLinks";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -20,24 +21,50 @@ export const metadata: Metadata = {
 
 export default function ResearchPage() {
   return (
-    <div className="container-site pt-36 pb-8 sm:pt-44">
-      <header>
-        <Reveal immediate>
-          <p className="eyebrow">Research</p>
-        </Reveal>
-        <RevealLines
-          immediate
-          delay={0.1}
-          as="h1"
-          className="display-xl mt-6 font-semibold text-fg"
-          lines={["Findings worth", "reading closely."]}
-        />
-        <Reveal immediate delay={0.4}>
-          <p className="prose-measure mt-8">
-            Two completed studies, one in data-driven economic analysis and one
-            in human-AI interaction, plus one study still in progress. Full
-            methodology included, because rigor is the point.
-          </p>
+    <div data-research-page className="container-site pt-36 pb-8 sm:pt-44">
+      <header className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(280px,390px)] lg:items-center lg:gap-16">
+        <div>
+          <Reveal immediate>
+            <p className="eyebrow">Research</p>
+          </Reveal>
+          <RevealLines
+            immediate
+            delay={0.1}
+            as="h1"
+            className="display-xl mt-6 font-semibold text-fg"
+            lines={["Findings worth", "reading closely."]}
+          />
+          <Reveal immediate delay={0.4}>
+            <p className="prose-measure mt-8">
+              Two completed studies, one in data-driven economic analysis and one
+              in human-AI interaction, plus one study still in progress. Full
+              methodology included, because rigor is the point.
+            </p>
+          </Reveal>
+        </div>
+        <Reveal immediate delay={0.5}>
+          <nav aria-label="Research sections">
+            <p className="eyebrow mb-4">Explore the studies</p>
+            <ol className="divide-y divide-line border-y border-line">
+              {researchNarratives.map((study, index) => (
+                <li key={study.id}>
+                  <a href={`#${study.id}`} className="group flex gap-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span className="pt-1 font-mono text-xs text-fg-faint">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <span className="block font-medium text-fg transition-colors group-hover:text-accent group-focus-visible:text-accent">
+                        {study.title}
+                      </span>
+                      <span className="mt-1 block text-xs text-fg-faint">
+                        {study.topic}{study.status === "in-progress" && " · In progress"}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </Reveal>
       </header>
 
@@ -78,6 +105,42 @@ export default function ResearchPage() {
                           <dd>{study.team}</dd>
                         </div>
                       )}
+                      {study.teamMembers && (
+                        <div className="mt-3">
+                          <dt className="eyebrow">Research team</dt>
+                          <dd className="mt-3">
+                            <ul className="divide-y divide-line border-y border-line">
+                              {study.teamMembers.map((person) => (
+                                <li key={person.name}>
+                                  <a
+                                    href={person.linkedin}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${person.name} on LinkedIn (opens in a new tab)`}
+                                    className="group flex min-w-0 items-center gap-3 py-3"
+                                  >
+                                    <Image
+                                      src={person.image}
+                                      alt=""
+                                      width={44}
+                                      height={44}
+                                      sizes="44px"
+                                      className="size-11 shrink-0 rounded-full object-cover"
+                                    />
+                                    <span className="min-w-0">
+                                      <span className="block font-medium text-fg transition-colors group-hover:text-[#0a66c2]">
+                                        {person.name}
+                                      </span>
+                                      <span className="block text-xs text-fg-faint">{person.role}</span>
+                                    </span>
+                                    <SocialIcon name="linkedin" className="ml-auto size-4 shrink-0 text-[#0a66c2]" />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      )}
                       {study.presentation && (
                         <div className="mt-3 border-l border-accent pl-4">
                           <dt className="eyebrow">Presented at</dt>
@@ -85,6 +148,24 @@ export default function ResearchPage() {
                         </div>
                       )}
                     </dl>
+                    {study.poster && !study.teamMembers && (
+                      <a
+                        href={`#${study.id}-poster`}
+                        className="group mt-6 block max-w-[18rem] border-t border-line pt-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                      >
+                        <Image
+                          src={study.poster.src}
+                          alt=""
+                          width={360}
+                          height={270}
+                          sizes="(max-width: 1024px) 100vw, 288px"
+                          className="aspect-[4/3] w-full object-contain"
+                        />
+                        <span className="mt-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.12em] text-fg transition-colors group-hover:text-accent">
+                          View research poster <span aria-hidden="true">↓</span>
+                        </span>
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -122,41 +203,40 @@ export default function ResearchPage() {
                   {study.findings.length > 0 && (
                     <div>
                       <p className="eyebrow">Findings</p>
-                      <div className="mt-5 flex flex-col gap-4">
+                      <div className="mt-5 border-b border-line">
                         {study.findings
                           .filter((f) => f.emphasis)
                           .map((f) => (
                             <ResearchFinding key={f.label} finding={f} />
                           ))}
-                        <div className="grid gap-4 sm:grid-cols-2">
-                          {study.findings
-                            .filter((f) => !f.emphasis)
-                            .map((f) => (
-                              <ResearchFinding key={f.label} finding={f} />
-                            ))}
-                        </div>
+                        {study.findings
+                          .filter((f) => !f.emphasis)
+                          .map((f) => (
+                            <ResearchFinding key={f.label} finding={f} />
+                          ))}
                       </div>
                     </div>
                   )}
 
-                  {study.showChart && (
-                    <figure className="m-0">
+                  {study.poster && (
+                    <figure id={`${study.id}-poster`} className="m-0 scroll-mt-28">
                       <p className="eyebrow">The poster</p>
-                      {/* The conference poster carries all four Google Charts
-                          figures, so it replaces the separate chart exports.
-                          Its own 4:3 ratio, not a crop: forcing it into a
-                          letterbox would cut the findings off. */}
+                      {/* Both conference posters are 4:3. Preserve every edge,
+                          then offer the full-size file for detailed reading. */}
                       <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-ink-900">
                         <Image
-                          src="/research/jobs-vs-wages-poster.jpg"
-                          alt="The Jobs vs. Wages research poster: a scatter plot of unemployment rate against median household income for all 52 states and territories with a weak negative trendline, two further scatter plots for poverty rate, a four-attribute correlation matrix, and the key findings listing r values of -0.3753, 0.8533, 0.7872 and -0.7366"
+                          src={study.poster.src}
+                          alt={study.poster.alt}
                           fill
                           sizes="(max-width: 1024px) 100vw, 58vw"
                           className="object-contain"
                         />
                       </div>
-                      <figcaption className="mt-3 font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase">
-                        Presented at the GMiS Research Posters Competition, Albuquerque
+                      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase">
+                        <span>{study.poster.caption}</span>
+                        <a href={study.poster.src} target="_blank" rel="noopener noreferrer" className="link-sweep text-fg">
+                          Open full-size poster ↗
+                        </a>
                       </figcaption>
                     </figure>
                   )}

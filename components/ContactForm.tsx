@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { ShowcaseButton } from "@/components/work-experience/ShowcaseLink";
 import { site } from "@/data/site";
 
 type FormStatus = "idle" | "sending" | "sent" | "unavailable";
@@ -200,9 +201,9 @@ export function ContactForm() {
       )}
 
       <div className="flex flex-wrap items-center gap-6">
-        <button type="submit" disabled={status === "sending"} className="btn btn-primary disabled:opacity-60">
+        <ShowcaseButton type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending" : "Send message"}
-        </button>
+        </ShowcaseButton>
         <a
           href={`mailto:${site.email}`}
           className="link-sweep font-mono text-[12px] tracking-[0.12em] text-fg-soft uppercase hover:text-fg"

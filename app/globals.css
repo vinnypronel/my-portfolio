@@ -302,9 +302,54 @@ html.overlay-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* Release <main>'s opacity when the first-paint animation ends. */
-main.rise {
-  animation-fill-mode: backwards;
+html[data-route="out"] main {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 100ms ease, transform 100ms ease;
+}
+
+html[data-route="in"] main {
+  animation: route-page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes route-page-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.route-line {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 200;
+  height: 3px;
+  pointer-events: none;
+  transform-origin: left;
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.route-line[data-phase="enter"] {
+  opacity: 1;
+  /* Keep advancing for the full navigation window; finish on route arrival. */
+  transform: scaleX(0.985);
+  transition: transform 4000ms cubic-bezier(0.12, 0.55, 0.52, 1);
+}
+
+.route-line[data-phase="exit"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: transform 160ms ease-out, opacity 140ms ease 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-route] main {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .route-line { transition: none !important; }
 }
 
 html:has([data-work-experience]) {
@@ -370,6 +415,21 @@ html[data-site-cursor="active"],
 html[data-site-cursor="active"] * {
   cursor: none !important;
 }
+.site-cursor-ring {
+  width: 24px;
+  height: 24px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: transparent;
+  transform: scale(1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-hover="true"] .site-cursor-ring {
+  transform: scale(1.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-cursor-ring { transition: none; }
+}
 
 body:has([data-work-experience]) [data-site-header],
 body:has([data-work-experience]) #site-menu,
@@ -383,6 +443,22 @@ body:has([data-about-closing]) [data-site-footer] {
 
 body:has([data-about-closing]) [data-site-footer] > .container-site {
   padding-top: clamp(2.75rem, 4.5vw, 4.75rem);
+}
+
+body:has([data-resume-page]) [data-site-footer] {
+  margin-top: 0;
+}
+
+body:has([data-resume-page]) [data-site-footer] > .container-site {
+  padding-top: clamp(2.5rem, 3vw, 3rem);
+}
+
+body:has([data-research-page]) [data-site-footer] {
+  margin-top: 0;
+}
+
+body:has([data-research-page]) [data-site-footer] > .container-site {
+  padding-top: clamp(2.5rem, 3vw, 3rem);
 }
 
 main:has([data-work-experience]) {
@@ -504,38 +580,45 @@ main:has([data-work-experience]) {
    of <main> pin as their bottom reaches the screen bottom; the next slides
    over with rounded top corners and a shadow. Header heights must match
    the real rendered header (h-16 below sm, h-20 from sm). */
-.stack-root {
+/* The footer stacks too, and it lives outside <main>, so these live on :root
+   rather than on the stack container. */
+:root {
   --stack-header-h: 64px;
   --stack-radius: clamp(24px, 5vw, 40px);
   --stack-shadow: 0 -24px 70px rgb(0 0 0 / 0.55);
 }
 @media (min-width: 640px) {
-  .stack-root {
+  :root {
     --stack-header-h: 80px;
     --stack-radius: clamp(28px, 3vw, 48px);
   }
 }
 @media (min-width: 1025px) {
-  .stack-root {
+  :root {
     --stack-shadow: 0 -30px 90px rgb(0 0 0 / 0.5);
   }
 }
-.stack-root > .stack-card {
+.stack-card {
   background: var(--color-void);
   scroll-margin-top: var(--stack-header-h);
 }
-.stack-root > .stack-card:not(.stack-card-last) {
+.stack-card:not(.stack-card-last) {
   position: sticky;
   top: min(var(--stack-header-h), calc(100svh - var(--stack-card-h, 100svh)));
 }
-.stack-root > .stack-card:not(.stack-card-first) {
+.stack-card:not(.stack-card-first) {
   border-top-left-radius: var(--stack-radius);
   border-top-right-radius: var(--stack-radius);
   box-shadow: var(--stack-shadow);
   overflow: clip;
 }
-.stack-root > .stack-card-last {
+.stack-card-last {
   position: relative;
+}
+/* The stacked footer slides over the pinned sections instead of leaving a gap. */
+.stack-root + [data-site-footer].stack-card {
+  margin-top: 0;
+  border-top-color: transparent;
 }
 
 /* Trading cards on /about lean toward the cursor. The rotation values come
@@ -570,6 +653,21 @@ main:has([data-work-experience]) {
 /* Hero social marks. The glyph carries the destination's own colour on hover
    and the name slides out beside it, wiped in with clip-path rather than
    faded so it reads as lettering being drawn rather than a tooltip. */
+[data-social-source][aria-hidden="true"] {
+  visibility: hidden;
+}
+.social-flight {
+  transform-origin: top left;
+  will-change: transform;
+}
+.social-flight[data-docked] .social-word {
+  display: none;
+}
+body:has(.nav-takeover.open) .social-flight,
+body:has([data-work-experience]) .social-flight {
+  visibility: hidden !important;
+  pointer-events: none;
+}
 .social-link {
   transition: color 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }

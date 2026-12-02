@@ -1,0 +1,114 @@
+.viewport {
+  --slide-width: clamp(180px, 15vw, 230px);
+  --slide-gap: clamp(24px, 3vw, 48px);
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.narrower {
+  --slide-width: clamp(200px, 18vw, 245px);
+  max-width: 1050px;
+  margin-inline: auto;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.track[data-ready="true"].left {
+  animation: carousel-left var(--carousel-duration) linear infinite;
+}
+
+.track[data-ready="true"].right {
+  animation: carousel-right var(--carousel-duration) linear infinite;
+}
+
+.track[data-paused="true"],
+.viewport:focus-within .track {
+  animation-play-state: paused !important;
+}
+
+.group,
+.sequence {
+  display: flex;
+  flex: none;
+}
+
+.sequence {
+  gap: var(--slide-gap);
+  padding-right: var(--slide-gap);
+}
+
+.slide {
+  flex: none;
+  width: var(--slide-width);
+  text-align: center;
+}
+
+.link {
+  display: block;
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logoArt {
+  position: relative;
+  display: block;
+  height: 112px;
+}
+
+.image {
+  object-fit: contain;
+  transition: transform 250ms ease;
+}
+
+.slide:is(:hover, :focus-within) .image {
+  transform: scale(1.07);
+}
+
+.name {
+  display: block;
+  margin-top: 16px;
+  color: var(--color-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.role {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-fg-faint);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@keyframes carousel-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-1 * var(--carousel-shift)), 0, 0); }
+}
+
+@keyframes carousel-right {
+  from { transform: translate3d(calc(-1 * var(--carousel-shift)), 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 639px) {
+  .viewport { --slide-width: 150px; --slide-gap: 24px; }
+  .logoArt { height: 80px; }
+  .name { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .track { animation: none !important; }
+  .group:nth-child(2) { display: none; }
+  .sequence { scroll-snap-type: x mandatory; }
+  .slide { scroll-snap-align: center; }
+}

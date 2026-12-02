@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Vincent · Vincent Pronel",
     description:
-      "First generation, no one to shadow. How a $250 Christmas build turned into five paying clients and two conference presentations.",
+      "First generation, learning by building. How a $250 Christmas build turned into five paying clients and two conference presentations.",
     images: ["/opengraph-image"],
   },
 };
@@ -229,7 +229,7 @@ export default function AboutPage() {
             immediate
             as="h1"
             className="display-lg max-w-[18ch] font-semibold text-fg"
-            lines={["First generation.", "No one to shadow."]}
+            lines={["First generation.", "I learned by building."]}
           />
           <Reveal immediate delay={0.45}>
             <div className="prose-measure mt-10 flex flex-col gap-5">
@@ -240,11 +240,9 @@ export default function AboutPage() {
                 didn&rsquo;t mean anything there.
               </p>
               <p>
-                So the thing I carry that someone with a parent in tech
-                doesn&rsquo;t is simple: there was no direction and no one to
-                shadow. I had to work out the route myself, and most of the
-                time I was finding out whether a decision was right only after
-                I&rsquo;d already made it.
+                I had no clear route into tech, so I worked one out myself.
+                Most of the time, I found out whether a decision was right only
+                after I&rsquo;d already made it.
               </p>
             </div>
           </Reveal>
@@ -255,13 +253,13 @@ export default function AboutPage() {
             content width, and the `w-full` inside then resolves to ~0. Push
             the inner frame right with auto margins instead. */}
         <div className="lg:col-span-5">
-          <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:mr-0 lg:ml-auto">
+          <div className="relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:mr-0 lg:ml-auto">
             <Image
               src="/about/headshot-formal.webp"
               alt={`${site.fullName}, computer science senior at ${site.school}`}
               fill
               priority
-              sizes="(max-width: 1024px) 90vw, 32vw"
+              sizes="(min-width: 1440px) 480px, (min-width: 1024px) 40vw, 90vw"
               className="object-cover object-top"
             />
           </div>

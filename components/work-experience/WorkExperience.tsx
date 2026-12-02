@@ -12,16 +12,6 @@ import styles from "./work-experience.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const exitHref = "/#work-showcase";
-const transitionStart = 0.74;
-const creditHandoff = 0.48;
-const creditTravel = 24;
-const masks = {
-  aio: ["circle(0% at 68% 30%)", "circle(125% at 68% 30%)"],
-  wicys: ["polygon(0% 70%, 0% 100%, 0% 100%, 0% 100%)", "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"],
-  tedi: ["inset(0% 50% 0% 50%)", "inset(0% 0% 0% 0%)"],
-  adzio: ["polygon(100% 0%, 100% 0%, 100% 35%, 100% 35%)", "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"],
-  days: ["inset(0% 0% 100% 0% round 64px)", "inset(0% 0% 0% 0% round 0px)"],
-};
 const objectMotion = {
   products: { yPercent: -7, scale: 1.035 },
   standard: { yPercent: -13, scale: 1.07 },
@@ -56,8 +46,7 @@ export function WorkExperience() {
         const { id } = scenes[index];
         const stage = chapter.querySelector<HTMLElement>("[data-scene-stage]")!;
         const visual = stage.querySelector("[data-scene-visual]");
-        const credits = stage.querySelector("[data-scene-credits]");
-        const creditCopy = stage.querySelector("[data-scene-credit-copy]");
+        const sceneMeta = stage.querySelector("[data-scene-meta]");
         const copy = stage.querySelector("[data-scene-copy]");
         const depth = stage.querySelector("[data-scene-depth]");
         const objects = stage.querySelectorAll<HTMLElement>("[data-scene-object]");
@@ -110,44 +99,88 @@ export function WorkExperience() {
         });
         if (peek) local.fromTo(peek, { yPercent: 105 }, { yPercent: 0, duration: 0.22, ease: "power2.out" }, 0.16);
 
-        if (id === "deaf") {
-          gsap.fromTo(visual, { borderRadius: "48px 48px 0 0" }, {
-            borderRadius: "0px 0px 0 0", ease: "none",
-            scrollTrigger: { trigger: chapter, start: "top bottom", end: "top top", scrub: true },
-          });
-        } else {
-          const [from, to] = masks[id];
-          const transition = gsap.timeline({
-            scrollTrigger: {
-              trigger: chapter,
-              start: `top ${transitionStart * 100}%`,
-              end: "top top",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          });
-          // Align both stages with the viewport while the incoming mask opens.
-          transition.fromTo(stage, { y: () => -document.documentElement.clientHeight * transitionStart }, { y: 0, ease: "none", duration: 1 }, 0);
-          transition.fromTo(visual, { clipPath: from }, { clipPath: to, ease: "power1.inOut", duration: 1 }, 0);
-
-          // Slide out the departing row’s children so arrival and departure never animate the same element.
-          const departingCopy = chapters[index - 1].querySelector("[data-scene-credit-copy]");
-          if (departingCopy) {
-            transition.to(departingCopy.children, {
-              autoAlpha: 0,
-              y: -creditTravel,
-              duration: 0.25,
-              ease: "power1.in",
-            }, creditHandoff - 0.25);
-          }
-          transition.fromTo(credits, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001 }, creditHandoff);
-          transition.fromTo(creditCopy, { autoAlpha: 0, y: creditTravel }, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.28,
+        // Anchor the arriving stage to the viewport while its chapter scrolls
+        // into place. The dissolve runs to completion after the threshold;
+        // stopping the wheel cannot leave two sites half revealed.
+        const anchorStage = () => {
+          gsap.set(stage, { y: -Math.max(0, chapter.getBoundingClientRect().top) });
+        };
+        gsap.set(stage, { autoAlpha: 0, pointerEvents: "none" });
+        const entrance = gsap.timeline({ paused: true,
+          onStart: () => gsap.set(stage, { pointerEvents: "auto" }),
+          onReverseComplete: () => gsap.set(stage, { pointerEvents: "none" }),
+        });
+        entrance.to(stage, { autoAlpha: 1, duration: 0.48, ease: "power2.out" }, 0);
+        if (index > 0) {
+          const previousFrame = chapters[index - 1].querySelector<HTMLElement>(`.${styles.frame}`);
+          if (previousFrame) entrance.to(previousFrame, {
+            scale: 0.975,
+            filter: "brightness(0.82)",
+            transformOrigin: "center top",
+            duration: 0.65,
             ease: "power2.out",
-          }, creditHandoff);
+          }, 0);
         }
+        // Each project's artwork determines its entrance, rather than using
+        // the same shape wipe or page slide for the whole walkthrough.
+        if (id === "deaf") {
+          entrance.fromTo(visual, { y: 42, borderRadius: "30px 30px 0 0" },
+            { y: 0, borderRadius: "0px", duration: 0.72, ease: "power3.out" }, 0);
+          if (copy) entrance.fromTo(copy.children, { autoAlpha: 0, y: 30 },
+            { autoAlpha: 1, y: 0, stagger: 0.07, duration: 0.5, ease: "power2.out" }, 0.14);
+        } else if (id === "aio") {
+          entrance.fromTo(visual, { scale: 1.075, filter: "brightness(0.65)" },
+            { scale: 1, filter: "brightness(1)", duration: 0.72, ease: "power3.out" }, 0);
+          if (copy) entrance.fromTo(copy.children, { autoAlpha: 0, scale: 1.09 },
+            { autoAlpha: 1, scale: 1, stagger: 0.045, duration: 0.55, ease: "power3.out" }, 0.07);
+        } else if (id === "wicys") {
+          entrance.fromTo(visual, { x: 54, scale: 1.025 },
+            { x: 0, scale: 1, duration: 0.78, ease: "power2.out" }, 0);
+          if (depth) entrance.fromTo(depth, { x: -45 }, { x: 0, duration: 0.85, ease: "power2.out" }, 0);
+          if (copy) entrance.fromTo(copy.children, { autoAlpha: 0, x: 56 },
+            { autoAlpha: 1, x: 0, stagger: 0.08, duration: 0.54, ease: "power3.out" }, 0.16);
+        } else if (id === "tedi") {
+          entrance.fromTo(visual, { rotation: -1.6, scale: 1.045 },
+            { rotation: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 0);
+          if (copy) entrance.fromTo(copy.children, { autoAlpha: 0, y: 50 },
+            { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.56, ease: "power2.out" }, 0.15);
+        } else if (id === "adzio") {
+          entrance.fromTo(visual, { scale: 0.94, y: -25, borderRadius: "24px" },
+            { scale: 1, y: 0, borderRadius: "0px", duration: 0.72, ease: "power3.out" }, 0);
+          const reel = stage.querySelector(`.${styles.adzioReel}`);
+          if (reel) entrance.fromTo(reel, { autoAlpha: 0, x: 100, rotation: 2 },
+            { autoAlpha: 1, x: 0, rotation: 0, duration: 0.64, ease: "power3.out" }, 0.14);
+          if (copy) entrance.fromTo(copy.children, { autoAlpha: 0, x: -46 },
+            { autoAlpha: 1, x: 0, stagger: 0.04, duration: 0.56, ease: "power2.out" }, 0.14);
+        } else if (id === "days") {
+          entrance.fromTo(visual, { y: 32, scale: 0.97, filter: "brightness(1.2)" },
+            { y: 0, scale: 1, filter: "brightness(1)", duration: 0.82, ease: "power2.out" }, 0);
+          if (copy) entrance.fromTo(copy.children, { autoAlpha: 0, scale: 0.88, y: 18 },
+            { autoAlpha: 1, scale: 1, y: 0, stagger: 0.08, duration: 0.56, ease: "back.out(1.25)" }, 0.16);
+        }
+        if (sceneMeta) entrance.fromTo(sceneMeta, {
+          autoAlpha: 0,
+          y: 16,
+        }, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.42,
+          ease: "power2.out",
+        }, 0.23);
+        ScrollTrigger.create({
+          trigger: chapter,
+          start: "top 76%",
+          end: "top top",
+          invalidateOnRefresh: true,
+          onEnter: () => { anchorStage(); entrance.play(); },
+          onUpdate: anchorStage,
+          onLeave: () => gsap.set(stage, { y: 0 }),
+          onEnterBack: anchorStage,
+          onLeaveBack: () => entrance.reverse(),
+          onRefresh: (self) => {
+            if (self.scroll() >= self.end && entrance.progress() === 0) entrance.progress(1);
+          },
+        });
       });
 
       const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -192,10 +225,7 @@ export function WorkExperience() {
                   {String(index + 1).padStart(2, "0")} / {String(scenes.length).padStart(2, "0")}
                 </div>
                 {index === 0 && <p className={styles.scrollCue}>Scroll to explore <span aria-hidden="true">↓</span></p>}
-                <ScenePeek peek={peek} />
-              </div>
-              <div className={styles.credits} data-scene-credits>
-                <div className={styles.creditCopy} data-scene-credit-copy>
+                <div className={styles.sceneMeta} data-scene-meta>
                   <div className={styles.creditIdentity}>
                     {id === "tedi" ? (
                       <span className={`${styles.creditIcon} ${styles.creditTediLogo}`} aria-hidden="true" />
@@ -210,10 +240,11 @@ export function WorkExperience() {
                         className={`${styles.creditIcon}${id === "aio" ? ` ${styles.creditAioLogo}` : ""}${id === "days" ? ` ${styles.creditDaysLogo}` : ""}`}
                       />
                     )}
-                    <p><strong>{project}</strong><span>{role}</span></p>
+                    <div><strong>{project}</strong><span>{role}</span></div>
                   </div>
                   <p>{contribution}</p>
                 </div>
+                <ScenePeek peek={peek} />
               </div>
             </div>
           </div>

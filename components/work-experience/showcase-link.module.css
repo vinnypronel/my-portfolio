@@ -9,13 +9,20 @@
   align-items: center;
   border: var(--link-line) solid var(--link-ink);
   padding: 1em 1.65em 1em 3.9em;
+  background: transparent;
   color: var(--link-ink);
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   line-height: 1.35;
   text-transform: uppercase;
-  transition: background-color 300ms ease-in-out, color 300ms ease-in-out;
+  cursor: pointer;
+  transition: background-color 300ms ease-in-out, color 300ms ease-in-out, opacity 200ms ease;
+}
+
+.link:disabled {
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .link[data-tone="dark"] {

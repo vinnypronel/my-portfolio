@@ -4,6 +4,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import styles from "./portrait-frame.module.css";
+import { PortraitFlight } from "./PortraitFlight";
 
 const PortraitFluid = dynamic(() => import("@/components/effects/PortraitFluid"), { ssr: false });
 
@@ -11,6 +12,7 @@ export function PortraitDistortion({ alt }: { alt: string }) {
   const [enabled, setEnabled] = useState(false);
   const [imageSrc, setImageSrc] = useState("");
   const surface = useRef<HTMLDivElement>(null);
+  const portrait = useRef<HTMLDivElement>(null);
   const resetTilt = () => {
     surface.current?.style.setProperty("--portrait-rx", "0deg");
     surface.current?.style.setProperty("--portrait-ry", "0deg");
@@ -35,7 +37,7 @@ export function PortraitDistortion({ alt }: { alt: string }) {
   }, []);
 
   return (
-    <div data-portrait onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt}
+    <div ref={portrait} data-portrait onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt}
       className="relative w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[390px]">
       <div ref={surface} data-portrait-surface className={`${styles.frame} ${styles.surface}`}>
       <Image
@@ -52,6 +54,7 @@ export function PortraitDistortion({ alt }: { alt: string }) {
       {enabled && imageSrc && (
         <PortraitFluid imageSrc={imageSrc} />
       )}
+      <PortraitFlight source={portrait} alt={alt} />
     </div>
   );
 }

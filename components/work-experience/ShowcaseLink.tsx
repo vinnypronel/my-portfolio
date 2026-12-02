@@ -22,6 +22,7 @@ export function ShowcaseLink({ href, children, className, tone, ref, onNavigate,
       href={href}
       prefetch={prefetch}
       onNavigate={onNavigate}
+      data-route-transition-off={onNavigate ? "" : undefined}
       data-tone={tone}
       data-compact={compact || undefined}
       data-icon={icon}
@@ -34,5 +35,35 @@ export function ShowcaseLink({ href, children, className, tone, ref, onNavigate,
       <span className={styles.bottomKey} aria-hidden="true" />
       <span className={styles.bottomKeySmall} aria-hidden="true" />
     </Link>
+  );
+}
+
+type ShowcaseButtonProps = ComponentProps<"button"> & {
+  children: string;
+  tone?: "accent" | "dark";
+  compact?: boolean;
+};
+
+export function ShowcaseButton({
+  children,
+  className,
+  tone,
+  compact,
+  type = "button",
+  ...rest
+}: ShowcaseButtonProps) {
+  return (
+    <button
+      type={type}
+      data-tone={tone}
+      data-compact={compact || undefined}
+      className={className ? `${styles.link} ${className}` : styles.link}
+      {...rest}
+    >
+      <span className={styles.topKey} aria-hidden="true" />
+      <span className={styles.label}>{children}</span>
+      <span className={styles.bottomKey} aria-hidden="true" />
+      <span className={styles.bottomKeySmall} aria-hidden="true" />
+    </button>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
+import { Connections } from "@/components/home/Connections";
 import { Tracks } from "@/components/home/Tracks";
 import { WorkExperienceEntry } from "@/components/home/WorkExperienceEntry";
 import { CaseStudyRow } from "@/components/CaseStudyRow";
@@ -35,6 +36,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Connections />
+
       {/* Tracks */}
       <section className="w-full pt-28 pb-20 sm:pt-36 lg:pb-24">
         <div className="container-site">
@@ -44,7 +47,7 @@ export default function HomePage() {
       </section>
 
       {/* About teaser */}
-      <section className="w-full pt-28 sm:pt-36">
+      <section className="w-full pt-28 pb-16 sm:pt-36 sm:pb-20">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading eyebrow="How I got here" lines={["Nobody in my family", "had done this."]} />
@@ -75,13 +78,16 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-5">
             <Reveal delay={0.2}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] border border-line bg-ink-800">
+              <div
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:ml-auto"
+                style={{ maxWidth: "min(480px, calc((100svh - 12rem) * .75))" }}
+              >
                 <Image
                   src="/about/headshot.jpg"
                   alt={`${site.fullName}, founder of ${site.studio}`}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-contain"
                 />
               </div>
             </Reveal>

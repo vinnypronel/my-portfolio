@@ -1,23 +1,32 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { getLenis } from "@/lib/lenis";
-import { DesktopNavLink } from "./DesktopNavLink";
-import { SocialLinks } from "./SocialLinks";
+import { DesktopNavLink, useNavScramble } from "./DesktopNavLink";
+import navLinkStyles from "./desktop-nav-link.module.css";
+import { SocialIcon, SocialLinks, type SocialKey } from "./SocialLinks";
 import { ShowcaseLink } from "./work-experience/ShowcaseLink";
+
+const navSocials: { key: SocialKey; label: string; color: string }[] = [
+  { key: "github", label: "GitHub", color: "#1f2328" },
+  { key: "linkedin", label: "LinkedIn", color: "#0a66c2" },
+  { key: "instagram", label: "Instagram", color: "#833ab4" },
+];
 
 /**
  * Candidate-first order: the work and the resume are what a hiring manager
  * came for. The desktop bar shows everything but Contact, which is the
- * button; the takeover menu shows all five.
+ * button; the takeover menu shows the full set.
  */
 const navLinks = [
   { label: "Work", href: "/projects" },
   { label: "Research", href: "/research" },
   { label: "About", href: "/about" },
+  { label: "Hobbies", href: "/hobbies" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
@@ -80,6 +89,7 @@ function inertOutside(keep: HTMLElement[]) {
  */
 export function Nav() {
   const pathname = usePathname();
+  const { scrambled: scrambledName, hoverHandlers: nameHoverHandlers } = useNavScramble(site.brand);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -245,6 +255,18 @@ export function Nav() {
           scrolled && !open ? "bg-void/70 backdrop-blur-md" : "bg-transparent"
         }`}
       >
+        <svg aria-hidden="true" width="0" height="0" className="absolute">
+          <defs>
+            <linearGradient id="ig-gradient" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#feda75" />
+              <stop offset="25%" stopColor="#fa7e1e" />
+              <stop offset="55%" stopColor="#d62976" />
+              <stop offset="80%" stopColor="#962fbf" />
+              <stop offset="100%" stopColor="#4f5bd5" />
+            </linearGradient>
+          </defs>
+        </svg>
+
         <nav
           aria-label="Primary"
           className="container-site flex h-16 items-center justify-between sm:h-20"
@@ -252,16 +274,61 @@ export function Nav() {
           <Link
             href="/"
             onClick={goHome}
-            className="font-mono text-sm font-medium tracking-[0.08em] text-fg"
+            {...nameHoverHandlers}
+            className={`${navLinkStyles.brandLink} pl-11 font-mono text-sm font-medium tracking-[0.08em] text-fg sm:ml-7 sm:pl-0 lg:ml-3 xl:ml-0`}
             aria-label={`${site.brand}, home`}
           >
-            {site.brand}
-            <span className="text-accent">.</span>
+            <span
+              data-portrait-target
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-0 h-9 w-[27px] -translate-y-1/2 sm:right-[calc(100%+26px)] sm:left-auto sm:h-10 sm:w-[30px]"
+            >
+              {pathname !== "/" && (
+                <span className="relative block h-full w-full rounded-[2px] border border-[#d5cec4] bg-[#fffcf7] p-[1.5px] shadow-[1px_1px_0_#e5dacc,0_2px_6px_rgb(50_39_28/0.16)]">
+                  <Image
+                    src="/about/headshot.jpg"
+                    alt=""
+                    fill
+                    sizes="32px"
+                    className="rounded-[1px] object-cover"
+                  />
+                </span>
+              )}
+            </span>
+            <span className={navLinkStyles.wordmark}>
+              <span className={navLinkStyles.label} data-scrambled={scrambledName} aria-hidden="true">{site.brand}</span>
+              <span className="text-accent">.</span>
+            </span>
           </Link>
+
+          <div
+            data-social-dock
+            aria-hidden={pathname === "/" ? "true" : undefined}
+            className="flex items-center gap-1.5 md:ml-8 md:mr-auto md:gap-2"
+          >
+            {navSocials.map(({ key, label, color }) =>
+              pathname === "/" ? (
+                <span key={key} data-social-target={key} className="block size-6 sm:size-7" />
+              ) : (
+                <a
+                  key={key}
+                  href={site.socials[key]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} (opens in a new tab)`}
+                  data-brand={key}
+                  style={{ "--brand": color } as CSSProperties}
+                  className="social-link block text-fg-soft"
+                >
+                  <SocialIcon name={key} className="social-glyph size-6 sm:size-7" />
+                </a>
+              ),
+            )}
+          </div>
 
           {/* Desktop links */}
           <div className="hidden items-center gap-7 md:flex lg:gap-9">
-            {navLinks.slice(0, 4).map(({ href, label }) => (
+            {navLinks.slice(0, 5).map(({ href, label }) => (
               <DesktopNavLink key={href} href={href} label={label} active={isActive(pathname, href)} />
             ))}
             <ShowcaseLink href="/contact">Get in touch</ShowcaseLink>

@@ -21,7 +21,7 @@ export function Cursor() {
         return;
       }
 
-      el.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      el.style.transform = `translate3d(${event.clientX - 12}px, ${event.clientY - 12}px, 0)`;
       if (el.hidden) {
         el.hidden = false;
         root.dataset.siteCursor = "active";
@@ -50,9 +50,9 @@ export function Cursor() {
       ref={ref}
       aria-hidden
       hidden
-      className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
+      className="pointer-events-none fixed top-0 left-0 z-[100] size-6 mix-blend-difference"
     >
-      <div className="size-2.5 rounded-full bg-white [[data-hover=true]>&]:size-6 [[data-hover=true]>&]:bg-transparent [[data-hover=true]>&]:ring-1 [[data-hover=true]>&]:ring-white" />
+      <div className="site-cursor-ring" />
     </div>
   );
 }

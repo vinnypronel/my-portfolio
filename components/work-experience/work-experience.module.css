@@ -8,7 +8,6 @@
 .experience {
   --experience-bg: #161614;
   --edge: clamp(1.2rem, 4.3vw, 5.5rem);
-  --credit-height: 4.1rem;
   --peek-height: clamp(7.8rem, 20svh, 12rem);
   position: relative;
   isolation: isolate;
@@ -112,26 +111,26 @@
   text-transform: uppercase;
 }
 
-.credits {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-items: center;
-  overflow: clip;
-  min-height: var(--credit-height);
-  padding: 0.5rem max(10rem, var(--edge)) 0.5rem clamp(0.75rem, 1.3vw, 1.5rem);
-  border-top: 1px solid #fff2;
-  background: #181817;
-  color: #e0d9ce;
-  font-size: clamp(0.76rem, 1.2vw, 0.95rem);
+.sceneMeta {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  bottom: clamp(1.5rem, 5svh, 3.5rem);
+  width: min(27rem, calc(100% - 12rem));
+  color: #fffaf1;
+  font-size: clamp(0.79rem, 1.25vw, 0.98rem);
   line-height: 1.35;
+  text-shadow: 0 1px 7px rgb(0 0 0 / 0.9), 0 2px 20px rgb(0 0 0 / 0.7);
+  pointer-events: none;
 }
 
-.creditCopy {
-  display: grid;
-  grid-template-columns: minmax(13rem, 1fr) minmax(0, 1.5fr);
-  align-items: center;
-  gap: 0.25rem 2rem;
+.sceneMeta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3rem -6rem -2rem calc(-1 * var(--edge));
+  background: radial-gradient(ellipse at 20% 75%, rgb(0 0 0 / 0.66), transparent 72%);
+  pointer-events: none;
 }
 
 .creditIdentity {
@@ -152,7 +151,7 @@
   width: clamp(2.5rem, 3.6vw, 3.4rem);
 }
 
-.credits .creditTediLogo {
+.sceneMeta .creditTediLogo {
   margin: 0;
   background: #fff;
   mask: url("/work-experience/tedi-logo.webp") center / contain no-repeat;
@@ -163,10 +162,10 @@
   filter: brightness(0) invert(1);
 }
 
-.credits p { margin: 0; }
-.credits strong, .credits span { display: block; }
-.credits strong { color: #fffaf1; font-size: clamp(0.91rem, 1.6vw, 1.24rem); line-height: 1.25; letter-spacing: -0.025em; }
-.credits span { margin-top: 0.18rem; color: #c9b8a4; font: 500 0.63rem/1.28 var(--font-mono); text-transform: uppercase; letter-spacing: 0.09em; }
+.sceneMeta p { max-width: 42ch; margin: 0.55rem 0 0; }
+.sceneMeta strong, .sceneMeta span { display: block; }
+.sceneMeta strong { font-size: clamp(1rem, 1.7vw, 1.35rem); line-height: 1.2; letter-spacing: -0.03em; }
+.sceneMeta .creditIdentity span { margin-top: 0.2rem; color: #f2decb; font: 600 0.65rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.09em; }
 
 .peek {
   position: relative;
@@ -218,8 +217,19 @@
 .experience[data-motion="on"] .frame { height: 100%; }
 .experience[data-motion="on"] .sceneVisual { flex: 1; min-height: 0; }
 .experience[data-motion="on"] .hero { flex: 1; min-height: 0; }
-.experience[data-motion="on"] .credits { flex: none; }
-.experience[data-motion="on"] .peek { position: absolute; inset-inline: 0; bottom: 0; }
+.experience[data-motion="on"] .peek { position: absolute; z-index: 3; inset-inline: 0; bottom: 0; }
+
+.experience:not([data-motion="on"]) .sceneMeta {
+  position: relative;
+  inset: auto;
+  width: auto;
+  padding: 1.5rem var(--edge);
+  background: var(--scene-bg);
+  color: var(--scene-ink);
+  text-shadow: none;
+}
+.experience:not([data-motion="on"]) .sceneMeta::before { display: none; }
+.experience:not([data-motion="on"]) .sceneMeta .creditIdentity span { color: inherit; }
 
 /* Adapted from Uiverse.io by cssbuttons-io. */
 .exit {
@@ -228,8 +238,7 @@
   position: fixed;
   isolation: isolate;
   right: max(1.25rem, env(safe-area-inset-right));
-  /* Center the 44px hit area inside the bottom credits bar. */
-  bottom: max(8px, calc((var(--credit-height) - 44px) / 2), env(safe-area-inset-bottom));
+  bottom: max(1.15rem, env(safe-area-inset-bottom));
   z-index: 20;
   display: block;
   min-width: 6.75rem;
@@ -423,11 +432,11 @@
 .days .peek h3 { font-family: Georgia, serif; }
 
 @media (max-width: 680px) {
-  .experience { --credit-height: 5.2rem; --peek-height: 7.4rem; }
+  .experience { --peek-height: 7.4rem; }
   .hero { min-height: min(38rem, 77svh); }
   .experience[data-motion="on"] .chapter { min-height: 223svh; }
-  .creditCopy { grid-template-columns: minmax(0, 1fr); }
-  .credits span { letter-spacing: 0.06em; }
+  .sceneMeta { bottom: 1.5rem; width: min(22rem, calc(100% - 9.5rem)); }
+  .sceneMeta p { font-size: 0.75rem; }
   .peek { grid-template-columns: minmax(0, 1fr) minmax(4rem, 32%); }
   .exit { right: max(1rem, env(safe-area-inset-right)); }
   .exitFront { padding-inline: 1.15rem; }

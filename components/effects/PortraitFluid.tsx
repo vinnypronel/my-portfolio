@@ -97,6 +97,16 @@ export default function PortraitFluid({ imageSrc }: { imageSrc: string }) {
     if (!root || !canvas) return;
     const portrait = root.parentElement;
     if (!portrait) return;
+    const nextSection = portrait.closest("section")?.nextElementSibling;
+    const clipToHero = () => {
+      if (!(nextSection instanceof HTMLElement)) return;
+      // The canvas is portaled to the body so it can spill outside the photo.
+      // Keep that spill above the rising card, which otherwise paints under
+      // the card's stacking context and appears on top of its content.
+      const covered = Math.max(0, window.innerHeight - Math.max(0, nextSection.getBoundingClientRect().top));
+      canvas.style.clipPath = `inset(0 0 ${covered}px 0)`;
+    };
+    clipToHero();
     const gl = canvas.getContext("webgl2", { alpha: true, antialias: false });
     if (!gl) return;
     const shaders: WebGLShader[] = [];
@@ -212,6 +222,7 @@ export default function PortraitFluid({ imageSrc }: { imageSrc: string }) {
       }
     };
     const render = () => {
+      clipToHero();
       const rect=root.getBoundingClientRect();
       // Invert the surface's projective transform, not its axis-aligned
       // bounding box, so the canvas photo follows every corner of the tilt.
@@ -285,6 +296,7 @@ export default function PortraitFluid({ imageSrc }: { imageSrc: string }) {
     };
     const leave = () => {pointer=null;};
     const resize = () => {
+      clipToHero();
       const dpr=Math.min(window.devicePixelRatio,1.5);
       canvas.width=Math.round(window.innerWidth*dpr);canvas.height=Math.round(window.innerHeight*dpr);
       if(loaded)render();
@@ -298,7 +310,8 @@ export default function PortraitFluid({ imageSrc }: { imageSrc: string }) {
     portrait.addEventListener("pointermove",move,{passive:true});
     portrait.addEventListener("pointerleave",leave);
     window.addEventListener("resize",resize);
-    window.addEventListener("scroll",reset,{passive:true});
+    const scroll = () => { clipToHero(); reset(); };
+    window.addEventListener("scroll",scroll,{passive:true});
     document.addEventListener("visibilitychange",visibilityChange);
     canvas.addEventListener("webglcontextlost",lost);
     const image=new Image();image.crossOrigin="anonymous";
@@ -313,7 +326,7 @@ export default function PortraitFluid({ imageSrc }: { imageSrc: string }) {
       alive=false;reset();image.onload=null;
       resizeObserver.disconnect();observer.disconnect();
       portrait.removeEventListener("pointermove",move);portrait.removeEventListener("pointerleave",leave);
-      window.removeEventListener("resize",resize);window.removeEventListener("scroll",reset);
+      window.removeEventListener("resize",resize);window.removeEventListener("scroll",scroll);
       document.removeEventListener("visibilitychange",visibilityChange);canvas.removeEventListener("webglcontextlost",lost);
       gl.deleteTexture(photo);gl.deleteTexture(fluid);gl.deleteBuffer(buffer);abandon();
     };

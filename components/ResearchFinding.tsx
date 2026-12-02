@@ -1,34 +1,21 @@
 import type { ResearchFindingData } from "@/data/research";
 
-/**
- * Highlighted callout for key research stats.
- * Default: bordered panel. Emphasis: giant numeral on a faint accent field,
- * reserved for headline findings (r = 0.7872, the 100% fabrication rate).
- */
+/** An editorial finding row with a divider instead of a card. */
 export function ResearchFinding({ finding }: { finding: ResearchFindingData }) {
-  if (finding.emphasis) {
-    return (
-      <figure className="relative overflow-hidden rounded-[6px] border border-line bg-ink-900 p-8 sm:p-10">
-        <div
-          aria-hidden
-          className="absolute -top-24 -right-24 size-72 rounded-full bg-accent/10 blur-3xl"
-        />
-        <p className="display-xl relative font-semibold text-fg">{finding.value}</p>
-        <figcaption className="relative mt-6">
-          <p className="eyebrow">{finding.label}</p>
-          <p className="mt-3 max-w-[52ch] leading-relaxed text-fg-soft">{finding.detail}</p>
-        </figcaption>
-      </figure>
-    );
-  }
-
   return (
-    <figure className="flex h-full flex-col rounded-[6px] border border-line p-6 sm:p-7">
-      <p className="display-md font-semibold text-fg">{finding.value}</p>
-      <figcaption className="mt-3">
-        <p className="eyebrow">{finding.label}</p>
-        <p className="mt-2 text-sm leading-relaxed text-fg-soft">{finding.detail}</p>
+    <figure className="grid gap-4 border-t border-line py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8 sm:py-7">
+      <figcaption>
+        {finding.emphasis && <p className="eyebrow text-accent">Key finding</p>}
+        <h3 className={`${finding.emphasis ? "mt-3 text-xl sm:text-2xl" : "text-lg sm:text-xl"} font-semibold text-fg`}>
+          {finding.label}
+        </h3>
+        <p className={`max-w-[58ch] leading-relaxed text-fg-soft ${finding.emphasis ? "mt-3 text-[1.0625rem]" : "mt-2 text-sm"}`}>
+          {finding.detail}
+        </p>
       </figcaption>
+      <p className={`${finding.emphasis ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} whitespace-nowrap font-mono font-medium text-fg sm:pt-1`}>
+        {finding.value}
+      </p>
     </figure>
   );
 }

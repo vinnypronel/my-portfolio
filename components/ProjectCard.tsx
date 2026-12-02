@@ -3,6 +3,7 @@ import type { Project } from "@/data/projects";
 import { CategoryTag } from "./CategoryTag";
 import { StatusBadge } from "./StatusBadge";
 import { ProjectVisual } from "./ProjectVisual";
+import { TechStackLogos } from "./TechStackLogos";
 
 /**
  * Work-index card: visual in a dark frame, then title, one-liner, and a mono
@@ -41,9 +42,9 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.title}
         </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-fg-soft">{project.oneLiner}</p>
-        <p className="mt-auto pt-3 font-mono text-[11px] tracking-[0.08em] text-fg-faint">
-          {project.stack.slice(0, 4).join("  /  ")}
-        </p>
+        <div className="mt-auto pt-3">
+          <TechStackLogos stack={project.stack} />
+        </div>
       </div>
     </Link>
   );

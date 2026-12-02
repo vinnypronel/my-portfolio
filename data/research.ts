@@ -10,9 +10,11 @@ export interface ResearchNarrative {
   id: string;
   program: string;
   title: string;
+  topic: string;
   status?: "in-progress";
   advisor?: string;
   team?: string;
+  teamMembers?: { name: string; role: string; image: string; linkedin: string }[];
   timeframe: string;
   question: string;
   dataset?: string;
@@ -20,8 +22,7 @@ export interface ResearchNarrative {
   findings: ResearchFindingData[];
   presentation?: string;
   deliverables?: string;
-  /** render the chart placeholder block (swap for real Google Charts exports) */
-  showChart?: boolean;
+  poster?: { src: string; alt: string; caption: string };
 }
 
 export const researchNarratives: ResearchNarrative[] = [
@@ -29,6 +30,7 @@ export const researchNarratives: ResearchNarrative[] = [
     id: "jobs-vs-wages",
     program: "IUSE Scholars Academy",
     title: "Jobs vs. Wages",
+    topic: "Economic analysis",
     advisor: "Faculty advisor: Prof. Paolien Wang",
     timeframe: "2025-26 academic year",
     question:
@@ -64,14 +66,23 @@ export const researchNarratives: ResearchNarrative[] = [
     presentation: "GMiS Research Posters Competition",
     deliverables:
       "Full student research journal and Excel analysis workbook completed alongside the database and visualization work. Puerto Rico was identified as the primary statistical outlier in the dataset.",
-    showChart: true,
+    poster: {
+      src: "/research/jobs-vs-wages-poster.png",
+      alt: "Jobs vs. Wages research poster with scatter plots, a correlation matrix, and findings for 52 states and territories",
+      caption: "Presented at the GMiS Research Posters Competition, Albuquerque",
+    },
   },
   {
     id: "debate-coach",
     program: "CRA UR2PhD",
     title: "Debate Coach",
-    advisor: "Faculty mentor: Dr. Yan Ma",
-    team: "Team: Kiana Nunez, Matthew Ngoy · Grad mentor: Karina Ponze",
+    topic: "Human-AI interaction",
+    teamMembers: [
+      { name: "Kiana Nunez", role: "Research collaborator", image: "/research/team/kiana-nunez.png", linkedin: "https://www.linkedin.com/in/kiananunez/" },
+      { name: "Karina Ponze", role: "Graduate mentor", image: "/research/team/karina-ponze.png", linkedin: "https://www.linkedin.com/in/karina-ponze-9373b05/" },
+      { name: "Matthew Ngoy", role: "Research collaborator", image: "/research/team/matthew-ngoy.png", linkedin: "https://www.linkedin.com/in/matthewngoy/" },
+      { name: "Dr. Yan Ma", role: "Faculty mentor", image: "/research/team/yan-ma.png", linkedin: "https://www.linkedin.com/in/yan-ma-6ba03b1a7/" },
+    ],
     timeframe: "2025-26 academic year",
     question:
       "How do different AI coaching configurations affect the quality, and the risks, of the argumentation advice they give?",
@@ -90,11 +101,17 @@ export const researchNarratives: ResearchNarrative[] = [
       },
     ],
     presentation: "UR2PhD conference showcase, New Orleans",
+    poster: {
+      src: "/research/debate-coach-poster-ur2phd.png",
+      alt: "Debate Coach Bias and Persuasion Analysis poster comparing baseline, prompted, and fine-tuned AI coaches with participant results and a citation audit",
+      caption: "Presented at the UR2PhD conference showcase, New Orleans",
+    },
   },
   {
     id: "summer-visualization",
     program: "CRA UR2PhD-REU",
     title: "Java Execution Visualizer",
+    topic: "Developer education",
     status: "in-progress",
     advisor: "Advisor: Dr. Yan Ma",
     timeframe: "June 2026 to present · Kean University",
