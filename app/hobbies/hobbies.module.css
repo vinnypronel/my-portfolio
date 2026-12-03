@@ -21,17 +21,6 @@
   color: #101b34;
 }
 
-/* The grass at the foot of the hero melts into the baseball section below. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 0;
-  height: clamp(9rem, 18vw, 16rem);
-  background: linear-gradient(to bottom, rgb(233 227 212 / 0.000) 0%, rgb(233 227 212 / 0.016) 12%, rgb(233 227 212 / 0.104) 25%, rgb(233 227 212 / 0.275) 38%, rgb(233 227 212 / 0.500) 50%, rgb(233 227 212 / 0.725) 62%, rgb(233 227 212 / 0.896) 75%, rgb(233 227 212 / 0.984) 88%, rgb(233 227 212 / 1.000) 100%);
-  pointer-events: none;
-}
-
 .heroScene {
   position: absolute;
   right: 0;
@@ -235,9 +224,22 @@
 
 .baseball {
   position: relative;
+  isolation: isolate;
   padding: clamp(5rem, 10vw, 10rem) 0;
   --blend: clamp(22rem, 36vw, 34rem);
-  background: linear-gradient(to bottom, var(--stadium) 0, var(--stadium) calc(100% - var(--blend)), rgb(233 227 212) calc(100% - var(--blend)), rgb(232 227 212) calc(100% - var(--blend) * 0.900), rgb(229 226 214) calc(100% - var(--blend) * 0.800), rgb(223 224 218) calc(100% - var(--blend) * 0.700), rgb(213 222 223) calc(100% - var(--blend) * 0.600), rgb(201 219 230) calc(100% - var(--blend) * 0.500), rgb(189 216 236) calc(100% - var(--blend) * 0.400), rgb(179 214 241) calc(100% - var(--blend) * 0.300), rgb(173 212 245) calc(100% - var(--blend) * 0.200), rgb(170 211 247) calc(100% - var(--blend) * 0.100), rgb(169 211 247) calc(100% - var(--blend) * 0.000));
+  background: linear-gradient(to bottom, var(--stadium) 0, var(--stadium) calc(100% - var(--blend)), rgb(233 227 212) calc(100% - var(--blend)), rgb(232 227 212) calc(100% - var(--blend) * 0.900), rgb(226 224 214) calc(100% - var(--blend) * 0.800), rgb(214 220 217) calc(100% - var(--blend) * 0.700), rgb(196 213 222) calc(100% - var(--blend) * 0.600), rgb(176 204 228) calc(100% - var(--blend) * 0.500), rgb(155 196 233) calc(100% - var(--blend) * 0.400), rgb(137 189 238) calc(100% - var(--blend) * 0.300), rgb(125 185 241) calc(100% - var(--blend) * 0.200), rgb(119 182 243) calc(100% - var(--blend) * 0.100), rgb(118 182 243) calc(100% - var(--blend) * 0.000));
+}
+
+/* The hero's last row of grass eases into the beige, below the scene so no
+   artwork is veiled. */
+.baseball::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(10rem, 18vw, 16rem);
+  background: linear-gradient(to bottom, rgb(105 164 96) 0%, rgb(106 165 97) 10%, rgb(112 168 103) 20%, rgb(126 174 115) 30%, rgb(146 184 133) 40%, rgb(169 196 154) 50%, rgb(192 207 175) 60%, rgb(212 217 193) 70%, rgb(226 223 205) 80%, rgb(232 226 211) 90%, rgb(233 227 212) 100%);
+  pointer-events: none;
 }
 
 .baseballIntro {
@@ -519,19 +521,8 @@
   isolation: isolate;
   padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(13rem, 23vw, 20rem);
   overflow: hidden;
-  background: linear-gradient(to bottom, rgb(169 211 247) calc(clamp(16rem, 26vw, 26rem) * 0.000), rgb(169 211 247) calc(clamp(16rem, 26vw, 26rem) * 0.100), rgb(166 209 247) calc(clamp(16rem, 26vw, 26rem) * 0.200), rgb(161 207 247) calc(clamp(16rem, 26vw, 26rem) * 0.300), rgb(153 202 246) calc(clamp(16rem, 26vw, 26rem) * 0.400), rgb(144 198 246) calc(clamp(16rem, 26vw, 26rem) * 0.500), rgb(135 193 245) calc(clamp(16rem, 26vw, 26rem) * 0.600), rgb(127 188 244) calc(clamp(16rem, 26vw, 26rem) * 0.700), rgb(122 186 244) calc(clamp(16rem, 26vw, 26rem) * 0.800), rgb(119 184 244) calc(clamp(16rem, 26vw, 26rem) * 0.900), rgb(119 184 244) calc(clamp(16rem, 26vw, 26rem) * 1.000), #77b8f4 clamp(16rem, 26vw, 26rem));
+  background: #76b6f3;
   color: #101b34;
-}
-
-/* The field darkens into the music section. */
-.collecting::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 0;
-  height: clamp(14rem, 26vw, 24rem);
-  background: linear-gradient(to bottom, rgb(17 19 25 / 0.000) 0%, rgb(17 19 25 / 0.009) 10%, rgb(17 19 25 / 0.058) 20%, rgb(17 19 25 / 0.163) 30%, rgb(17 19 25 / 0.317) 40%, rgb(17 19 25 / 0.500) 50%, rgb(17 19 25 / 0.683) 60%, rgb(17 19 25 / 0.837) 70%, rgb(17 19 25 / 0.942) 80%, rgb(17 19 25 / 0.991) 90%, rgb(17 19 25 / 1.000) 100%);
-  pointer-events: none;
 }
 
 .pikachuScene {
@@ -542,7 +533,6 @@
   z-index: -1;
   width: 100%;
   height: clamp(280px, 54vw, 760px);
-  mask-image: linear-gradient(to bottom, transparent, #000 8%);
 }
 
 .collectingLayout { display: grid; grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 6vw, 5.5rem); }
@@ -550,10 +540,23 @@
 .cardSlot:nth-child(1) { transform: translateY(0.9rem) rotate(-5deg); }.cardSlot:nth-child(2) { transform: translateY(-0.8rem); }.cardSlot:nth-child(3) { transform: translateY(0.7rem) rotate(5deg); }
 
 .music {
+  position: relative;
+  isolation: isolate;
   --blend: clamp(14rem, 24vw, 22rem);
   padding: clamp(4.5rem, 8vw, 7.5rem) 0 var(--blend);
   background: linear-gradient(to bottom, #111319 0, #111319 calc(100% - var(--blend)), rgb(17 19 25) calc(100% - var(--blend)), rgb(19 21 27) calc(100% - var(--blend) * 0.900), rgb(30 32 37) calc(100% - var(--blend) * 0.800), rgb(54 55 59) calc(100% - var(--blend) * 0.700), rgb(90 90 91) calc(100% - var(--blend) * 0.600), rgb(132 130 128) calc(100% - var(--blend) * 0.500), rgb(173 171 166) calc(100% - var(--blend) * 0.400), rgb(209 206 198) calc(100% - var(--blend) * 0.300), rgb(233 229 220) calc(100% - var(--blend) * 0.200), rgb(244 240 230) calc(100% - var(--blend) * 0.100), rgb(246 242 232) calc(100% - var(--blend) * 0.000));
   color: #f6f2e8;
+}
+/* The field's last row of grass darkens into the music section, below the
+   scene so nothing in the artwork is veiled. */
+.music::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(12rem, 20vw, 18rem);
+  background: linear-gradient(to bottom, rgb(109 144 73) 0%, rgb(108 143 73) 10%, rgb(104 137 70) 20%, rgb(94 124 65) 30%, rgb(80 104 58) 40%, rgb(63 82 49) 50%, rgb(46 59 40) 60%, rgb(32 39 33) 70%, rgb(22 26 28) 80%, rgb(18 20 25) 90%, rgb(17 19 25) 100%);
+  pointer-events: none;
 }
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
 .musicHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: baseline; margin-top: clamp(2rem, 4vw, 3.25rem); }
