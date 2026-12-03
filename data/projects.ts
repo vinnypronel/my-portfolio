@@ -346,9 +346,8 @@ export const projects: Project[] = [
       { value: "5", label: "grounding prompts" },
       { value: "4", label: "feature concepts" },
     ],
-    image: "/projects/sonder-logo-gradient.png",
-    imageAspect: "408 / 241",
-    imageAlt: "Sonder logo with mirrored lettering, keyholes, and a rising line motif",
+    image: "/projects/sonder-cover.jpg",
+    imageAlt: "Sonder launch screen: the mirrored logo, the tagline See The Selves Within, and entry buttons on a deep blue and violet grid",
     galleryTitle: "Inside the Sonder experience.",
     gallery: [
       {
