@@ -63,11 +63,16 @@ export function ResumeSwitcher() {
       >
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
           <p className="eyebrow">On-page preview</p>
-          <p className="font-mono text-xs text-fg-soft">{active.label}</p>
+          <div className="flex items-baseline gap-5">
+            <p className="font-mono text-xs text-fg-soft">{active.label}</p>
+            <a href={active.file} download={active.downloadName} className="link-sweep font-mono text-xs tracking-[0.12em] text-fg uppercase">
+              Download ↓
+            </a>
+          </div>
         </div>
         <iframe
           key={active.key}
-          src={`${active.file}#view=FitH`}
+          src={`${active.file}#toolbar=0&navpanes=0&view=FitH`}
           title={`${active.label} resume PDF`}
           className="w-full border border-line bg-white"
           style={{ height: "min(85svh, 1050px)" }}
