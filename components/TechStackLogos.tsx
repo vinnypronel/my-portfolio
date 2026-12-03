@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import styles from "./tech-stack-logos.module.css";
 
 const remoteIcons: Record<string, string> = {
@@ -49,9 +49,13 @@ function fallbackLabel(name: string) {
 
 function Icon({ src, label }: { src?: string; label: string }) {
   const [failed, setFailed] = useState(false);
+  // An image can fail before hydration, so onError never fires; check on mount.
+  const check = useCallback((node: HTMLImageElement | null) => {
+    if (node && node.complete && node.naturalWidth === 0) setFailed(true);
+  }, []);
   if (!src || failed) return <span className={styles.fallback}>{fallbackLabel(label)}</span>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" width={22} height={22} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
+  return <img ref={check} src={src} alt="" width={22} height={22} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
 }
 
 /** Logo-first technology list with desktop tooltips and touch-friendly labels. */

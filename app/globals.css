@@ -614,6 +614,10 @@ main:has([data-work-experience]) {
 :root {
   --stack-header-h: 64px;
   --stack-radius: clamp(24px, 5vw, 40px);
+  /* Pinned dwell: how long the last card stays put before the footer starts
+     to rise, and how far its sticky range runs on to cover the whole rise. */
+  --stack-delay: 30svh;
+  --stack-hold: 130svh;
   --stack-shadow: 0 -24px 70px rgb(0 0 0 / 0.55);
 }
 @media (min-width: 640px) {
@@ -647,9 +651,6 @@ main:has([data-work-experience]) {
 /* Hold: <main> runs a little past its last card, and the footer is pulled up
    into that run. The last card therefore stays pinned while the footer rises
    over it, instead of the footer simply scrolling in below. */
-.stack-root {
-  --stack-hold: 60svh;
-}
 /* A spacer, not padding: sticky only travels within the parent's content box. */
 .stack-root::after {
   content: "";
@@ -658,7 +659,7 @@ main:has([data-work-experience]) {
 }
 /* The stacked footer slides over the pinned sections instead of leaving a gap. */
 .stack-root + [data-site-footer].stack-card {
-  margin-top: calc(-1 * var(--stack-hold, 0px));
+  margin-top: calc(var(--stack-delay, 0px) - var(--stack-hold, 0px));
   border-top-color: transparent;
 }
 
