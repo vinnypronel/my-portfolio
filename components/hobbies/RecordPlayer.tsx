@@ -245,6 +245,9 @@ function WidgetInner({
   );
 }
 
+/** Records per shelf; the whole collection shows at once instead of scrolling. */
+const SHELF_ROW = 5;
+
 export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const reduce = useReducedMotionSafe();
   const [mounted, setMounted] = useState(false);
@@ -825,8 +828,11 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
         )}
       </div>
 
-      <ol className={styles.crate}>
-        {tracks.map((t, index) => {
+      <div className={styles.shelfUnit}>
+        {Array.from({ length: Math.ceil(tracks.length / SHELF_ROW) }, (_, row) => (
+      <ol key={row} className={styles.crate}>
+        {tracks.slice(row * SHELF_ROW, row * SHELF_ROW + SHELF_ROW).map((t, offset) => {
+          const index = row * SHELF_ROW + offset;
           const onDeck = platter === index;
           return (
             <li key={t.title}>
@@ -874,6 +880,8 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
           );
         })}
       </ol>
+        ))}
+      </div>
 
       {mounted &&
         track &&

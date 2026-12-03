@@ -430,13 +430,29 @@
 
 /* ---------- Crate (album sleeves) ---------- */
 
-.crate {
+/* A shelf unit: rows of five sleeves, each row resting on its own plank. */
+.shelfUnit {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 3.5vw, 3.5rem) clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.4rem, 2.4vw, 2.2rem);
+}
+
+.crate {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 clamp(0.9rem, 1.6vw, 1.6rem);
   margin: 0;
-  padding: 0;
+  padding: 0 0 clamp(1.1rem, 1.8vw, 1.5rem);
   list-style: none;
+}
+.crate::after {
+  content: "";
+  position: absolute;
+  inset: auto -0.5rem 0;
+  height: 0.55rem;
+  border-radius: 1px;
+  background: linear-gradient(#34363e, #1d1e24);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0.7rem 1rem rgb(0 0 0 / 0.35);
 }
 
 .card {
@@ -528,17 +544,15 @@
 
 .meta {
   display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
-  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  margin-top: 1.25rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgb(246 242 232 / 0.2);
+  margin-top: 0.9rem;
 }
-.meta > span:first-child, .meta time { font: 550 0.67rem/1.4 var(--font-mono); color: #8d8e94; }
-.meta > span:nth-child(2) { display: grid; gap: 0.25rem; min-width: 0; }
+.meta > span:first-child, .meta time { display: none; }
+.meta > span:nth-child(2) { display: grid; gap: 0.2rem; min-width: 0; }
+.meta strong { font-size: 0.86rem; }
 .meta strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.meta small { color: #9b9ca2; font-size: 0.8rem; }
+.meta small { overflow: hidden; color: #9b9ca2; font-size: 0.74rem; text-overflow: ellipsis; white-space: nowrap; }
 .card[aria-pressed="true"] .meta strong { color: #fff; }
 
 @media (max-width: 1023px) {
@@ -546,7 +560,7 @@
   .deckColumn { position: static; width: min(100%, 34rem); }
 }
 @media (max-width: 559px) {
-  .crate { grid-template-columns: 1fr; }
+  .crate { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sleeve, .vinyl, .widgetProgress span { transition: none; }

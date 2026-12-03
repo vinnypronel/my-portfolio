@@ -1,5 +1,6 @@
 import {
   ACESFilmicToneMapping,
+  Box3,
   CanvasTexture,
   CircleGeometry,
   DataTexture,
@@ -10,16 +11,18 @@ import {
   Object3D,
   OrthographicCamera,
   PMREMGenerator,
+  PointLight,
   PropertyBinding,
   Scene,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import type { Texture } from "three";
+import type { MeshStandardMaterial, Texture } from "three";
 
 export type GramophoneState = {
   art: string | undefined;
@@ -212,6 +215,79 @@ export async function createGramophone(
   label.visible = false;
   record.visible = false;
 
+  // The horn hangs from a pivot at the foot of its stem so it can sway on its
+  // own without moving the platter, which the flying record lands on.
+  model.updateWorldMatrix(true, true);
+  const hornParts = [
+    "Horn mount",
+    "Horn mounting collar",
+    "Horn stem",
+    "Horn ferrule",
+    "Scalloped satin-black horn",
+    "Rolled scalloped bell lip",
+  ]
+    .map((name) => model.getObjectByName(PropertyBinding.sanitizeNodeName(name)))
+    .filter((part): part is Object3D => Boolean(part));
+  const hornBox = new Box3();
+  for (const part of hornParts) hornBox.expandByObject(part);
+  const hornCenter = hornBox.getCenter(new Vector3());
+  const hornPivot = new Object3D();
+  hornPivot.position.set(hornCenter.x, hornBox.min.y, hornCenter.z);
+  model.add(hornPivot);
+  hornPivot.updateWorldMatrix(true, false);
+  for (const part of hornParts) hornPivot.attach(part);
+
+  // Pointer-driven shine: a light follows the cursor across the horn, and the
+  // horn's own finish tightens where the light is strong.
+  const hornMaterials: { material: MeshStandardMaterial; roughness: number }[] = [];
+  for (const part of hornParts) {
+    part.traverse((child) => {
+      if (!(child instanceof Mesh)) return;
+      for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
+        const standard = material as MeshStandardMaterial;
+        if (typeof standard.roughness === "number" && /Horn \|/.test(standard.name)) {
+          hornMaterials.push({ material: standard, roughness: standard.roughness });
+        }
+      }
+    });
+  }
+  const shine = new PointLight(0xfff4e2, 0, 9, 1.4);
+  scene.add(shine);
+  camera.updateMatrixWorld();
+  const hornNdc = hornBox.getCenter(new Vector3()).project(camera);
+  let hornRadius = 0.3;
+  for (const x of [hornBox.min.x, hornBox.max.x]) {
+    for (const y of [hornBox.min.y, hornBox.max.y]) {
+      for (const z of [hornBox.min.z, hornBox.max.z]) {
+        const corner = new Vector3(x, y, z).project(camera);
+        hornRadius = Math.max(hornRadius, Math.hypot(corner.x - hornNdc.x, corner.y - hornNdc.y));
+      }
+    }
+  }
+  hornRadius *= 0.62;
+  const pointer = new Vector2(2, 2);
+  let shineTarget = 0;
+  let shineLevel = 0;
+  const onPointerMove = (event: PointerEvent) => {
+    const box = host.getBoundingClientRect();
+    pointer.set(
+      ((event.clientX - box.left) / box.width) * 2 - 1,
+      -(((event.clientY - box.top) / box.height) * 2 - 1),
+    );
+    const distance = Math.hypot(pointer.x - hornNdc.x, pointer.y - hornNdc.y);
+    const closeness = Math.max(0, 1 - distance / hornRadius);
+    shineTarget = closeness * closeness * (3 - 2 * closeness);
+    if (shineTarget > 0) {
+      shine.position.set(pointer.x, pointer.y, hornNdc.z).unproject(camera);
+      shine.position.addScaledVector(camera.getWorldDirection(new Vector3()), -2.2);
+    }
+  };
+  const onPointerLeave = () => {
+    shineTarget = 0;
+  };
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("pointerleave", onPointerLeave);
+
   const textureLoader = new TextureLoader();
   let labelTexture: Texture | null = null;
   let art: string | undefined;
@@ -220,6 +296,7 @@ export async function createGramophone(
   let inView = false;
   let frame = 0;
   let lastTime = 0;
+  let idleTime = 0;
   let spinning = false;
   let reduced = false;
   const parked = 0.94;
@@ -238,6 +315,13 @@ export async function createGramophone(
     const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
     lastTime = time;
     if (spinning) record.rotation.y -= dt * (Math.PI * 2 / 1.8);
+    // Idle sway on the horn, with a faint tremble while a record plays.
+    idleTime += dt;
+    hornPivot.rotation.z = Math.sin(idleTime * 0.7) * 0.014 + (spinning ? Math.sin(idleTime * 41) * 0.0016 : 0);
+    hornPivot.rotation.x = Math.sin(idleTime * 0.53 + 1.3) * 0.009;
+    shineLevel += (shineTarget - shineLevel) * Math.min(dt * 8, 1);
+    shine.intensity = shineLevel * 85;
+    for (const entry of hornMaterials) entry.material.roughness = entry.roughness * (1 - 0.35 * shineLevel);
     const difference = armTarget - armPosition;
     armPosition = Math.abs(difference) < 0.003
       ? armTarget
@@ -248,8 +332,7 @@ export async function createGramophone(
   };
   const schedule = () => {
     if (disposed || contextLost || !inView || reduced || frame) return;
-    if (spinning || armPosition !== armTarget) frame = requestAnimationFrame(renderFrame);
-    else lastTime = 0;
+    frame = requestAnimationFrame(renderFrame);
   };
   const stopFrame = () => {
     cancelAnimationFrame(frame);
@@ -364,6 +447,10 @@ export async function createGramophone(
       visibility.disconnect();
       resize.disconnect();
       renderer.domElement.removeEventListener("webglcontextlost", contextLostHandler);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerleave", onPointerLeave);
+      scene.remove(shine);
+      shine.dispose();
       renderer.domElement.remove();
       record.remove(label, grooveSurface, sheenPivot);
       placeholderMap.dispose();
