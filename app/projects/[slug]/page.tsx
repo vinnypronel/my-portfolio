@@ -54,43 +54,45 @@ export default async function ProjectDetailPage({
   return (
     <article>
       {/* Header */}
-      <header className="container-site pt-36 sm:pt-44">
-        <Reveal immediate>
-          <Link
-            href="/projects"
-            className="link-sweep font-mono text-[12px] tracking-[0.12em] text-fg-faint uppercase hover:text-fg"
+      <header className="container-site grid items-center gap-10 pt-36 sm:pt-44 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+        <div>
+          <Reveal immediate>
+            <Link
+              href="/projects"
+              className="link-sweep font-mono text-[12px] tracking-[0.12em] text-fg-faint uppercase hover:text-fg"
+            >
+              All work
+            </Link>
+            <div className="mt-10 flex flex-wrap items-center gap-5">
+              <CategoryTag category={project.category} full />
+              {project.status && <StatusBadge status={project.status} />}
+            </div>
+          </Reveal>
+          <RevealLines
+            immediate
+            delay={0.1}
+            as="h1"
+            className="display-xl mt-6 max-w-[14ch] font-semibold text-fg"
+            lines={[project.title]}
+          />
+          <Reveal immediate delay={0.35}>
+            <p className="prose-measure mt-8 text-xl">{project.oneLiner}</p>
+          </Reveal>
+        </div>
+
+        {/* Hero visual sits beside the title instead of spanning the page */}
+        <Reveal immediate delay={0.45}>
+          <div
+            className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800"
+            style={project.videoAspect || project.imageAspect ? { aspectRatio: project.videoAspect ?? project.imageAspect } : undefined}
           >
-            All work
-          </Link>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <CategoryTag category={project.category} full />
-            {project.status && <StatusBadge status={project.status} />}
+            <ProjectVisual project={project} variant="hero" priority sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
-        </Reveal>
-        <RevealLines
-          immediate
-          delay={0.1}
-          as="h1"
-          className="display-xl mt-6 max-w-[14ch] font-semibold text-fg"
-          lines={[project.title]}
-        />
-        <Reveal immediate delay={0.35}>
-          <p className="prose-measure mt-8 text-xl">{project.oneLiner}</p>
         </Reveal>
       </header>
 
-      {/* Hero visual, full width of the container, wider than the copy */}
-      <Reveal immediate delay={0.45} className="container-site mt-14">
-        <div
-          className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800 sm:aspect-[21/10]"
-          style={project.videoAspect || project.imageAspect ? { aspectRatio: project.videoAspect ?? project.imageAspect } : undefined}
-        >
-          <ProjectVisual project={project} variant="hero" priority sizes="(max-width: 1440px) 100vw, 1440px" />
-        </div>
-      </Reveal>
-
       {project.metrics && project.metrics.length > 0 && (
-        <Reveal className="container-site mt-10">
+        <Reveal className="container-site mt-14">
           <dl className="grid grid-cols-2 border-y border-line sm:grid-cols-4">
             {project.metrics.map((metric) => (
               <div key={metric.label} className="border-r border-line px-4 py-5 even:border-r-0 sm:px-6 sm:py-7 sm:even:border-r sm:last:border-r-0">
