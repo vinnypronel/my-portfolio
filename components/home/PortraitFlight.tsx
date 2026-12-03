@@ -42,9 +42,11 @@ export function PortraitFlight({ source, alt }: { source: RefObject<HTMLDivEleme
       lastScrollY = window.scrollY;
       lastTime = now;
 
-      // The frame's mat extends 10px beyond the photograph. Wait until that
-      // last edge is behind the next card before the portrait begins moving.
-      const shouldDock = nextTop <= from.top - 12;
+      // The flight starts while a slice of the portrait is still showing, not
+      // once the next card has swallowed it whole: the motion reads as the
+      // photo being pushed up to the header rather than reappearing there.
+      const DOCK_AT_COVERED = 0.8;
+      const shouldDock = nextTop <= from.top + from.height * (1 - DOCK_AT_COVERED);
       const scale = to.width / from.width;
       const destination = shouldDock
         ? `translate3d(${to.left}px, ${to.top}px, 0) scale(${scale})`

@@ -2,8 +2,8 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
   align-items: start;
   margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
 }
@@ -33,13 +33,24 @@
 .gramophoneCanvas canvas { display: block; width: 100%; height: 100%; }
 
 /* Projected platter bounds from the shared Blender/WebGL camera. */
-.recordSlot {
+.recordSlot,
+.fallbackRecord {
   position: absolute;
-  left: 26.89%;
-  top: 61.16%;
-  width: 33.60%;
-  height: 15.55%;
+  left: 27.0770%;
+  top: 46.4836%;
+  width: 22.7084%;
+  height: 10.8879%;
   border-radius: 50%;
+}
+.fallbackRecord {
+  background: repeating-radial-gradient(ellipse, #171717 0 2px, #262626 3px 4px);
+}
+.fallbackRecord > span {
+  position: absolute;
+  inset: 34%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #e2cfa7;
 }
 .record {
   position: absolute;
@@ -428,32 +439,40 @@
   to { height: 100%; }
 }
 
-/* ---------- Crate (album sleeves) ---------- */
-
-/* A shelf unit: rows of five sleeves, each row resting on its own plank. */
-.shelfUnit {
-  display: grid;
-  gap: clamp(1.4rem, 2.4vw, 2.2rem);
-}
-
-.crate {
+/* Four-tier oak floor stand, with buttons projected from its Blender camera. */
+.recordStand {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0 clamp(0.9rem, 1.6vw, 1.6rem);
+  aspect-ratio: 1;
+  width: 100%;
+  isolation: isolate;
+  filter: drop-shadow(0 1rem 1rem rgb(0 0 0 / 0.23));
+}
+.recordStand > img { pointer-events: none; }
+.standFront { z-index: 2; }
+.standRecords {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
   margin: 0;
-  padding: 0 0 clamp(1.1rem, 1.8vw, 1.5rem);
+  padding: 0;
   list-style: none;
 }
-.crate::after {
-  content: "";
+.standSlot {
   position: absolute;
-  inset: auto -0.5rem 0;
-  height: 0.55rem;
-  border-radius: 1px;
-  background: linear-gradient(#34363e, #1d1e24);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0.7rem 1rem rgb(0 0 0 / 0.35);
+  aspect-ratio: 1;
+  transform-origin: top left;
 }
+.collection { min-width: 0; }
+.albumCaption {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  min-height: 5rem;
+  padding: .5rem 1rem 0;
+  text-align: center;
+}
+.albumCaption strong { font-size: 1rem; color: #f6f2e8; }
+.albumCaption span { font-size: .85rem; color: rgb(246 242 232 / .75); }
 
 .card {
   display: block;
@@ -467,7 +486,7 @@
 }
 .card:focus-visible { outline: 2px solid #f6f2e8; outline-offset: 6px; }
 
-.artWrap { position: relative; display: block; isolation: isolate; aspect-ratio: 1; margin-right: 16%; }
+.artWrap { position: relative; display: block; isolation: isolate; aspect-ratio: 1; }
 
 .sleeve {
   position: absolute;
@@ -483,7 +502,7 @@
 .vinyl {
   position: absolute;
   top: 6%;
-  right: -16%;
+  right: 0;
   z-index: 1;
   display: block;
   width: 88%;
@@ -497,16 +516,17 @@
 .vinylLabel { position: absolute; inset: 34%; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 0.3rem #e2cfa7; }
 .vinylLabel img { object-fit: cover; }
 
-.card:hover .sleeve { transform: translateX(-4%); }
-.card:hover .vinyl { transform: translateX(16%) rotate(24deg); }
+.card:hover .sleeve,
+.card:focus-visible .sleeve,
+.card[aria-pressed="true"] .sleeve { transform: translateY(-10%); }
 
 /* Pulled out of the sleeve, ready to fly (translate only so its rect stays round). */
-.card[data-ejecting] .sleeve { transform: translateX(-6%); }
-.card[data-ejecting] .vinyl { transform: translateX(62%); transition: transform 380ms cubic-bezier(.3, .7, .2, 1); }
+.card[data-ejecting] .sleeve { transform: translateY(-10%); }
+.card[data-ejecting] .vinyl { transform: translateY(-42%); transition: transform 380ms cubic-bezier(.3, .7, .2, 1); }
 
 /* The record is away from its sleeve (flying or on the platter). */
 .card[data-on-deck] .vinyl { opacity: 0; transform: none; transition: none; }
-.card[data-on-deck] .sleeve { transform: none; }
+.card[data-on-deck] .sleeve { transform: translateY(-10%); }
 
 /* The flying record is appended to <body>, outside the module tree. */
 .flyRecord {
@@ -527,40 +547,9 @@
   box-shadow: 0 0 0 0.3rem #e2cfa7;
 }
 
-.badge {
-  position: absolute;
-  top: 0.7rem;
-  left: 0.7rem;
-  padding: 0.35rem 0.55rem;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 3px;
-  background: rgb(17 19 25 / 0.84);
-  backdrop-filter: blur(6px);
-  color: #f6f2e8;
-  font: 650 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.meta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  margin-top: 0.9rem;
-}
-.meta > span:first-child, .meta time { display: none; }
-.meta > span:nth-child(2) { display: grid; gap: 0.2rem; min-width: 0; }
-.meta strong { font-size: 0.86rem; }
-.meta strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.meta small { overflow: hidden; color: rgb(246 242 232 / 0.78); font-size: 0.74rem; text-overflow: ellipsis; white-space: nowrap; }
-.card[aria-pressed="true"] .meta strong { color: #fff; }
-
 @media (max-width: 1023px) {
   .layout { grid-template-columns: 1fr; }
   .deckColumn { position: static; width: min(100%, 34rem); }
-}
-@media (max-width: 559px) {
-  .crate { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sleeve, .vinyl, .widgetProgress span { transition: none; }

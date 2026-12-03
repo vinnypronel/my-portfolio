@@ -26,6 +26,7 @@ const navLinks = [
   { label: "Work", href: "/projects" },
   { label: "Research", href: "/research" },
   { label: "About", href: "/about" },
+  { label: "Timeline", href: "/timeline" },
   { label: "Hobbies", href: "/hobbies" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },

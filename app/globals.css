@@ -638,6 +638,11 @@ main:has([data-work-experience]) {
 .stack-card:not(.stack-card-last) {
   position: sticky;
   top: min(var(--stack-header-h), calc(100svh - var(--stack-card-h, 100svh)));
+  /* Every card fills the screen, so you always see a whole section with
+     nothing of the next one showing underneath, and then holds for a beat
+     before the next card starts to rise. Phones and desktop both. */
+  min-height: 100svh;
+  margin-bottom: clamp(4rem, 26svh, 12rem);
 }
 .stack-card:not(.stack-card-first) {
   border-top-left-radius: var(--stack-radius);

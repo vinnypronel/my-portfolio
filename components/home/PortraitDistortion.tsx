@@ -38,7 +38,7 @@ export function PortraitDistortion({ alt }: { alt: string }) {
 
   return (
     <div ref={portrait} data-portrait onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt}
-      className="relative w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[390px]">
+      className="relative w-full max-w-[250px] sm:max-w-[280px] lg:max-w-[390px]">
       <div ref={surface} data-portrait-surface className={`${styles.frame} ${styles.surface}`}>
       <Image
         src="/about/headshot.jpg"
@@ -46,7 +46,7 @@ export function PortraitDistortion({ alt }: { alt: string }) {
         width={1086}
         height={1448}
         priority
-        sizes="(min-width: 1024px) 390px, (min-width: 640px) 280px, 220px"
+        sizes="(min-width: 1024px) 390px, (min-width: 640px) 280px, 250px"
         className="block h-auto w-full rounded-[6px]"
         onLoad={(event) => setImageSrc(event.currentTarget.currentSrc)}
       />

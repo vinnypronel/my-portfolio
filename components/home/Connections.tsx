@@ -19,7 +19,7 @@ const featured: Mark[] = [
   { name: "Deaf Shark Coffee", role: "Ordering and accounts", image: "/work-experience/deaf-logo.webp", href: "/projects/deaf-shark-coffee" },
   { name: "AIO Training", role: "Booking and payments", image: "/work-experience/aio-logo.webp", href: "/projects/aio-training", treatment: "aio" },
   { name: "WiCyS Kean", role: "Chapter website", image: "/work-experience/wicys-logo.webp", href: "/projects/wicys-kean-website" },
-  { name: "Tedi’s Hair Studio", role: "Site and booking path", image: "/work-experience/tedi-logo.webp", href: "/projects/tedis-hair-studio", treatment: "tedi" },
+  { name: "Tedi’s Hair Studio", role: "Site and booking path", image: "/work-experience/tedi-logo-alpha.webp", href: "/projects/tedis-hair-studio" },
   { name: "Adzio", role: "Agency site", image: "/work-experience/adzio-logo.webp", href: "/projects/adzio" },
   { name: "Day’s Ice Cream", role: "Site and editing mode", image: "/work-experience/days-logo.webp", href: "/projects/days-ice-cream" },
   { name: "UR2PhD", role: "Research and REU fellow", image: "/about/education/ur2phd.png", href: "/research#debate-coach" },
@@ -91,7 +91,7 @@ function LogoRow({ marks, narrower = false }: { marks: Mark[]; narrower?: boolea
       if (!width || width === lastWidth) return;
       lastWidth = width;
       moving.style.setProperty("--carousel-shift", `${width}px`);
-      moving.style.setProperty("--carousel-duration", `${width / (narrower ? 80 : 95)}s`);
+      moving.style.setProperty("--carousel-duration", `${width / (narrower ? 52 : 62)}s`);
       moving.dataset.ready = "true";
     };
     measure();
@@ -135,9 +135,14 @@ function LogoRow({ marks, narrower = false }: { marks: Mark[]; narrower?: boolea
   );
 }
 
+/* The bottom margin is the pin: the card stays stuck while you scroll through
+   it, so the next section only starts rising once you are past that point. */
 export function Connections() {
   return (
-    <section aria-labelledby="connections-title" className="flex min-h-svh w-full items-center py-24 sm:py-28">
+    <section
+      aria-labelledby="connections-title"
+      className="flex min-h-svh w-full items-center py-24 sm:py-28"
+    >
       <div className="container-site w-full">
         <h2 id="connections-title" className="display-lg max-w-none font-semibold text-fg lg:whitespace-nowrap">
           The communities and clients behind the work.

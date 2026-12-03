@@ -220,7 +220,7 @@
   padding: clamp(5rem, 10vw, 10rem) 0;
   /* Green from the hero above bleeds through soft mint and pale sky into the
      deeper blue of the collecting section below. */
-  background: linear-gradient(to bottom, #69a460 0, #86b974 4%, #aed49b 12%, #cfe6cf 34%, #cde6e6 56%, #b4dbf2 78%, #93c7f4 92%, #76b6f3 100%);
+  background: linear-gradient(to bottom, #69a460 0, #86b974 4%, #aed49b 12%, #cfe6cf 34%, #cde6e6 56%, #bfe0f7 78%, #a2cef6 92%, #85c2f6 100%);
 }
 
 .baseballIntro {
@@ -456,7 +456,7 @@
   isolation: isolate;
   padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(11rem, 21vw, 18rem);
   overflow: hidden;
-  background: #76b6f3;
+  background: #85c2f6;
   color: #101b34;
 }
 
@@ -467,7 +467,7 @@
   left: 0;
   z-index: -1;
   width: 100%;
-  height: clamp(280px, 54vw, 760px);
+  height: clamp(240px, 44vw, 620px);
 }
 
 .collectingLayout { display: grid; grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 6vw, 5.5rem); }
@@ -480,7 +480,7 @@
   padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 3vw, 3rem);
   /* The field's grass at the top and the sky of the next section at the bottom
      bleed into one colour wash: green, to teal, to blue. */
-  background: linear-gradient(to bottom, rgb(109 144 73) 0%, rgb(105 143 76) 7%, rgb(99 141 83) 13%, rgb(95 140 86) 20%, rgb(88 137 90) 27%, rgb(74 131 98) 33%, rgb(64 127 104) 40%, rgb(61 126 108) 47%, rgb(53 124 121) 53%, rgb(46 122 133) 60%, rgb(44 122 137) 67%, rgb(44 127 150) 73%, rgb(44 131 163) 80%, rgb(44 132 167) 87%, rgb(46 136 171) 93%, rgb(45 137 173) 100%);
+  background: linear-gradient(to bottom, rgb(111 147 75) 0%, rgb(107 146 78) 7%, rgb(101 144 85) 13%, rgb(97 143 88) 20%, rgb(88 137 90) 27%, rgb(74 131 98) 33%, rgb(64 127 104) 40%, rgb(61 126 108) 47%, rgb(53 124 121) 53%, rgb(46 122 133) 60%, rgb(44 122 137) 67%, rgb(44 127 150) 73%, rgb(44 131 163) 80%, rgb(44 132 167) 87%, rgb(46 136 171) 93%, rgb(45 137 173) 100%);
   color: #f6f2e8;
 }
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }

@@ -7,6 +7,7 @@ import { GramophoneView } from "./GramophoneView";
 import type { GramophoneHandle } from "./GramophoneView";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import styles from "./record-player.module.css";
+import standLayouts from "./record-stand-layout.json";
 
 export type Track = {
   title: string;
@@ -245,10 +246,10 @@ function WidgetInner({
   );
 }
 
-/** Records per shelf; the whole collection shows at once instead of scrolling. */
-const SHELF_ROW = 5;
-
 export function RecordPlayer({ tracks }: { tracks: Track[] }) {
+  const standSlots = standLayouts[3];
+  const [hoveredAlbum, setHoveredAlbum] = useState<number | null>(null);
+  const [focusedAlbum, setFocusedAlbum] = useState<number | null>(null);
   const reduce = useReducedMotionSafe();
   const [mounted, setMounted] = useState(false);
 
@@ -567,7 +568,10 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
         return;
       }
       const rest = vinyl.getBoundingClientRect();
-      const pulledOut = new DOMRect(rest.left + rest.width * 0.62, rest.top, rest.width, rest.height);
+      const slot = vinyl.closest("li")!;
+      const projection = new DOMMatrix(getComputedStyle(slot).transform);
+      const lift = -vinyl.offsetHeight * 0.42;
+      const pulledOut = new DOMRect(rest.left + projection.c * lift, rest.top + projection.d * lift, rest.width, rest.height);
 
       await flyRecord(index, pulledOut, false, isCurrent, {
         onStart: () => {
@@ -576,15 +580,14 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
         },
         onLand: () => {
           // Show the real record at the pulled-out spot, then slide it in.
-          for (const el of [vinyl, sleeve]) el.style.transition = "none";
-          vinyl.style.transform = "translateX(62%)";
+          vinyl.style.transition = "none";
+          vinyl.style.transform = "translateY(-42%)";
           vinyl.style.opacity = "1";
-          sleeve.style.transform = "translateX(-6%)";
           placeRecord(null, false);
           void vinyl.offsetWidth;
-          for (const el of [vinyl, sleeve]) {
+          for (const el of [vinyl]) {
             el.style.transition = "transform 440ms cubic-bezier(.3, .7, .2, 1)";
-            el.style.transform = "translateX(0)";
+            el.style.transform = "translateY(0)";
           }
           window.clearTimeout(slideTimerRef.current);
           slideTimerRef.current = window.setTimeout(settleVinyls, 480);
@@ -720,6 +723,9 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
     await clearPlatter(() => tokenRef.current === token);
   }, [clearPlatter, settleVinyls]);
 
+  const captionIndex = hoveredAlbum ?? focusedAlbum ?? cueingIndex ?? current;
+  const captionAlbum = captionIndex === null ? null : tracks[captionIndex];
+
   return (
     <div className={styles.layout}>
       <audio
@@ -828,18 +834,23 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
         )}
       </div>
 
-      <div className={styles.shelfUnit}>
-        {Array.from({ length: Math.ceil(tracks.length / SHELF_ROW) }, (_, row) => (
-      <ol key={row} className={styles.crate}>
-        {tracks.slice(row * SHELF_ROW, row * SHELF_ROW + SHELF_ROW).map((t, offset) => {
-          const index = row * SHELF_ROW + offset;
+      <div className={styles.collection}>
+      <div className={styles.recordStand}>
+        <Image src="/hobbies/record-stand.webp" alt="" fill unoptimized loading="eager" sizes="(min-width: 1024px) 48vw, 95vw" aria-hidden="true" />
+      <ol className={styles.standRecords} aria-label="Record collection">
+        {tracks.map((t, index) => {
+          const slot = standSlots[index];
           const onDeck = platter === index;
           return (
-            <li key={t.title}>
+            <li key={`${t.artist}-${t.title}`} className={styles.standSlot} style={{ left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, transform: `matrix(${slot.matrix.join(",")})` }}>
               <button
                 type="button"
                 className={styles.card}
                 onClick={() => select(index)}
+                onPointerEnter={(event) => { if (event.pointerType !== "touch") setHoveredAlbum(index); }}
+                onPointerLeave={() => setHoveredAlbum(null)}
+                onFocus={() => setFocusedAlbum(index)}
+                onBlur={() => setFocusedAlbum(null)}
                 aria-pressed={current === index}
                 aria-label={`${current === index ? (playing ? "Pause" : "Play") : "Spin"} ${t.title} by ${t.artist}`}
                 data-ejecting={ejecting === index ? "" : undefined}
@@ -851,9 +862,8 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
                       src={t.art}
                       alt={`${t.title} album artwork`}
                       fill
-                      sizes="(min-width: 1024px) 22vw, (min-width: 560px) 45vw, 80vw"
+                      sizes="(min-width: 1024px) 13vw, 25vw"
                     />
-                    {current === index && <span className={styles.badge}>{playing ? "Spinning" : "On deck"}</span>}
                   </span>
                   <span
                     ref={(el) => {
@@ -867,20 +877,23 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
                     </span>
                   </span>
                 </span>
-                <span className={styles.meta}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>
-                    <strong>{t.title}</strong>
-                    <small>{t.artist}</small>
-                  </span>
-                  <time>{t.duration}</time>
-                </span>
               </button>
             </li>
           );
         })}
       </ol>
-        ))}
+        <Image className={styles.standFront} src="/hobbies/record-stand-front.webp" alt="" fill unoptimized loading="eager" sizes="(min-width: 1024px) 48vw, 95vw" aria-hidden="true" />
+      </div>
+      <div className={styles.albumCaption} aria-live="polite" aria-atomic="true">
+        {captionAlbum ? (
+          <>
+            <strong>{captionAlbum.title}</strong>
+            <span>{captionAlbum.artist} · {captionAlbum.duration}{captionIndex === current ? playing ? " · Playing" : " · On deck" : ""}</span>
+          </>
+        ) : (
+          <><strong>Pick a record</strong><span>Select an album to play it on the gramophone.</span></>
+        )}
+      </div>
       </div>
 
       {mounted &&

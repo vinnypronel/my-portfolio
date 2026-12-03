@@ -24,10 +24,10 @@ export function Hero() {
     <section ref={ref} className="relative isolate overflow-hidden bg-void [--stack-header-h:0px]">
       <motion.div
         style={{ y: copyY }}
-        className="container-site pt-24 pb-12 sm:pt-28 sm:pb-16"
+        className="container-site pt-14 pb-12 sm:pt-28 sm:pb-16"
       >
         <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 xl:gap-16">
-          <div>
+          <div className="order-2 lg:order-1">
             <Reveal immediate delay={0.2} y={16}>
               <p className="eyebrow text-fg-soft">
                 <span className="text-fg">{site.fullName}</span>, CS senior at{" "}
@@ -55,7 +55,7 @@ export function Hero() {
               </Link>
             </div>
           </div>
-          <Reveal immediate delay={0.45} y={16}>
+          <Reveal immediate delay={0.25} y={16} className="order-1 lg:order-2">
             {/* justify-between pins the icon column to the left edge of this
                 grid cell, which lands it in the middle of the white space
                 between the copy and the portrait. Below lg there is no gap to

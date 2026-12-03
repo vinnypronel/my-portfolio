@@ -167,7 +167,6 @@ export default function HobbiesPage() {
                     code
                     <span className={styles.codePunct} aria-hidden="true">/&gt;</span>
                   </code>
-                  .
                 </Fragment>,
               ]}
             />
@@ -392,8 +391,8 @@ export default function HobbiesPage() {
               <Reveal key={column.label} className={styles.screenList}>
                 <p className={styles.overline}>{column.label}</p>
                 <ul>
-                  {column.items.map((item) => (
-                    <li key={item}>{item}</li>
+                  {column.items.map((item, index) => (
+                    <li key={`${column.label}-${index}`}>{item}</li>
                   ))}
                 </ul>
               </Reveal>

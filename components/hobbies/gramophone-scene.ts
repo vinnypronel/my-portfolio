@@ -13,6 +13,7 @@ import {
   PMREMGenerator,
   PointLight,
   PropertyBinding,
+  Quaternion,
   Scene,
   SRGBColorSpace,
   TextureLoader,
@@ -22,7 +23,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import type { MeshStandardMaterial, Texture } from "three";
+import type { Material, MeshStandardMaterial, Texture } from "three";
 
 export type GramophoneState = {
   art: string | undefined;
@@ -34,12 +35,20 @@ export type GramophoneState = {
 };
 
 function disposeModel(model: Object3D) {
+  const materials = new Set<Material>();
+  const textures = new Set<Texture>();
   model.traverse((part) => {
     if (!(part instanceof Mesh)) return;
     part.geometry.dispose();
-    const materials = Array.isArray(part.material) ? part.material : [part.material];
-    for (const material of materials) material.dispose();
+    for (const material of Array.isArray(part.material) ? part.material : [part.material]) {
+      materials.add(material);
+      for (const value of Object.values(material)) {
+        if ((value as Texture | null)?.isTexture) textures.add(value as Texture);
+      }
+    }
   });
+  for (const texture of textures) texture.dispose();
+  for (const material of materials) material.dispose();
 }
 
 /* Proportions of the CSS sleeve records: label is 32% of the diameter, with a
@@ -122,6 +131,9 @@ export async function createGramophone(
 
   const record = model.getObjectByName(PropertyBinding.sanitizeNodeName("Record Pivot"));
   const tonearm = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tonearm Pivot"));
+  const catPaw = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Reach Paw"));
+  const catHead = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Head"));
+  const catTail = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Tail"));
   if (!record || !tonearm || signal.aborted) {
     disposeModel(model);
     renderer.dispose();
@@ -145,11 +157,11 @@ export async function createGramophone(
   scene.add(key, edge);
 
   // Match the camera and framing used for the Blender fallback render.
-  const halfWidth = 3.05;
+  const halfWidth = 5.3;
   const halfHeight = halfWidth * 5 / 6;
   const camera = new OrthographicCamera(-halfWidth, halfWidth, halfHeight, -halfHeight, 0.1, 35);
-  camera.position.set(-5.45, 6.1, 9);
-  camera.lookAt(-0.08, 1.72, 0);
+  camera.position.set(-7, 7, 12);
+  camera.lookAt(0.85, 0.75, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.9;
@@ -305,8 +317,41 @@ export async function createGramophone(
   let armTarget = parked;
   let armPosition = parked;
   tonearm.rotation.y = armOrigin + parked;
+  let catActionTime = Infinity;
+  let catArmStart = parked;
+  let catReach = 0;
+  const pawRest = catPaw?.quaternion.clone() ?? new Quaternion();
+  const headRest = catHead?.rotation.clone();
+  const tailRest = catTail?.rotation.clone();
+  const pawTarget = new Vector3();
+  const pawDirection = new Vector3();
+  const pawDown = new Vector3(0, -1, 0);
+  const pawRotation = new Quaternion();
+  const smooth = (value: number) => {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  };
+  const poseCat = () => {
+    if (catPaw?.parent) {
+      // Follow the pickup handle through its actual world-space swing.
+      pawTarget.set(0.12, 0.065, -0.06);
+      tonearm.localToWorld(pawTarget);
+      catPaw.parent.worldToLocal(pawTarget);
+      pawDirection.copy(pawTarget).sub(catPaw.position);
+      const length = pawDirection.length();
+      pawRotation.setFromUnitVectors(pawDown, pawDirection.normalize());
+      catPaw.quaternion.copy(pawRest).slerp(pawRotation, catReach);
+      catPaw.scale.y = 1 + (length / 0.55 - 1) * catReach;
+    }
+    if (catHead && headRest) {
+      catHead.rotation.y = headRest.y - catReach * 0.55;
+      catHead.rotation.z = headRest.z + catReach * 0.10;
+    }
+    if (catTail && tailRest) catTail.rotation.y = tailRest.y + (reduced ? 0 : Math.sin(idleTime * 1.6) * 0.12);
+  };
 
   const draw = () => {
+    poseCat();
     sheenPivot.rotation.y = recordOrigin - record.rotation.y;
     if (!disposed && !contextLost) renderer.render(scene, camera);
   };
@@ -322,10 +367,18 @@ export async function createGramophone(
     shineLevel += (shineTarget - shineLevel) * Math.min(dt * 8, 1);
     shine.intensity = shineLevel * 85;
     for (const entry of hornMaterials) entry.material.roughness = entry.roughness * (1 - 0.35 * shineLevel);
-    const difference = armTarget - armPosition;
-    armPosition = Math.abs(difference) < 0.003
-      ? armTarget
-      : armPosition + difference * Math.min(dt * 9, 1);
+    if (catActionTime < 1.4) {
+      catActionTime += dt;
+      // Reach first, guide the arm, then withdraw the paw.
+      catReach = smooth(catActionTime / 0.28) * (1 - smooth((catActionTime - 1.02) / 0.35));
+      armPosition = catArmStart + (armTarget - catArmStart) * smooth((catActionTime - 0.28) / 0.65);
+    } else {
+      catReach = 0;
+      const difference = armTarget - armPosition;
+      armPosition = Math.abs(difference) < 0.003
+        ? armTarget
+        : armPosition + difference * Math.min(dt * 9, 1);
+    }
     tonearm.rotation.y = armOrigin + armPosition;
     draw();
     schedule();
@@ -405,8 +458,15 @@ export async function createGramophone(
       record.visible = Boolean(state.art) && state.showRecord;
       spinning = state.spinning && record.visible;
       reduced = state.reducedMotion;
-      armTarget = state.needle === null ? parked : -0.52 * state.needle;
+      const nextArmTarget = state.needle === null ? parked : -0.52 * state.needle;
+      if (catPaw && !reduced && Math.abs(nextArmTarget - armTarget) > 0.12) {
+        catArmStart = armPosition;
+        catActionTime = 0;
+      }
+      armTarget = nextArmTarget;
       if (reduced) {
+        catActionTime = Infinity;
+        catReach = 0;
         stopFrame();
         armPosition = armTarget;
         tonearm.rotation.y = armOrigin + armPosition;

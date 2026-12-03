@@ -26,4 +26,6 @@ npm-debug.log*
 
 # typescript
 *.tsbuildinfo
+/.local/
+/public/hobbies/*.blend*
 next-env.d.ts

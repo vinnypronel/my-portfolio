@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { Connections } from "@/components/home/Connections";
-import { Tracks } from "@/components/home/Tracks";
 import { WorkExperienceEntry } from "@/components/home/WorkExperienceEntry";
 import { CaseStudyRow } from "@/components/CaseStudyRow";
+import { ShowcaseLink } from "@/components/work-experience/ShowcaseLink";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal, RevealLines } from "@/components/Reveal";
 import { featuredProjects } from "@/data/projects";
@@ -33,23 +33,10 @@ export default function HomePage() {
             </div>
 
             <Reveal delay={0.12} className="lg:col-span-6">
-              <div className="flex flex-col gap-3 lg:items-end lg:text-right">
-                <div className="flex w-full items-center justify-between gap-4 border-b border-line pb-3 lg:max-w-[28rem]">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-fg-faint uppercase">
-                    <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-                    Archive &middot; [{String(featuredProjects.length).padStart(2, "0")}]
-                  </span>
-                  <Link
-                    href="/projects"
-                    className="link-sweep font-mono text-[12px] tracking-[0.12em] text-fg uppercase transition-colors hover:text-accent"
-                  >
-                    All work &#8599;
-                  </Link>
-                </div>
-
+              <div className="flex flex-col gap-4 lg:items-end lg:text-right">
                 <p
                   aria-hidden="true"
-                  className="pt-1 text-[clamp(2.35rem,4.3vw,4rem)] leading-[0.96] tracking-[-0.04em] text-fg"
+                  className="text-[clamp(2.35rem,4.3vw,4rem)] leading-[0.96] tracking-[-0.04em] text-fg"
                 >
                   <span className="font-[Georgia,'Times_New_Roman',serif] font-normal italic text-fg-soft">
                     Selected
@@ -58,6 +45,12 @@ export default function HomePage() {
                     Work<span className="text-accent">.</span>
                   </span>
                 </p>
+                <Link
+                  href="/projects"
+                  className="link-sweep font-mono text-[12px] tracking-[0.12em] text-fg uppercase transition-colors hover:text-accent"
+                >
+                  View all work &#8599;
+                </Link>
               </div>
             </Reveal>
           </div>
@@ -74,19 +67,11 @@ export default function HomePage() {
 
       <Connections />
 
-      {/* Tracks */}
-      <section className="w-full pt-28 pb-20 sm:pt-36 lg:pb-24">
-        <div className="container-site">
-          <SectionHeading eyebrow="What I do" lines={["Three tracks.", "One standard."]} />
-          <Tracks />
-        </div>
-      </section>
-
       {/* About teaser */}
       <section className="w-full pt-28 pb-16 sm:pt-36 sm:pb-20">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="How I got here" lines={["Nobody in my family", "had done this."]} />
+            <SectionHeading eyebrow="How I got here" lines={["First generation,", "self-taught since twelve."]} />
             <Reveal delay={0.1}>
               <div className="prose-measure mt-8 flex flex-col gap-5">
                 <p>
@@ -105,26 +90,21 @@ export default function HomePage() {
                   form closed when it did.
                 </p>
               </div>
-              <Link
-                href="/about"
-                className="link-sweep mt-8 inline-block font-mono text-[13px] tracking-[0.08em] text-fg uppercase"
-              >
-                Read the whole story
-              </Link>
+              <div className="mt-9">
+                <ShowcaseLink href="/about">Learn more</ShowcaseLink>
+              </div>
             </Reveal>
           </div>
           <div className="lg:col-span-5">
             <Reveal delay={0.2}>
-              <div
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:ml-auto"
-                style={{ maxWidth: "min(480px, calc((100svh - 12rem) * .75))" }}
-              >
+              {/* Same portrait the About page opens with, same square crop. */}
+              <div className="relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:mr-0 lg:ml-auto">
                 <Image
-                  src="/about/headshot.jpg"
-                  alt={`${site.fullName}, founder of ${site.studio}`}
+                  src="/about/headshot-formal.webp"
+                  alt={`${site.fullName}, computer science senior at ${site.school}`}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-contain"
+                  sizes="(max-width: 1024px) 90vw, 480px"
+                  className="object-cover object-top"
                 />
               </div>
             </Reveal>

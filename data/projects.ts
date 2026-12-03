@@ -34,6 +34,8 @@ export interface Project {
   featured?: boolean;
   status?: ProjectStatus;
   timeframe?: string;
+  /** Client or org marks shown beside the title on the home rows */
+  logos?: { src: string; alt: string; className?: string }[];
   client?: string;
   role: string;
   team?: string;
@@ -168,6 +170,7 @@ export const projects: Project[] = [
   // ── Freelance / Client Work ─────────────────────────────────
   {
     slug: "days-ice-cream",
+    logos: [{ src: "/work-experience/days-logo.webp", alt: "Day’s Ice Cream" }],
     title: "Day's Ice Cream",
     oneLiner:
       "A live production site for a family-run ice cream shop, with a custom admin edit mode so the owner updates content himself.",
@@ -199,6 +202,7 @@ export const projects: Project[] = [
   },
   {
     slug: "adzio",
+    logos: [{ src: "/work-experience/adzio-logo.webp", alt: "Adzio" }],
     title: "Adzio",
     oneLiner:
       "A co-founded web agency with a live site built to sell, featuring custom GSAP animation and button systems throughout.",
@@ -232,6 +236,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tedis-hair-studio",
+    logos: [{ src: "/work-experience/tedi-logo-alpha.webp", alt: "Tedi’s Hair Studio" }],
     title: "Tedi's Hair Studio",
     oneLiner:
       "A digital storefront for a private, appointment-only barber studio in Matawan, NJ: services, gallery, reviews, merch, and booking in one place.",
@@ -257,6 +262,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aio-training",
+    logos: [{ src: "/work-experience/aio-logo.webp", alt: "AIO Training" }],
     title: "AIO Training",
     oneLiner:
       "A full-stack fitness booking platform that replaced manual scheduling, shipped in two weeks and live in production.",
@@ -287,6 +293,7 @@ export const projects: Project[] = [
 
   {
     slug: "deaf-shark-coffee",
+    logos: [{ src: "/work-experience/deaf-logo.webp", alt: "Deaf Shark Coffee" }],
     title: "Deaf Shark Coffee",
     oneLiner:
       "A custom ordering and account system for a Union NJ coffee roaster, cold-pitched in person and now past 100 users and $1,500 in orders.",
@@ -512,6 +519,10 @@ export const projects: Project[] = [
   },
   {
     slug: "wicys-kean-website",
+    logos: [
+      { src: "/work-experience/wicys-logo.webp", alt: "WiCyS" },
+      { src: "/about/education/kean.png", alt: "Kean University", className: "brightness-0" },
+    ],
     title: "WiCyS Kean Chapter Website",
     oneLiner:
       "The official Kean University WiCyS chapter site: events, a semester photo gallery, a resource hub, and a content editor the e-board runs without code.",
