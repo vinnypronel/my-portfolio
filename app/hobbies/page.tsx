@@ -425,12 +425,12 @@ export default function HobbiesPage() {
       <section id="entertainment" className={styles.entertainment} aria-labelledby="entertainment-title">
         <div className="container-site">
           <Reveal>
-            <div className={`${styles.sectionLabel} ${styles.sectionLabelDark}`}><span>05</span><span>Entertainment</span><span>Screen time</span></div>
+            <div className={styles.sectionLabel}><span>05</span><span>Entertainment</span><span>Screen time</span></div>
           </Reveal>
         </div>
         <Reveal>
-          {/* Wide frame: the loop is pinned to a 2.39:1 window with the
-              black bars of the section showing above and below it. */}
+          {/* Wide frame: the loop fades in from the cream design section above
+              and out into the dark picks list below. */}
           <figure className={styles.letterbox}>
             <AmbientVideo
               className="absolute inset-0"
@@ -450,6 +450,7 @@ export default function HobbiesPage() {
             </figcaption>
           </figure>
         </Reveal>
+        <div className={styles.screenArea}>
         <div className="container-site">
           <div className={styles.screenLists}>
             {screenPicks.map((column) => (
@@ -463,6 +464,7 @@ export default function HobbiesPage() {
               </Reveal>
             ))}
           </div>
+        </div>
         </div>
       </section>
 

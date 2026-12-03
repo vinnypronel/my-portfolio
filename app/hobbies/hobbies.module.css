@@ -21,6 +21,17 @@
   color: #101b34;
 }
 
+/* The grass at the foot of the hero melts into the baseball section below. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: clamp(6rem, 12vw, 11rem);
+  background: linear-gradient(to bottom, rgb(233 227 212 / 0), var(--stadium));
+  pointer-events: none;
+}
+
 .heroScene {
   position: absolute;
   right: 0;
@@ -507,8 +518,19 @@
   isolation: isolate;
   padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(13rem, 23vw, 20rem);
   overflow: hidden;
-  background: #77b8f4;
+  background: linear-gradient(to bottom, var(--stadium) 0, #a9d3f7 clamp(5rem, 9vw, 9rem), #77b8f4 clamp(14rem, 24vw, 22rem));
   color: #101b34;
+}
+
+/* The field darkens into the music section. */
+.collecting::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: clamp(7rem, 14vw, 13rem);
+  background: linear-gradient(to bottom, rgb(17 19 25 / 0), #111319);
+  pointer-events: none;
 }
 
 .pikachuScene {
@@ -526,7 +548,7 @@
 .cardStage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.4rem); align-items: start; align-self: start; width: min(100%, 31rem); margin-left: auto; margin-top: -2.5rem; perspective: 1000px; }
 .cardSlot:nth-child(1) { transform: translateY(0.9rem) rotate(-5deg); }.cardSlot:nth-child(2) { transform: translateY(-0.8rem); }.cardSlot:nth-child(3) { transform: translateY(0.7rem) rotate(5deg); }
 
-.music { padding: clamp(4.5rem, 8vw, 7.5rem) 0; background: #111319; color: #f6f2e8; }
+.music { padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(11rem, 18vw, 17rem); background: linear-gradient(to bottom, #111319 0, #111319 calc(100% - clamp(10rem, 16vw, 15rem)), #f6f2e8 100%); color: #f6f2e8; }
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
 .musicHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: baseline; margin-top: clamp(2rem, 4vw, 3.25rem); }
 .musicHeader > div:last-child p { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: #a7a8b0; }
@@ -543,8 +565,16 @@
 /* Entertainment: a letterboxed still with the section's own black acting as
    the bars, then the picks listed underneath. */
 .entertainment {
-  padding: clamp(5rem, 10vw, 10rem) 0 clamp(4rem, 8vw, 7rem);
-  background: #07080b;
+  padding: clamp(4rem, 7vw, 6.5rem) 0 0;
+  background: #f6f2e8;
+  color: #181816;
+}
+
+/* The dark picks list under the video, easing out into the closing section. */
+.screenArea {
+  display: flow-root;
+  padding: 0 0 clamp(9rem, 14vw, 13rem);
+  background: linear-gradient(to bottom, #07080b 0, #07080b calc(100% - clamp(8rem, 12vw, 11rem)), #ece7dc 100%);
   color: #f2efe7;
 }
 
@@ -553,10 +583,28 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 92svh;
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
   overflow: hidden;
   background: #04050a;
+  color: #f2efe7;
 }
+
+/* Fade the loop in from the cream above and out into the dark list below. */
+.letterbox::before,
+.letterbox::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: clamp(5rem, 11vw, 10rem);
+  background: linear-gradient(to bottom, #f6f2e8, rgb(246 242 232 / 0));
+  pointer-events: none;
+}
+.letterbox::after {
+  inset: auto 0 0;
+  background: linear-gradient(to top, #07080b, rgb(7 8 11 / 0));
+}
+.letterboxCaption { z-index: 2; }
 
 .letterboxImage {
   width: 100%;
