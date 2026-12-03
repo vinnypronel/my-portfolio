@@ -191,20 +191,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.35);
-  border-radius: 999px;
-  background: rgb(16 27 52 / 0.62);
-  backdrop-filter: blur(6px);
+  padding: 0.45rem 0 0.35rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.55);
   color: #f6f2e8;
   font: 650 0.66rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: background 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .scrollCue:hover {
-  background: rgb(16 27 52 / 0.85);
   transform: translateY(2px);
 }
 
@@ -288,12 +284,7 @@
 .wordBaseball {
   display: inline-flex;
   align-items: center;
-  gap: 0.32em;
-  padding: 0.06em 0.42em 0.08em 0.3em;
-  border: 1px solid rgb(19 36 72 / 0.22);
-  border-radius: 999px;
-  background: #fffdf7;
-  box-shadow: 0 2px 6px rgb(19 36 72 / 0.08);
+  gap: 0.28em;
   color: #132448;
   font-weight: 620;
   vertical-align: -0.06em;
@@ -315,21 +306,15 @@
 .wordYankees {
   display: inline-flex;
   align-items: center;
-  gap: 0.34em;
-  padding: 0.06em 0.44em 0.08em 0.28em;
-  border-radius: 4px;
-  background: #132448;
-  box-shadow: 0 3px 10px rgb(19 36 72 / 0.22);
-  color: #fff;
+  gap: 0.28em;
+  color: #132448;
   font-weight: 650;
-  letter-spacing: 0.01em;
   vertical-align: -0.06em;
 }
 
 .wordYankees img {
   width: 1.05em;
   height: 1.05em;
-  border-radius: 2px;
   object-fit: contain;
 }
 
@@ -341,12 +326,11 @@
 }
 
 .wordGiants {
-  padding: 0.04em 0.34em 0.06em;
-  border: 1px solid rgb(11 34 101 / 0.26);
-  border-radius: 3px;
-  background: rgb(11 34 101 / 0.09);
   color: #0b2265;
-  font-weight: 620;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgb(11 34 101 / 0.35);
+  text-underline-offset: 0.18em;
 }
 
 /* Side-by-side row: 768×494 ump-cam clip + 735×413 night aerial stadium photo,
@@ -396,12 +380,10 @@
 }
 
 .wordHolo {
-  padding: 0.06em 0.38em 0.08em;
-  border: 1px solid rgb(255 255 255 / 0.55);
-  border-radius: 4px;
-  background: linear-gradient(120deg, #ffe066 0%, #9bf6ff 48%, #bdb2ff 100%);
-  box-shadow: 0 2px 8px rgb(16 27 52 / 0.12);
-  color: #101b34;
+  background: linear-gradient(96deg, #c98a00 5%, #1b8ea0 50%, #6a55c9 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
   font-weight: 650;
 }
 
@@ -414,12 +396,9 @@
 }
 
 .wordSealed {
-  padding: 0.05em 0.34em;
-  border: 1px solid rgb(16 27 52 / 0.22);
-  border-radius: 3px;
-  background: rgb(255 255 255 / 0.38);
   font-family: var(--font-mono);
   font-size: 0.82em;
+  letter-spacing: -0.01em;
   color: #101b34;
 }
 
@@ -446,17 +425,15 @@
 }
 
 .wordSpin {
-  display: inline-block;
-  padding: 0.05em 0.4em 0.08em;
-  border: 1px solid rgb(30 215 96 / 0.35);
-  border-radius: 999px;
-  background: rgb(30 215 96 / 0.12);
-  color: #1ed760;
+  color: #f6f2e8;
   font-family: var(--font-mono);
   font-size: 0.8em;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 650;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: rgb(246 242 232 / 0.5);
+  text-underline-offset: 0.3em;
 }
 
 .cinemaHold {
