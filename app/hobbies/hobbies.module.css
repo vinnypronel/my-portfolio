@@ -454,7 +454,7 @@
 .collecting {
   position: relative;
   isolation: isolate;
-  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(13rem, 23vw, 20rem);
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(11rem, 21vw, 18rem);
   overflow: hidden;
   background: #76b6f3;
   color: #101b34;
@@ -463,7 +463,7 @@
 .pikachuScene {
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: -2rem;
   left: 0;
   z-index: -1;
   width: 100%;
@@ -477,7 +477,7 @@
 .music {
   position: relative;
   isolation: isolate;
-  padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(2rem, 3vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 3vw, 3rem);
   /* The field's grass at the top and the sky of the next section at the bottom
      bleed into one colour wash: green, to teal, to blue. */
   background: linear-gradient(to bottom, rgb(109 144 73) 0%, rgb(105 143 76) 7%, rgb(99 141 83) 13%, rgb(95 140 86) 20%, rgb(88 137 90) 27%, rgb(74 131 98) 33%, rgb(64 127 104) 40%, rgb(61 126 108) 47%, rgb(53 124 121) 53%, rgb(46 122 133) 60%, rgb(44 122 137) 67%, rgb(44 127 150) 73%, rgb(44 131 163) 80%, rgb(44 132 167) 87%, rgb(46 136 171) 93%, rgb(45 137 173) 100%);
