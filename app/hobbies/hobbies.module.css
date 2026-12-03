@@ -519,8 +519,6 @@
   z-index: -1;
   width: 100%;
   height: clamp(280px, 54vw, 760px);
-  background: url("/hobbies/pikachu-cliff.gif") center bottom / cover no-repeat;
-  image-rendering: pixelated;
   mask-image: linear-gradient(to bottom, transparent, #000 8%);
 }
 
@@ -639,7 +637,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pikachuScene { background-image: url("/hobbies/pikachu-cliff.png"); }
   .letterbox { background: url("/hobbies/entertainment-still.webp") center 38% / cover no-repeat #04050a; }
   .letterboxImage { display: none; }
   .designCard, .designImage img { transition: none; }

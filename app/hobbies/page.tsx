@@ -327,7 +327,12 @@ export default function HobbiesPage() {
       </section>
 
       <section id="collecting" className={styles.collecting} aria-labelledby="collecting-title">
-        <div className={styles.pikachuScene} aria-hidden="true" />
+        <AmbientVideo
+          className={styles.pikachuScene}
+          src="/hobbies/pikachu-cliff.mp4"
+          poster="/hobbies/pikachu-cliff-poster.webp"
+          videoClassName="h-full w-full object-cover object-bottom [image-rendering:pixelated]"
+        />
         <div className="container-site relative z-[1]">
           <Reveal>
             <div className={styles.sectionLabel}><span>02</span><span>Collecting</span><span>Pokémon + sports</span></div>
