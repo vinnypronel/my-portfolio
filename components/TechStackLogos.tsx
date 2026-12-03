@@ -3,35 +3,41 @@
 import { useCallback, useState } from "react";
 import styles from "./tech-stack-logos.module.css";
 
-const remoteIcons: Record<string, string> = {
-  "Booksy integration": "booksy",
-  "Cloudflare Workers": "cloudflareworkers",
-  Docker: "docker",
-  Figma: "figma",
-  Flask: "flask",
-  "Framer Motion": "framer",
-  "Google Charts": "googlecharts",
-  "Google Gemini": "googlegemini",
-  "GPT-4o-mini": "openai",
-  GSAP: "greensock",
-  Java: "openjdk",
-  MySQL: "mysql",
-  "Neon Postgres": "neon",
-  "Next.js": "nextdotjs",
-  PHP: "php",
-  PostgreSQL: "postgresql",
-  Python: "python",
-  React: "react",
-  Supabase: "supabase",
-  "Tailwind CSS": "tailwindcss",
-  TypeScript: "typescript",
-  Vercel: "vercel",
-  Vite: "vite",
-};
-
 const localIcons: Record<string, string> = {
-  JDI: "/skills/java.svg",
+  "Cloudflare Workers": "/tech/cloudflareworkers.svg",
+  Docker: "/tech/docker.svg",
+  Figma: "/tech/figma.svg",
+  Flask: "/tech/flask.svg",
+  "Framer Motion": "/tech/framer.svg",
+  GSAP: "/tech/greensock.svg",
+  MySQL: "/tech/mysql.svg",
+  "Neon Postgres": "/tech/neon.svg",
+  "Next.js": "/tech/nextdotjs.svg",
+  PHP: "/tech/php.svg",
+  PostgreSQL: "/tech/postgresql.svg",
+  Python: "/tech/python.svg",
+  React: "/tech/react.svg",
+  Supabase: "/tech/supabase.svg",
+  "Tailwind CSS": "/tech/tailwindcss.svg",
+  TypeScript: "/tech/typescript.svg",
+  Vercel: "/tech/vercel.svg",
+  Vite: "/tech/vite.svg",
+  "GPT-4o-mini": "/tech/openai.svg",
+  "Google Charts": "/tech/google-charts.svg",
+  "Google Gemini": "/tech/gemini.svg",
+  Java: "/tech/java.svg",
+  JDI: "/tech/jdi.svg",
   SQL: "/skills/database.svg",
+  SQLite: "/tech/sqlite.svg",
+  "Chart.js": "/tech/chartjs.svg",
+  "HCI study design": "/tech/hci.svg",
+  "Within-subjects methodology": "/tech/within-subjects.svg",
+  "Custom animation systems": "/tech/animation.svg",
+  "Interactive prototyping": "/tech/prototyping.svg",
+  "Trauma-informed design": "/tech/trauma-informed.svg",
+  "UX concepting": "/tech/ux.svg",
+  "Booksy integration": "/tech/booksy.svg",
+  Keystatic: "/tech/keystatic.svg",
 };
 
 const abbreviations: Record<string, string> = {
@@ -65,8 +71,7 @@ export function TechStackLogos({ stack, limit = 4 }: { stack: string[]; limit?: 
   return (
     <ul className={styles.list} aria-label={`Technology stack: ${technologies.join(", ")}`}>
       {technologies.map((technology) => {
-        const iconName = remoteIcons[technology];
-        const src = localIcons[technology] ?? (iconName ? `https://cdn.simpleicons.org/${iconName}` : undefined);
+        const src = localIcons[technology];
 
         return (
           <li key={technology} className={styles.item}>
