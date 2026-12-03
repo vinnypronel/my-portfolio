@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProject, getAdjacentProjects } from "@/data/projects";
@@ -87,6 +88,23 @@ export default async function ProjectDetailPage({
           <ProjectVisual project={project} variant="hero" priority sizes="(max-width: 1440px) 100vw, 1440px" />
         </div>
       </Reveal>
+
+      {project.metrics && project.metrics.length > 0 && (
+        <Reveal className="container-site mt-10">
+          <dl className="grid grid-cols-2 border-y border-line sm:grid-cols-4">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="border-r border-line px-4 py-5 even:border-r-0 sm:px-6 sm:py-7 sm:even:border-r sm:last:border-r-0">
+                <dd className="text-[clamp(1.8rem,4vw,3.5rem)] leading-none font-semibold tracking-[-0.05em] text-fg">
+                  {metric.value}
+                </dd>
+                <dt className="mt-2 font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase">
+                  {metric.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      )}
 
       <div className="container-site mt-20 grid gap-16 lg:grid-cols-12">
         {/* Meta sidebar */}
@@ -188,6 +206,81 @@ export default async function ProjectDetailPage({
           )}
         </div>
       </div>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="container-site mt-28" aria-labelledby="product-gallery-title">
+          <Reveal>
+            <p className="eyebrow">Inside the product</p>
+            <h2 id="product-gallery-title" className="display-lg mt-4 max-w-[18ch] font-semibold text-fg">
+              {project.galleryTitle ?? "Inside the product."}
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid gap-x-5 gap-y-10 md:grid-cols-2">
+            {project.gallery.map((item, index) => (
+              <Reveal key={item.src} delay={(index % 2) * 0.08}>
+                <figure>
+                  <div className="relative aspect-video overflow-hidden rounded-[6px] border border-line bg-ink-900">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 1440px) 690px, (min-width: 768px) 50vw, 100vw"
+                      className="object-contain"
+                    />
+                  </div>
+                  <figcaption className="mt-4 border-t border-line pt-4">
+                    <h3 className="text-lg font-semibold text-fg">{item.title}</h3>
+                    <p className="mt-1.5 max-w-[52ch] text-sm leading-relaxed text-fg-soft">{item.detail}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {project.caseStudySections && project.caseStudySections.length > 0 && (
+        <div className="container-site mt-28 flex flex-col gap-24">
+          {project.caseStudySections.map((section) => (
+            <Reveal key={section.title}>
+              <section className="grid gap-8 border-t border-line pt-7 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-4">
+                  <p className="eyebrow">{section.eyebrow}</p>
+                  <h2 className="display-md mt-4 max-w-[15ch] font-semibold text-fg">{section.title}</h2>
+                </div>
+                <div className="lg:col-span-7 lg:col-start-6">
+                  <div className="flex max-w-[62ch] flex-col gap-5 text-[1.0625rem] leading-[1.75] text-fg-soft">
+                    {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
+                  {section.items && (
+                    <ul className="mt-8 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
+                      {section.items.map((item) => (
+                        <li key={item} className="bg-void p-4 text-sm leading-relaxed text-fg">{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </section>
+            </Reveal>
+          ))}
+        </div>
+      )}
+
+      {project.limitations && project.limitations.length > 0 && (
+        <Reveal className="container-site mt-28">
+          <section className="rounded-[8px] bg-dark px-5 py-8 text-dark-fg sm:px-8 sm:py-10 lg:px-12">
+            <p className="font-mono text-[11px] tracking-[0.16em] text-dark-accent uppercase">Current limitations</p>
+            <div className="mt-5 grid gap-8 lg:grid-cols-12">
+              <h2 className="display-md max-w-[13ch] font-semibold lg:col-span-4">What is not finished yet.</h2>
+              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+                {project.limitations.map((item) => (
+                  <li key={item} className="border-t border-dark-line pt-3 text-sm leading-relaxed text-dark-fg-soft">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </Reveal>
+      )}
 
       {/* Next project */}
       {next && (

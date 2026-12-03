@@ -15,7 +15,9 @@ export function ResumeSwitcher() {
         <p className="eyebrow">Resume</p>
         <h1 className="display-xl mt-6 font-semibold text-fg">Three versions.<br />Read them here.</h1>
         <p className="prose-measure mt-8">
-          Pick the version that fits the role. Every resume is available to read here and download as a PDF.
+          Pick the version tailored to the role: <span className="ink-strong">Software Engineering</span>,{" "}
+          <span className="ink-serif">AI &amp; ML</span>, or <span className="ink-code">Data</span>. Every version reads inline or downloads as a{" "}
+          <span className="ink-code">.PDF</span>.
         </p>
 
         <div className="mt-10" role="tablist" aria-label="Resume versions">

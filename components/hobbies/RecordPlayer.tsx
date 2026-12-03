@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
+import { GramophoneView } from "./GramophoneView";
+import type { GramophoneHandle } from "./GramophoneView";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import styles from "./record-player.module.css";
 
@@ -13,90 +14,22 @@ export type Track = {
   duration: string;
   art: string;
   spotifyId: string;
-  /** Primary + backup YouTube IDs for full-length track playback. */
-  youtubeIds: [string, string];
-  /** Direct AAC fallback stream if YouTube is blocked by an extension/network. */
   previewUrl: string;
   /** Optional local full-track MP3/M4A path (e.g. "/hobbies/audio/team.mp3"). */
   audioSrc?: string;
 };
 
-/* ---------- Minimal YouTube IFrame Player API types ---------- */
-
-type YTPlayer = {
-  loadVideoById: (videoId: string, startSeconds?: number) => void;
-  cueVideoById: (videoId: string) => void;
-  playVideo: () => void;
-  pauseVideo: () => void;
-  stopVideo: () => void;
-  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
-  getCurrentTime: () => number;
-  getDuration: () => number;
-  getPlayerState: () => number;
-  setVolume: (volume: number) => void;
-  unMute: () => void;
-  destroy: () => void;
-};
-
-type YTNamespace = {
-  Player: new (
-    el: HTMLElement,
-    opts: {
-      width?: string | number;
-      height?: string | number;
-      videoId?: string;
-      playerVars?: Record<string, string | number>;
-      events?: {
-        onReady?: (e: { target: YTPlayer }) => void;
-        onStateChange?: (e: { data: number; target: YTPlayer }) => void;
-        onError?: (e: { data: number; target: YTPlayer }) => void;
-      };
-    },
-  ) => YTPlayer;
-};
-
-declare global {
-  interface Window {
-    YT?: YTNamespace;
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
-let ytApiPromise: Promise<YTNamespace | null> | null = null;
-function loadYouTubeApi(timeoutMs = 3000): Promise<YTNamespace | null> {
-  if (typeof window === "undefined") return Promise.resolve(null);
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (!ytApiPromise) {
-    ytApiPromise = new Promise<YTNamespace | null>((resolve) => {
-      const timer = window.setTimeout(() => resolve(null), timeoutMs);
-      const prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        prev?.();
-        window.clearTimeout(timer);
-        resolve(window.YT ?? null);
-      };
-      const script = document.createElement("script");
-      script.src = "https://www.youtube.com/iframe_api";
-      script.async = true;
-      script.onerror = () => {
-        window.clearTimeout(timer);
-        resolve(null);
-      };
-      document.head.appendChild(script);
-    });
-  }
-  return ytApiPromise;
-}
-
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/* Tonearm angles (deg): parked, lead-in groove, run-out groove. */
-const ARM_REST = 0;
-const ARM_START = 28;
-const ARM_END = 45;
+function formatSeconds(sec: number) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const whole = Math.floor(sec);
+  const mins = Math.floor(whole / 60);
+  const rem = whole % 60;
+  return `${mins}:${String(rem).padStart(2, "0")}`;
+}
 
 type Arm = "rest" | "cued";
-type Mode = "yt" | "audio";
 
 function SpotifyMark({ className }: { className?: string }) {
   return (
@@ -114,94 +47,200 @@ function WidgetInner({
   track,
   playing,
   progress,
+  currentTime,
+  duration,
+  canSeek,
+  playbackError,
   docked,
+  expanded,
   onToggle,
+  onToggleExpand,
   onSeek,
   onClose,
 }: {
   track: Track;
   playing: boolean;
   progress: number;
+  currentTime: number;
+  duration: number;
+  canSeek: boolean;
+  playbackError: boolean;
   docked: boolean;
+  expanded: boolean;
   onToggle: () => void;
+  onToggleExpand: () => void;
   onSeek: (ratio: number) => void;
   onClose: () => void;
 }) {
-  const handleBarClick = (e: ReactMouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width) return;
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    onSeek(ratio);
-  };
+  const isExpanded = docked && expanded;
+  const elapsedLabel = formatSeconds(currentTime);
+  const totalLabel = duration > 0 ? formatSeconds(duration) : track.duration;
+  const statusText = playbackError ? "Unavailable" : playing ? "Now spinning" : "Paused";
 
   return (
-    <div className={styles.widgetCard} data-playing={playing ? "" : undefined} data-docked={docked ? "" : undefined}>
-      <button
-        type="button"
-        className={styles.widgetThumb}
-        onClick={onToggle}
-        aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
-      >
-        <Image src={track.art} alt="" fill sizes="56px" />
-        <span className={styles.widgetThumbOverlay} aria-hidden="true">
-          {playing ? (
-            <svg viewBox="0 0 16 16"><path d="M4.5 3h2.3v10H4.5zm4.7 0h2.3v10H9.2z" fill="currentColor" /></svg>
-          ) : (
-            <svg viewBox="0 0 16 16"><path d="M4.5 2.8 13 8l-8.5 5.2z" fill="currentColor" /></svg>
-          )}
-        </span>
-      </button>
+    <div
+      className={styles.widgetCard}
+      data-playing={playing ? "" : undefined}
+      data-docked={docked ? "" : undefined}
+      data-expanded={isExpanded ? "" : undefined}
+    >
+      {/* Upward-expanding drawer when docked: rises straight up out of the bottom-right bar */}
+      {docked && (
+        <div className={styles.widgetDrawer} data-open={isExpanded ? "" : undefined} inert={!isExpanded || undefined}>
+          <div className={styles.widgetDrawerInner}>
+            <button
+              type="button"
+              className={styles.widgetBigArt}
+              onClick={onToggle}
+              aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
+            >
+              <Image src={track.art} alt="" fill sizes="320px" />
+              <span className={styles.widgetThumbOverlay} aria-hidden="true">
+                {playing ? (
+                  <svg viewBox="0 0 16 16"><path d="M4.5 3h2.3v10H4.5zm4.7 0h2.3v10H9.2z" fill="currentColor" /></svg>
+                ) : (
+                  <svg viewBox="0 0 16 16"><path d="M4.5 2.8 13 8l-8.5 5.2z" fill="currentColor" /></svg>
+                )}
+              </span>
+            </button>
 
-      <div className={styles.widgetBody}>
-        <div className={styles.widgetStatusRow}>
-          <span className={styles.eq} aria-hidden="true">
-            <i /><i /><i />
-          </span>
-          <span>{playing ? "Now spinning" : "On the platter"}</span>
+            <div className={styles.widgetDrawerMeta}>
+              <strong className={styles.widgetFullTitle}>{track.title}</strong>
+              <span className={styles.widgetFullArtist}>By {track.artist}</span>
+            </div>
+
+            <div className={styles.widgetScrubber}>
+              <div className={styles.widgetScrubTrack}>
+                <span aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(progress * 100)}
+                  disabled={!canSeek}
+                  aria-label={`Seek position in ${track.title}`}
+                  onChange={(event) => onSeek(event.currentTarget.valueAsNumber / 100)}
+                />
+              </div>
+              <div className={styles.widgetTimeRow}>
+                <time>{elapsedLabel}</time>
+                <time>{totalLabel}</time>
+              </div>
+            </div>
+          </div>
         </div>
-        <strong className={styles.widgetTitle}>
-          {track.title}, <span className={styles.widgetBy}>By {track.artist}</span>
-        </strong>
-      </div>
+      )}
 
-      <div className={styles.widgetActions}>
-        <a
-          href={`https://open.spotify.com/track/${track.spotifyId}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.spotifyLink}
-          aria-label={`Open ${track.title} by ${track.artist} on Spotify`}
-          title="Open in Spotify"
-        >
-          <SpotifyMark className={styles.spotifyIcon} />
-        </a>
-        {docked && (
+      {/* Compact bar anchored at the bottom */}
+      <div className={styles.widgetBar}>
+        {!isExpanded && (
           <button
             type="button"
-            className={styles.widgetDismiss}
-            onClick={onClose}
-            aria-label="Stop music and close player"
-            title="Stop"
+            className={styles.widgetThumb}
+            onClick={onToggle}
+            aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
           >
-            <svg viewBox="0 0 14 14" aria-hidden="true">
-              <path d="M3.5 3.5l7 7m0-7l-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <Image src={track.art} alt="" fill sizes="56px" />
+            <span className={styles.widgetThumbOverlay} aria-hidden="true">
+              {playing ? (
+                <svg viewBox="0 0 16 16"><path d="M4.5 3h2.3v10H4.5zm4.7 0h2.3v10H9.2z" fill="currentColor" /></svg>
+              ) : (
+                <svg viewBox="0 0 16 16"><path d="M4.5 2.8 13 8l-8.5 5.2z" fill="currentColor" /></svg>
+              )}
+            </span>
           </button>
         )}
+
+        <div className={styles.widgetBody}>
+          <div className={styles.widgetStatusRow}>
+            <span className={styles.eq} aria-hidden="true">
+              <i /><i /><i />
+            </span>
+            <span role="status">{statusText}</span>
+          </div>
+          {!isExpanded && (
+            <strong className={styles.widgetTitle}>
+              {track.title}, <span className={styles.widgetBy}>By {track.artist}</span>
+            </strong>
+          )}
+        </div>
+
+        <div className={styles.widgetActions}>
+          {isExpanded && (
+            <button
+              type="button"
+              className={styles.widgetIconBtn}
+              onClick={onToggle}
+              aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
+              title={playing ? "Pause" : "Play"}
+            >
+              {playing ? (
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.3v10H4.5zm4.7 0h2.3v10H9.2z" fill="currentColor" /></svg>
+              ) : (
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 3 13 8l-8.2 5z" fill="currentColor" /></svg>
+              )}
+            </button>
+          )}
+          <a
+            href={`https://open.spotify.com/track/${track.spotifyId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.spotifyLink}
+            aria-label={`Open ${track.title} by ${track.artist} on Spotify`}
+            title="Open in Spotify"
+          >
+            <SpotifyMark className={styles.spotifyIcon} />
+          </a>
+          {docked && (
+            <>
+              <button
+                type="button"
+                className={styles.widgetIconBtn}
+                onClick={onToggleExpand}
+                aria-expanded={isExpanded}
+                aria-label={isExpanded ? "Collapse player" : "Expand player"}
+                title={isExpanded ? "Collapse" : "Expand"}
+              >
+                {isExpanded ? (
+                  <svg viewBox="0 0 14 14" aria-hidden="true">
+                    <path d="M3.5 5.25 7 8.75l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 14 14" aria-hidden="true">
+                    <path d="M3.5 8.75 7 5.25l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </button>
+              <button
+                type="button"
+                className={styles.widgetIconBtn}
+                onClick={onClose}
+                aria-label="Stop music and close player"
+                title="Stop"
+              >
+                <svg viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M3.5 3.5l7 7m0-7l-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
-      <div
-        className={styles.widgetProgress}
-        onClick={handleBarClick}
-        role="slider"
-        tabIndex={-1}
-        aria-label="Seek position"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress * 100)}
-      >
-        <span style={{ transform: `scaleX(${progress})` }} />
-      </div>
+      {!isExpanded && (
+        <div className={styles.widgetProgress}>
+          <span aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={Math.round(progress * 100)}
+            disabled={!canSeek}
+            aria-label={`Seek position in ${track.title}`}
+            onChange={(event) => onSeek(event.currentTarget.valueAsNumber / 100)}
+          />
+        </div>
+      )}
     </div>
   );
 }
@@ -211,167 +250,68 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const [mounted, setMounted] = useState(false);
 
   const [current, setCurrent] = useState<number | null>(null);
+  const [cueingIndex, setCueingIndex] = useState<number | null>(null);
   const [ejecting, setEjecting] = useState<number | null>(null);
-  const [inFlight, setInFlight] = useState<number | null>(null);
+  /* The record out of its sleeve (flying or on the platter), and whether it
+     has landed so the platter shows it. */
+  const [platter, setPlatter] = useState<number | null>(null);
+  const [landed, setLanded] = useState(false);
   const [arm, setArm] = useState<Arm>("rest");
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [isDocked, setIsDocked] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const ytHostRef = useRef<HTMLDivElement>(null);
-  const ytPlayerRef = useRef<YTPlayer | null>(null);
-  const ytReadyPromiseRef = useRef<Promise<YTPlayer | null> | null>(null);
-  const ytAttemptRef = useRef<0 | 1>(0);
-  const modeRef = useRef<Mode>("yt");
+  const [canSeek, setCanSeek] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
+  const gramophoneRef = useRef<GramophoneHandle | null>(null);
   const widgetSourceRef = useRef<HTMLDivElement>(null);
-  const widgetTargetRef = useRef<HTMLDivElement>(null);
   const widgetFlightRef = useRef<HTMLDivElement>(null);
   const vinylRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const recordFlightRef = useRef<Animation | null>(null);
+  const slideTimerRef = useRef(0);
+  const platterRef = useRef<number | null>(null);
+  const landedRef = useRef(false);
   const tokenRef = useRef(0);
-  const currentRef = useRef<number | null>(null);
-  currentRef.current = current;
+  const selectedRef = useRef<number | null>(null);
+  const isCueing = cueingIndex !== null;
   const playingRef = useRef(false);
   playingRef.current = playing;
   const scheduleFlightRef = useRef<(() => void) | null>(null);
 
   useEffect(() => setMounted(true), []);
 
-  const fallbackToAudio = useCallback(
-    (index: number) => {
-      modeRef.current = "audio";
-      const audio = audioRef.current;
-      if (!audio) return;
-      audio.src = tracks[index].audioSrc ?? tracks[index].previewUrl;
-      audio.currentTime = 0;
-      void audio.play().catch(() => {});
-    },
-    [tracks],
-  );
-
-  /* Initialize hidden full-length YouTube player once the user nears #music. */
-  const ensureYtPlayer = useCallback((): Promise<YTPlayer | null> => {
-    if (ytReadyPromiseRef.current) return ytReadyPromiseRef.current;
-    ytReadyPromiseRef.current = loadYouTubeApi(3000).then((YT) => {
-      if (!YT || !ytHostRef.current) return null;
-      return new Promise<YTPlayer | null>((resolve) => {
-        const mount = document.createElement("div");
-        ytHostRef.current?.appendChild(mount);
-        const safety = window.setTimeout(() => resolve(null), 3500);
-        try {
-          new YT.Player(mount, {
-            width: 200,
-            height: 200,
-            playerVars: {
-              autoplay: 0,
-              controls: 0,
-              disablekb: 1,
-              fs: 0,
-              iv_load_policy: 3,
-              modestbranding: 1,
-              playsinline: 1,
-              rel: 0,
-              origin: window.location.origin,
-            },
-            events: {
-              onReady: (e) => {
-                window.clearTimeout(safety);
-                e.target.unMute();
-                e.target.setVolume(100);
-                ytPlayerRef.current = e.target;
-                resolve(e.target);
-              },
-              onStateChange: (e) => {
-                if (modeRef.current !== "yt") return;
-                // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
-                if (e.data === 1) {
-                  setPlaying(true);
-                } else if (e.data === 2) {
-                  setPlaying(false);
-                } else if (e.data === 0) {
-                  setPlaying(false);
-                  setProgress(0);
-                  setArm("rest");
-                }
-              },
-              onError: (e) => {
-                const idx = currentRef.current;
-                if (idx === null || modeRef.current !== "yt") return;
-                if (ytAttemptRef.current === 0) {
-                  ytAttemptRef.current = 1;
-                  e.target.loadVideoById(tracks[idx].youtubeIds[1]);
-                } else {
-                  fallbackToAudio(idx);
-                }
-              },
-            },
-          });
-        } catch {
-          window.clearTimeout(safety);
-          resolve(null);
-        }
-      });
-    });
-    return ytReadyPromiseRef.current;
-  }, [fallbackToAudio, tracks]);
-
   useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          void ensureYtPlayer();
-          io.disconnect();
-        }
-      },
-      { rootMargin: "900px 0px" },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [ensureYtPlayer]);
-
-  /* Poll YouTube playback position while full-track audio is spinning. */
-  useEffect(() => {
-    if (!playing || modeRef.current !== "yt") return;
-    const id = window.setInterval(() => {
-      const p = ytPlayerRef.current;
-      if (!p || modeRef.current !== "yt") return;
-      const dur = p.getDuration?.() ?? 0;
-      const cur = p.getCurrentTime?.() ?? 0;
-      if (dur > 0) setProgress(Math.min(1, cur / dur));
-    }, 250);
-    return () => window.clearInterval(id);
-  }, [playing]);
-
-  useEffect(
-    () => () => {
-      audioRef.current?.pause();
-      ytPlayerRef.current?.destroy();
-      ytPlayerRef.current = null;
-      ytReadyPromiseRef.current = null;
-    },
-    [],
-  );
+    const audio = audioRef.current;
+    return () => {
+      tokenRef.current++;
+      recordFlightRef.current?.cancel();
+      window.clearTimeout(slideTimerRef.current);
+      audio?.pause();
+    };
+  }, []);
 
   const track = current !== null ? tracks[current] : null;
   const hasTrack = track !== null;
 
-  /* HeroSocials-style scroll flight: while a track is active, scrolling away
-     from the turntable flies the Spotify widget from beneath the deck over to
-     the right side of the screen, and scrolling back flies it home. */
+  /* HeroSocials-style scroll flight:
+     - Undocked: tracks widgetSourceRef under the turntable via translate3d(from.left, from.top, 0).
+     - Docked: pinned via native CSS `right: 1rem; bottom: 1rem;` (`data-pinned`) so it locks
+       flush into the bottom-right corner and expands straight upward when opened. */
   useLayoutEffect(() => {
     const source = widgetSourceRef.current;
-    const target = widgetTargetRef.current;
     const floating = widgetFlightRef.current;
     const deck = deckRef.current;
-    if (!mounted || !hasTrack || !source || !target || !floating || !deck) {
+    if (!mounted || !hasTrack || !source || !floating || !deck) {
       scheduleFlightRef.current = null;
       setIsDocked(false);
+      setExpanded(false);
       return;
     }
 
@@ -384,9 +324,8 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       frame = 0;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const from = source.getBoundingClientRect();
-      const to = target.getBoundingClientRect();
       const deckRect = deck.getBoundingClientRect();
-      if (!from.width || !to.width) return;
+      if (!from.width) return;
 
       const headerBottom =
         document.querySelector<HTMLElement>("[data-site-header]")?.getBoundingClientRect().bottom ?? 72;
@@ -394,40 +333,70 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       const scrolledAway = deckRect.bottom < headerBottom + 40 || deckRect.top > window.innerHeight - 60;
       const shouldDock = scrolledAway && (playingRef.current || docked);
 
-      const width = shouldDock ? to.width : from.width;
-      const nextTransform = shouldDock
-        ? `translate3d(${to.left}px, ${to.top}px, 0)`
-        : `translate3d(${from.left}px, ${from.top}px, 0)`;
-
-      floating.style.width = `${width}px`;
       floating.style.visibility = "visible";
 
       if (!initialized || reduced) {
         animation?.cancel();
         animation = null;
-        floating.style.transform = nextTransform;
+        if (shouldDock) {
+          floating.setAttribute("data-pinned", "");
+          floating.style.width = "";
+          floating.style.transform = "";
+        } else {
+          floating.removeAttribute("data-pinned");
+          floating.style.width = `${from.width}px`;
+          floating.style.transform = `translate3d(${from.left}px, ${from.top}px, 0)`;
+        }
       } else if (shouldDock !== docked) {
-        const currentTransform = getComputedStyle(floating).transform;
+        const firstRect = floating.getBoundingClientRect();
         animation?.cancel();
-        floating.style.transform = nextTransform;
-        const active = floating.animate(
-          [
-            { transform: currentTransform, width: `${docked ? to.width : from.width}px` },
-            { transform: nextTransform, width: `${width}px` },
-          ],
-          { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-        );
-        animation = active;
-        active.onfinish = () => {
-          if (animation === active) animation = null;
-        };
-      } else if (!animation) {
-        floating.style.transform = nextTransform;
+
+        if (shouldDock) {
+          // Pin to bottom-right via CSS and FLIP-animate from the turntable slot into place.
+          floating.setAttribute("data-pinned", "");
+          floating.style.width = "";
+          floating.style.transform = "";
+          const lastRect = floating.getBoundingClientRect();
+          const dx = firstRect.left - lastRect.left;
+          const dy = firstRect.top - lastRect.top;
+          const active = floating.animate(
+            [
+              { transform: `translate3d(${dx}px, ${dy}px, 0)`, width: `${firstRect.width}px` },
+              { transform: "translate3d(0, 0, 0)", width: `${lastRect.width}px` },
+            ],
+            { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+          );
+          animation = active;
+          active.onfinish = () => {
+            if (animation === active) animation = null;
+          };
+        } else {
+          // Unpin back to top:0/left:0 and FLIP-animate from bottom-right back under the turntable.
+          floating.removeAttribute("data-pinned");
+          floating.style.width = `${from.width}px`;
+          const destTransform = `translate3d(${from.left}px, ${from.top}px, 0)`;
+          floating.style.transform = destTransform;
+          const active = floating.animate(
+            [
+              { transform: `translate3d(${firstRect.left}px, ${firstRect.top}px, 0)`, width: `${firstRect.width}px` },
+              { transform: destTransform, width: `${from.width}px` },
+            ],
+            { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+          );
+          animation = active;
+          active.onfinish = () => {
+            if (animation === active) animation = null;
+          };
+        }
+      } else if (!shouldDock && !animation) {
+        floating.style.width = `${from.width}px`;
+        floating.style.transform = `translate3d(${from.left}px, ${from.top}px, 0)`;
       }
 
       if (docked !== shouldDock) {
         docked = shouldDock;
         setIsDocked(shouldDock);
+        if (!shouldDock) setExpanded(false);
       }
       initialized = true;
     };
@@ -439,7 +408,6 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
 
     const observer = new ResizeObserver(schedule);
     observer.observe(source);
-    observer.observe(target);
     observer.observe(deck);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -459,15 +427,63 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
     scheduleFlightRef.current?.();
   }, [playing, current]);
 
-  /* Fly a copy of the card's vinyl onto the platter. */
-  const flyToPlatter = useCallback(
-    async (index: number) => {
-      const from = vinylRefs.current[index]?.getBoundingClientRect();
-      const slot = slotRef.current;
-      if (!from || !slot) return;
+  const placeRecord = useCallback((index: number | null, isLanded: boolean) => {
+    platterRef.current = index;
+    landedRef.current = isLanded;
+    setPlatter(index);
+    setLanded(isLanded);
+  }, []);
 
-      let to = slot.getBoundingClientRect();
-      const onScreen = (r: DOMRect) => r.top >= 0 && r.bottom <= window.innerHeight;
+  /* Clear any inline styles left by an interrupted return slide. */
+  const settleVinyls = useCallback(() => {
+    window.clearTimeout(slideTimerRef.current);
+    for (const vinyl of vinylRefs.current) {
+      const sleeve = vinyl?.previousElementSibling as HTMLElement | null | undefined;
+      for (const el of [vinyl, sleeve]) {
+        if (!el) continue;
+        el.style.transition = "";
+        el.style.transform = "";
+        el.style.opacity = "";
+      }
+    }
+  }, []);
+
+  /* Fly the sleeve's record between its pulled-out spot (`home`) and the
+     platter. The record stays hidden in its sleeve while it is away, so the
+     one that lands is the one that left the cover. */
+  const flyRecord = useCallback(
+    async (
+      index: number,
+      home: DOMRect,
+      toPlatter: boolean,
+      isCurrent: () => boolean,
+      hooks: { onStart?: () => void; onLand?: () => void | Promise<void> } = {},
+    ) => {
+      const slot = slotRef.current;
+      if (!slot) return false;
+      const visible = (r: DOMRect) => r.bottom > 0 && r.top < window.innerHeight;
+      const fullyVisible = (r: DOMRect) => r.top >= 0 && r.bottom <= window.innerHeight;
+
+      // Land exactly on the 3D record (size and label angle); fall back to the
+      // platter outline while the 3D view is unavailable.
+      let angle = 0;
+      const target = () => {
+        const pose = gramophoneRef.current?.recordPose(toPlatter);
+        angle = pose?.angle ?? 0;
+        return pose ? new DOMRect(pose.left, pose.top, pose.width, pose.height) : slot.getBoundingClientRect();
+      };
+      let to = target();
+      const arc = fullyVisible(to) && fullyVisible(home);
+      if (toPlatter && !arc) {
+        slot.scrollIntoView({ behavior: "smooth", block: "center" });
+        await sleep(650);
+        if (!isCurrent()) return false;
+        to = target();
+      } else if (!toPlatter && !arc && !visible(to)) {
+        hooks.onStart?.();
+        await hooks.onLand?.();
+        return true;
+      }
 
       const clone = document.createElement("div");
       clone.className = styles.flyRecord;
@@ -476,286 +492,332 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       label.alt = "";
       clone.appendChild(label);
 
-      if (!onScreen(to) || !onScreen(from)) {
-        slot.scrollIntoView({ behavior: "smooth", block: "center" });
-        await sleep(650);
-        to = slot.getBoundingClientRect();
-        Object.assign(clone.style, {
-          left: `${to.left}px`,
-          top: `${to.top}px`,
-          width: `${to.width}px`,
-          height: `${to.height}px`,
-        });
-        document.body.appendChild(clone);
-        await clone.animate(
-          [
-            { transform: "translateY(-30%) scale(1.15)", opacity: 0 },
-            { transform: "translateY(0) scale(1)", opacity: 1 },
-          ],
-          { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" },
-        ).finished;
-        clone.remove();
-        return;
+      let keyframes: Keyframe[];
+      let durationMs: number;
+      const box = arc ? home : new DOMRect(to.left, to.top, to.width, to.width);
+      const sy = to.height / box.width;
+      if (arc) {
+        const dx = to.left - home.left;
+        const dy = to.top - home.top;
+        const sx = to.width / home.width;
+        const lift = Math.min(160, Math.abs(dx) * 0.25 + 60);
+        const mid = 1 + (sx - 1) * 0.55 + 0.08;
+        const sleeveFrame = {
+          transform: "translate(0px, 0px) scale(1, 1) rotate(0deg)",
+          filter: "drop-shadow(0 10px 18px rgb(0 0 0 / .45))",
+        };
+        const platterFrame = {
+          transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy}) rotate(${360 + angle}deg)`,
+          filter: "drop-shadow(0 4px 6px rgb(0 0 0 / .5))",
+        };
+        const midFrame = {
+          offset: toPlatter ? 0.55 : 0.45,
+          transform: `translate(${dx * 0.55}px, ${dy * 0.55 - lift}px) scale(${mid}, ${mid}) rotate(220deg)`,
+          filter: "drop-shadow(0 40px 40px rgb(0 0 0 / .4))",
+        };
+        keyframes = toPlatter ? [sleeveFrame, midFrame, platterFrame] : [platterFrame, midFrame, sleeveFrame];
+        durationMs = toPlatter ? 950 : 900;
+      } else {
+        const above = { transform: `translateY(-40%) scale(1.15, ${sy * 1.15}) rotate(${angle}deg)`, opacity: 0 };
+        const seated = { transform: `translateY(0) scale(1, ${sy}) rotate(${angle}deg)`, opacity: 1 };
+        keyframes = toPlatter ? [above, seated] : [seated, above];
+        durationMs = 520;
       }
 
       Object.assign(clone.style, {
-        left: `${from.left}px`,
-        top: `${from.top}px`,
-        width: `${from.width}px`,
-        height: `${from.height}px`,
+        left: `${box.left}px`,
+        top: `${box.top}px`,
+        width: `${box.width}px`,
+        height: `${box.width}px`,
       });
       document.body.appendChild(clone);
-      const dx = to.left - from.left;
-      const dy = to.top - from.top;
-      const s = to.width / from.width;
-      const lift = Math.min(160, Math.abs(dx) * 0.25 + 60);
-      await clone.animate(
-        [
-          { transform: "translate(0,0) scale(1) rotate(0deg)", filter: "drop-shadow(0 10px 18px rgb(0 0 0 / .45))" },
-          {
-            offset: 0.55,
-            transform: `translate(${dx * 0.55}px, ${dy * 0.55 - lift}px) scale(${1 + (s - 1) * 0.55 + 0.08}) rotate(220deg)`,
-            filter: "drop-shadow(0 40px 40px rgb(0 0 0 / .4))",
-          },
-          { transform: `translate(${dx}px, ${dy}px) scale(${s}) rotate(360deg)`, filter: "drop-shadow(0 4px 6px rgb(0 0 0 / .5))" },
-        ],
-        { duration: 950, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards" },
-      ).finished;
-      clone.remove();
+      const animation = clone.animate(keyframes, {
+        duration: durationMs,
+        easing: "cubic-bezier(.45,.05,.25,1)",
+        fill: "forwards",
+      });
+      recordFlightRef.current = animation;
+      hooks.onStart?.();
+      try {
+        await animation.finished;
+        if (!isCurrent()) return false;
+        await hooks.onLand?.();
+        return true;
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) throw error;
+        return false;
+      } finally {
+        clone.remove();
+        if (recordFlightRef.current === animation) recordFlightRef.current = null;
+      }
     },
     [tracks],
   );
 
-  const togglePlay = useCallback(() => {
-    if (currentRef.current === null) return;
-    if (modeRef.current === "yt" && ytPlayerRef.current) {
-      const st = ytPlayerRef.current.getPlayerState?.();
-      if (st === 1) {
-        ytPlayerRef.current.pauseVideo();
-      } else {
-        setArm("cued");
-        ytPlayerRef.current.playVideo();
+  /* Lift the record off the platter, fly it back to its sleeve, then slide it in. */
+  const returnHome = useCallback(
+    async (index: number, isCurrent: () => boolean) => {
+      const vinyl = vinylRefs.current[index];
+      const sleeve = vinyl?.previousElementSibling as HTMLElement | null | undefined;
+      if (!vinyl || !sleeve) {
+        placeRecord(null, false);
+        return;
       }
-      return;
-    }
+      const rest = vinyl.getBoundingClientRect();
+      const pulledOut = new DOMRect(rest.left + rest.width * 0.62, rest.top, rest.width, rest.height);
+
+      await flyRecord(index, pulledOut, false, isCurrent, {
+        onStart: () => {
+          landedRef.current = false;
+          setLanded(false);
+        },
+        onLand: () => {
+          // Show the real record at the pulled-out spot, then slide it in.
+          for (const el of [vinyl, sleeve]) el.style.transition = "none";
+          vinyl.style.transform = "translateX(62%)";
+          vinyl.style.opacity = "1";
+          sleeve.style.transform = "translateX(-6%)";
+          placeRecord(null, false);
+          void vinyl.offsetWidth;
+          for (const el of [vinyl, sleeve]) {
+            el.style.transition = "transform 440ms cubic-bezier(.3, .7, .2, 1)";
+            el.style.transform = "translateX(0)";
+          }
+          window.clearTimeout(slideTimerRef.current);
+          slideTimerRef.current = window.setTimeout(settleVinyls, 480);
+        },
+      });
+      // Interrupted mid-flight: put it straight back in its sleeve.
+      if (platterRef.current === index && !landedRef.current) placeRecord(null, false);
+    },
+    [flyRecord, placeRecord, settleVinyls],
+  );
+
+  /* Clear the platter before a new record goes on (or on Lift). */
+  const clearPlatter = useCallback(
+    async (isCurrent: () => boolean) => {
+      const prev = platterRef.current;
+      if (prev === null) return;
+      if (!landedRef.current || reduce) {
+        placeRecord(null, false);
+        return;
+      }
+      await sleep(380); // let the tonearm park first
+      if (!isCurrent()) return;
+      await returnHome(prev, isCurrent);
+    },
+    [placeRecord, reduce, returnHome],
+  );
+
+  const playAudio = useCallback((audio: HTMLAudioElement, token: number) => {
+    setPlaybackError(false);
+    void audio.play().catch(() => {
+      if (tokenRef.current === token) setPlaybackError(true);
+    });
+  }, []);
+
+  const togglePlay = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || current === null || isCueing) return;
     if (audio.paused) {
       setArm("cued");
-      void audio.play().catch(() => {});
+      playAudio(audio, tokenRef.current);
     } else {
       audio.pause();
     }
-  }, []);
+  }, [current, isCueing, playAudio]);
 
   const seek = useCallback((ratio: number) => {
-    if (currentRef.current === null) return;
-    setProgress(ratio);
-    if (modeRef.current === "yt" && ytPlayerRef.current) {
-      const dur = ytPlayerRef.current.getDuration?.() ?? 0;
-      if (dur > 0) ytPlayerRef.current.seekTo(dur * ratio, true);
-      return;
-    }
     const audio = audioRef.current;
-    if (audio && audio.duration > 0) {
-      audio.currentTime = audio.duration * ratio;
-    }
+    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const nextTime = audio.duration * ratio;
+    audio.currentTime = nextTime;
+    setCurrentTime(nextTime);
+    setProgress(ratio);
   }, []);
 
   const select = useCallback(
     async (index: number) => {
-      const token = ++tokenRef.current;
-      const alive = () => tokenRef.current === token;
-
-      // Same record already on the platter: toggle play / pause.
-      if (index === currentRef.current) {
+      if (index === selectedRef.current) {
         togglePlay();
         return;
       }
 
-      ytPlayerRef.current?.pauseVideo?.();
       const audio = audioRef.current;
-      if (audio) {
-        audio.pause();
-        audio.src = tracks[index].audioSrc ?? tracks[index].previewUrl;
-        audio.currentTime = 0;
-      }
+      if (!audio) return;
+      const token = ++tokenRef.current;
+      const isCurrent = () => tokenRef.current === token;
+      selectedRef.current = index;
+      recordFlightRef.current?.cancel();
+      settleVinyls();
 
-      const ytPromise = tracks[index].audioSrc ? Promise.resolve(null) : ensureYtPlayer();
-
+      setCueingIndex(index);
+      setCurrent(null);
+      setArm("rest");
       setEjecting(null);
-      setInFlight(null);
+      setCanSeek(false);
       setPlaying(false);
       setProgress(0);
+      setCurrentTime(0);
+      setDuration(0);
 
-      if (currentRef.current !== null) {
-        setArm("rest");
-        await sleep(reduce ? 0 : 450);
-        if (!alive()) return;
-        setCurrent(null);
-      }
+      // Start playback inside the click so mobile browsers can grant audio permission.
+      audio.src = tracks[index].audioSrc ?? tracks[index].previewUrl;
+      playAudio(audio, token);
+
+      await clearPlatter(isCurrent);
+      if (!isCurrent()) return;
 
       if (!reduce) {
         setEjecting(index);
-        await sleep(360);
-        if (!alive()) return;
-        setInFlight(index);
+        await sleep(380);
+        if (!isCurrent()) return;
+        const home = vinylRefs.current[index]?.getBoundingClientRect();
         setEjecting(null);
-        await flyToPlatter(index);
-        if (!alive()) return;
+        // Hides the sleeve's record and starts loading its label onto the platter.
+        placeRecord(index, false);
+        if (home) {
+          await flyRecord(index, home, true, isCurrent, {
+            onLand: async () => {
+              placeRecord(index, true);
+              await sleep(60); // let the platter record draw before the flying one goes
+            },
+          });
+          if (!isCurrent()) return;
+        }
       }
 
-      setInFlight(null);
+      placeRecord(index, true);
       setCurrent(index);
-
-      await sleep(reduce ? 0 : 200);
-      if (!alive()) return;
-      setArm("cued");
-      await sleep(reduce ? 0 : 650);
-      if (!alive()) return;
-
-      const yt = await ytPromise;
-      if (!alive()) return;
-
-      if (yt && !tracks[index].audioSrc) {
-        modeRef.current = "yt";
-        ytAttemptRef.current = 0;
-        yt.unMute();
-        yt.setVolume(100);
-        yt.loadVideoById(tracks[index].youtubeIds[0]);
-        window.setTimeout(() => {
-          if (!alive() || modeRef.current !== "yt") return;
-          const st = yt.getPlayerState?.();
-          if (st !== 1 && st !== 2 && st !== 3) {
-            fallbackToAudio(index);
-          }
-        }, 3200);
-      } else {
-        fallbackToAudio(index);
-      }
+      setArm(audio.ended ? "rest" : "cued");
+      setCueingIndex(null);
     },
-    [ensureYtPlayer, fallbackToAudio, flyToPlatter, reduce, togglePlay, tracks],
+    [clearPlatter, flyRecord, placeRecord, playAudio, reduce, settleVinyls, togglePlay, tracks],
   );
 
-  const stop = useCallback(() => {
-    tokenRef.current++;
-    ytPlayerRef.current?.stopVideo?.();
+  const stop = useCallback(async () => {
+    const token = ++tokenRef.current;
+    recordFlightRef.current?.cancel();
+    settleVinyls();
+    selectedRef.current = null;
     audioRef.current?.pause();
     if (audioRef.current) audioRef.current.currentTime = 0;
+    setCurrent(null);
+    setCueingIndex(null);
     setEjecting(null);
-    setInFlight(null);
     setPlaying(false);
     setProgress(0);
+    setCurrentTime(0);
+    setDuration(0);
+    setCanSeek(false);
+    setPlaybackError(false);
     setIsDocked(false);
+    setExpanded(false);
     setArm("rest");
-    setTimeout(() => setCurrent(null), reduce ? 0 : 450);
-  }, [reduce]);
-
-  const armAngle = arm === "rest" ? ARM_REST : ARM_START + (ARM_END - ARM_START) * progress;
+    await clearPlatter(() => tokenRef.current === token);
+  }, [clearPlatter, settleVinyls]);
 
   return (
-    <div ref={sectionRef} className={styles.layout}>
-      {/* Hidden 200×200 host for full-length YouTube audio playback */}
-      <div ref={ytHostRef} className={styles.ytHiddenHost} aria-hidden="true" />
-
+    <div className={styles.layout}>
       <audio
         ref={audioRef}
         preload="none"
-        onPlay={() => {
-          if (modeRef.current === "audio") setPlaying(true);
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => {
+          setPlaying(false);
+          setCanSeek(false);
+          setPlaybackError(true);
         }}
-        onPause={() => {
-          if (modeRef.current === "audio") setPlaying(false);
+        onDurationChange={(event) => {
+          const { duration: d } = event.currentTarget;
+          const valid = Number.isFinite(d) && d > 0;
+          setCanSeek(valid);
+          if (valid) setDuration(d);
         }}
-        onTimeUpdate={(e) => {
-          if (modeRef.current !== "audio") return;
-          const el = e.currentTarget;
-          if (el.duration > 0) setProgress(Math.min(1, el.currentTime / el.duration));
+        onTimeUpdate={(event) => {
+          const { duration: d, currentTime: t } = event.currentTarget;
+          setCurrentTime(t);
+          if (Number.isFinite(d) && d > 0) {
+            setDuration(d);
+            setProgress(Math.min(1, t / d));
+          }
         }}
         onEnded={() => {
-          if (modeRef.current !== "audio") return;
           setPlaying(false);
           setProgress(0);
+          setCurrentTime(0);
           setArm("rest");
         }}
       />
 
       <div className={styles.deckColumn}>
         <div ref={deckRef} className={styles.deck} data-playing={playing && arm === "cued" ? "" : undefined}>
-          <div className={styles.plinth}>
-            <div className={styles.platter}>
-              <div ref={slotRef} className={styles.recordSlot}>
-                {track && (
-                  <button
-                    type="button"
-                    className={styles.record}
-                    onClick={togglePlay}
-                    aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
-                  >
-                    <span className={styles.recordSpin}>
-                      <span className={styles.recordLabel}>
-                        <Image src={track.art} alt="" fill sizes="160px" />
-                      </span>
-                    </span>
-                    <span className={styles.recordSheen} aria-hidden="true" />
-                  </button>
-                )}
-                <span className={styles.spindle} aria-hidden="true" />
-              </div>
+          <div className={styles.gramophoneStage}>
+            <GramophoneView
+              art={platter !== null ? tracks[platter].art : undefined}
+              showRecord={landed}
+              spinning={landed && playing && arm === "cued"}
+              needle={arm === "cued" ? progress : null}
+              reducedMotion={reduce}
+              handleRef={gramophoneRef}
+            />
+            <div ref={slotRef} className={styles.recordSlot}>
+              {track && (
+                <button
+                  type="button"
+                  className={styles.record}
+                  onClick={togglePlay}
+                  aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
+                />
+              )}
             </div>
-
-            <div className={styles.armBase} aria-hidden="true">
-              <span className={styles.counterweight} />
-            </div>
-            <div
-              className={styles.tonearm}
-              style={{ "--arm": `${armAngle}deg` } as CSSProperties}
-              data-moving={arm === "cued" && progress === 0 ? "" : undefined}
-              aria-hidden="true"
+          </div>
+          <div className={styles.controls}>
+            <span className={styles.led} aria-hidden="true" />
+            <span className={styles.speed}>33⅓</span>
+            <button
+              type="button"
+              className={styles.playButton}
+              onClick={togglePlay}
+              disabled={current === null}
+              aria-label={playing ? "Pause" : "Play"}
             >
-              <span className={styles.headshell} />
-            </div>
-
-            <div className={styles.controls}>
-              <span className={styles.led} aria-hidden="true" />
-              <span className={styles.speed}>33⅓</span>
-              <button
-                type="button"
-                className={styles.playButton}
-                onClick={togglePlay}
-                disabled={current === null}
-                aria-label={playing ? "Pause" : "Play"}
-              >
-                {playing ? (
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 2.8h2.8v10.4H4zm5.2 0H12v10.4H9.2z" fill="currentColor" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4.2 2.6 13.4 8l-9.2 5.4z" fill="currentColor" />
-                  </svg>
-                )}
-              </button>
-              <button type="button" className={styles.stopButton} onClick={stop} disabled={current === null}>
-                Lift
-              </button>
-            </div>
+              {playing ? (
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 2.8h2.8v10.4H4zm5.2 0H12v10.4H9.2z" fill="currentColor" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4.2 2.6 13.4 8l-9.2 5.4z" fill="currentColor" />
+                </svg>
+              )}
+            </button>
+            <button type="button" className={styles.stopButton} onClick={stop} disabled={current === null && !isCueing}>
+              Lift
+            </button>
           </div>
         </div>
 
         {!track ? (
           <div className={styles.nowPlaying} aria-live="polite">
             <span className={styles.nowLabel}>Turntable</span>
-            <strong>Click any album sleeve to spin it</strong>
+            <strong>{cueingIndex === null ? "Choose an album to hear a preview" : `Cueing ${tracks[cueingIndex].title}`}</strong>
           </div>
         ) : (
-          <div ref={widgetSourceRef} className={styles.widgetSlot} aria-hidden="true">
+          <div ref={widgetSourceRef} className={styles.widgetSlot} aria-hidden="true" inert>
             <WidgetInner
               track={track}
               playing={playing}
               progress={progress}
+              currentTime={currentTime}
+              duration={duration}
+              canSeek={canSeek}
+              playbackError={playbackError}
               docked={false}
+              expanded={false}
               onToggle={togglePlay}
+              onToggleExpand={() => {}}
               onSeek={seek}
               onClose={stop}
             />
@@ -765,7 +827,7 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
 
       <ol className={styles.crate}>
         {tracks.map((t, index) => {
-          const onDeck = current === index || inFlight === index;
+          const onDeck = platter === index;
           return (
             <li key={t.title}>
               <button
@@ -816,26 +878,29 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       {mounted &&
         track &&
         createPortal(
-          <>
-            <div ref={widgetTargetRef} className={styles.widgetDockTarget} aria-hidden="true" />
-            <div
-              ref={widgetFlightRef}
-              className={styles.widgetFlight}
-              style={{ visibility: "hidden" }}
-              role="region"
-              aria-label="Now playing"
-            >
-              <WidgetInner
-                track={track}
-                playing={playing}
-                progress={progress}
-                docked={isDocked}
-                onToggle={togglePlay}
-                onSeek={seek}
-                onClose={stop}
-              />
-            </div>
-          </>,
+          <div
+            ref={widgetFlightRef}
+            className={styles.widgetFlight}
+            style={{ visibility: "hidden" }}
+            role="region"
+            aria-label="Now playing"
+          >
+            <WidgetInner
+              track={track}
+              playing={playing}
+              progress={progress}
+              currentTime={currentTime}
+              duration={duration}
+              canSeek={canSeek}
+              playbackError={playbackError}
+              docked={isDocked}
+              expanded={expanded}
+              onToggle={togglePlay}
+              onToggleExpand={() => setExpanded((v) => !v)}
+              onSeek={seek}
+              onClose={stop}
+            />
+          </div>,
           document.body,
         )}
     </div>

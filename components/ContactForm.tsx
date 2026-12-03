@@ -131,6 +131,8 @@ export function ContactForm() {
             name="name"
             type="text"
             required
+            maxLength={200}
+            readOnly={status === "sending"}
             autoComplete="name"
             className="field"
             placeholder="Your name"
@@ -152,6 +154,8 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            maxLength={200}
+            readOnly={status === "sending"}
             autoComplete="email"
             className="field"
             placeholder="you@example.com"
@@ -174,6 +178,8 @@ export function ContactForm() {
           id="message"
           name="message"
           required
+          maxLength={5000}
+          readOnly={status === "sending"}
           rows={5}
           className="field resize-y"
           placeholder="A role, a research collaboration, or a site for your business. Whichever it is, tell me what you need."

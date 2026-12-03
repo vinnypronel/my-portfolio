@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { getLenis } from "@/lib/lenis";
@@ -153,7 +153,20 @@ export function Nav() {
 
   // Set when the wordmark starts a real navigation, so the snap happens once
   // the new route has actually rendered rather than before it.
+  const router = useRouter();
   const topOnArrival = useRef(false);
+
+  // Warm the primary routes during browser idle time so even first-visit clicks
+  // swap almost immediately instead of waiting on cold compilation/fetching.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      router.prefetch("/");
+      for (const { href } of navLinks) {
+        router.prefetch(href);
+      }
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [router]);
 
   useEffect(() => {
     if (!topOnArrival.current) return;

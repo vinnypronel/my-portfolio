@@ -1,13 +1,11 @@
-/* Record player: sticky turntable + crate of sleeves.
-   Turntable geometry is in container units (cqw) so the tonearm math in
-   RecordPlayer.tsx holds at every size: pivot (86,14), platter centre (40,40). */
+/* Sticky gramophone and record crate. */
 
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: start;
-  margin-top: clamp(4rem, 8vw, 8rem);
+  margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
 }
 
 .deckColumn {
@@ -21,182 +19,47 @@
 
 .deck { container-type: inline-size; }
 
-.plinth {
+.gramophoneStage {
   position: relative;
-  width: 100cqw;
-  height: 80cqw;
-  border: 1px solid rgb(255 255 255 / 0.07);
-  border-radius: 2.4cqw;
-  background:
-    radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.07), transparent 60%),
-    linear-gradient(150deg, #2a2b31, #16171b 70%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 1.4cqw 0 #4b2f1c,
-    0 1.6cqw 0 #2c1b10,
-    0 4cqw 6cqw rgb(0 0 0 / 0.55);
+  isolation: isolate;
+  aspect-ratio: 6 / 5;
 }
 
-.platter {
-  position: absolute;
-  top: 6cqw;
-  left: 6cqw;
-  width: 68cqw;
-  height: 68cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle, #1d1e22 0 64%, #2e2f35 65% 100%);
-  box-shadow: inset 0 0 0 0.35cqw #43444b, 0 1.6cqw 3cqw rgb(0 0 0 / 0.5);
-}
-/* strobe dots around the platter edge */
-.platter::before {
-  position: absolute;
-  inset: 0.9cqw;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#8b8c93 0 1.2deg, transparent 1.2deg 6deg);
-  mask: radial-gradient(circle, transparent 0 calc(50% - 1.3cqw), #000 calc(50% - 1.2cqw));
-  opacity: 0.45;
-  content: "";
-}
+.gramophonePoster,
+.gramophoneCanvas { position: absolute; inset: 0; pointer-events: none; }
+.gramophonePoster { filter: drop-shadow(0 0.7rem 0.65rem rgb(0 0 0 / 0.35)); }
+.gramophoneCanvas { visibility: hidden; filter: drop-shadow(0 0.7rem 0.65rem rgb(0 0 0 / 0.35)); }
+.gramophoneCanvas[data-ready] { visibility: visible; }
+.gramophoneCanvas canvas { display: block; width: 100%; height: 100%; }
 
+/* Projected platter bounds from the shared Blender/WebGL camera. */
 .recordSlot {
   position: absolute;
-  inset: 3cqw;
+  left: 26.89%;
+  top: 61.16%;
+  width: 33.60%;
+  height: 15.55%;
   border-radius: 50%;
-  background: radial-gradient(circle, #26272c, #141518);
 }
-
 .record {
   position: absolute;
   inset: 0;
-  padding: 0;
+  z-index: 2;
   border: 0;
+  padding: 0;
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  animation: settle 420ms cubic-bezier(.2, .9, .3, 1.2);
 }
-.record:focus-visible { outline: 2px solid #f6f2e8; outline-offset: 0.6cqw; }
-
-.recordSpin {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 0 31%, rgb(255 255 255 / 0.05) 31.5% 32%, transparent 32.5% 47%, rgb(255 255 255 / 0.04) 47.5% 48%, transparent 48.5%),
-    repeating-radial-gradient(circle, #121212 0 0.28cqw, #1d1d1f 0.38cqw 0.55cqw);
-  box-shadow: inset 0 0 0 0.25cqw #0b0b0b;
-  animation: spin 1.8s linear infinite paused;
-}
-.deck[data-playing] .recordSpin { animation-play-state: running; }
-
-.recordLabel {
-  position: absolute;
-  inset: 34%;
-  overflow: hidden;
-  border-radius: 50%;
-  box-shadow: 0 0 0 0.5cqw #e9dfc8;
-}
-.recordLabel img { object-fit: cover; }
-
-/* light reflection stays put while the vinyl turns underneath */
-.recordSheen {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.13) 13%, transparent 19% 52%, rgb(255 255 255 / 0.1) 59%, transparent 66%);
-  mask: radial-gradient(circle, transparent 0 34%, #000 35%);
-  pointer-events: none;
-}
-
-.spindle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  width: 1.6cqw;
-  height: 1.6cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, #9a9aa0 55%, #4a4a50);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-/* ---------- Tonearm ---------- */
-
-.armBase {
-  position: absolute;
-  top: 8cqw;
-  left: 80cqw;
-  width: 12cqw;
-  height: 12cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #5b5c63, #26272c 70%);
-  box-shadow: inset 0 0 0 0.3cqw #3c3d43, 0 1cqw 2cqw rgb(0 0 0 / 0.5);
-}
-.counterweight { display: none; }
-
-.tonearm {
-  position: absolute;
-  top: 14cqw;
-  left: 85.4cqw;
-  z-index: 3;
-  width: 1.2cqw;
-  height: 54.6cqw;
-  border-radius: 1cqw;
-  background: linear-gradient(90deg, #8d8e95, #f1f1f3 45%, #9a9ba1);
-  box-shadow: 1.2cqw 1.6cqw 1.6cqw rgb(0 0 0 / 0.45);
-  transform: rotate(var(--arm, 0deg));
-  transform-origin: 50% 0;
-  transition: transform 600ms linear;
-}
-.tonearm[data-moving] { transition: transform 700ms cubic-bezier(.5, 0, .2, 1); }
-/* counterweight behind the pivot */
-.tonearm::before {
-  position: absolute;
-  top: -8cqw;
-  left: 50%;
-  width: 4.4cqw;
-  height: 6.5cqw;
-  border-radius: 0.8cqw;
-  background: linear-gradient(90deg, #3a3b41, #8a8b92 45%, #3a3b41);
-  transform: translateX(-50%);
-  content: "";
-}
-/* pivot cap */
-.tonearm::after {
-  position: absolute;
-  top: -1.8cqw;
-  left: 50%;
-  width: 3.6cqw;
-  height: 3.6cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #f4f4f6, #7d7e85);
-  transform: translateX(-50%);
-  content: "";
-}
-.headshell {
-  position: absolute;
-  bottom: -3.4cqw;
-  left: 50%;
-  width: 3.4cqw;
-  height: 6cqw;
-  border-radius: 0.5cqw 0.5cqw 0.9cqw 0.9cqw;
-  background: linear-gradient(90deg, #1b1c20, #3c3d44);
-  box-shadow: inset 0 -1cqw 0 #d8d9e0;
-  transform: translateX(-50%) rotate(20deg);
-  transform-origin: 50% 0;
-}
-
+.record:focus-visible { outline: 2px solid #f6f2e8; outline-offset: 3px; }
 /* ---------- Controls ---------- */
 
 .controls {
-  position: absolute;
-  right: 4cqw;
-  bottom: 4.2cqw;
-  z-index: 4;
   display: flex;
   align-items: center;
-  gap: 2.2cqw;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin: 0.6rem 0.35rem 0;
 }
 .led {
   width: 1.4cqw;
@@ -213,7 +76,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6cqw;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.55rem;
   border: 0;
   background: none;
   color: #c8c9d0;
@@ -248,16 +112,6 @@
   pointer-events: none;
 }
 
-/* Invisible dock anchor pinned on the right side of the viewport. */
-.widgetDockTarget {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  width: min(21.5rem, calc(100vw - 2.5rem));
-  height: 4.5rem;
-  pointer-events: none;
-}
-
 .widgetFlight {
   position: fixed;
   top: 0;
@@ -267,17 +121,22 @@
   will-change: transform, width;
 }
 
+/* Native CSS bottom-right pinning when docked: grows straight upward on expand. */
+.widgetFlight[data-pinned] {
+  top: auto;
+  right: 1rem;
+  bottom: 1rem;
+  left: auto;
+  width: min(21rem, calc(100vw - 2rem));
+}
+
 .widgetCard {
   position: relative;
   display: grid;
-  grid-template-columns: 3.35rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.65rem 0.85rem 0.8rem;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 0.75rem;
-  background: rgb(22 24 31 / 0.92);
+  border-radius: 0.8rem;
+  background: rgb(22 24 31 / 0.94);
   backdrop-filter: blur(14px);
   color: #f6f2e8;
   box-shadow: 0 1.1rem 2.6rem rgb(0 0 0 / 0.38);
@@ -287,16 +146,90 @@
   border-color: rgb(255 255 255 / 0.16);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.35),
-    0 1.4rem 3.2rem rgb(0 0 0 / 0.45);
+    0 1.4rem 3.2rem rgb(0 0 0 / 0.48);
+}
+
+/* Upward-expanding album + title + scrubber drawer */
+.widgetDrawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.widgetDrawer[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.widgetDrawerInner {
+  display: grid;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0 0.85rem;
+  overflow: hidden;
+  border-bottom: 1px solid transparent;
+  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+}
+
+.widgetDrawer[data-open] .widgetDrawerInner {
+  padding: 0.85rem 0.85rem 0.7rem;
+  border-bottom-color: rgb(255 255 255 / 0.09);
+}
+
+.widgetBigArt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.55rem;
+  background: #0f1116;
+  color: #fff;
+  cursor: pointer;
+}
+.widgetBigArt img { object-fit: cover; }
+
+.widgetDrawerMeta {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.widgetFullTitle {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.28;
+  color: #f6f2e8;
+}
+
+.widgetFullArtist {
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: #a9abb4;
+}
+
+.widgetBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem 0.8rem;
+}
+
+.widgetCard[data-expanded] .widgetBar {
+  padding: 0.6rem 0.85rem;
 }
 
 .widgetThumb {
   position: relative;
-  width: 3.35rem;
-  height: 3.35rem;
+  flex: none;
+  width: 3.15rem;
+  height: 3.15rem;
   padding: 0;
   overflow: hidden;
-  border: 0;
+  border: 1px solid rgb(255 255 255 / 0.08);
   border-radius: 0.45rem;
   background: #0f1116;
   color: #fff;
@@ -314,17 +247,20 @@
   transition: opacity 180ms ease;
 }
 .widgetThumb:hover .widgetThumbOverlay,
-.widgetThumb:focus-visible .widgetThumbOverlay {
+.widgetThumb:focus-visible .widgetThumbOverlay,
+.widgetBigArt:hover .widgetThumbOverlay,
+.widgetBigArt:focus-visible .widgetThumbOverlay {
   opacity: 1;
 }
 .widgetThumbOverlay svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .widgetBody {
+  flex: 1;
   display: grid;
-  gap: 0.12rem;
+  gap: 0.14rem;
   min-width: 0;
 }
 
@@ -335,6 +271,7 @@
   font: 600 0.6rem/1.2 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #1ed760;
 }
 
@@ -343,6 +280,7 @@
   align-items: flex-end;
   gap: 2px;
   height: 0.62rem;
+  flex: none;
 }
 .eq i {
   display: block;
@@ -357,7 +295,7 @@
 
 .widgetTitle {
   overflow: hidden;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 650;
   line-height: 1.3;
   color: #f6f2e8;
@@ -370,10 +308,52 @@
   color: #b4b6be;
 }
 
+.widgetScrubber {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.widgetScrubTrack {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.widgetScrubTrack span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #1ed760;
+  transform-origin: left center;
+  transition: transform 120ms linear;
+}
+
+.widgetScrubTrack input {
+  position: absolute;
+  inset: -8px 0;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.widgetScrubTrack input:disabled { cursor: default; }
+
+.widgetTimeRow {
+  display: flex;
+  justify-content: space-between;
+  font: 550 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: #a9abb4;
+}
+
 .widgetActions {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.38rem;
 }
 
 .spotifyLink {
@@ -384,11 +364,11 @@
 }
 .spotifyLink:hover { transform: scale(1.08); }
 .spotifyIcon {
-  width: 1.55rem;
-  height: 1.55rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-.widgetDismiss {
+.widgetIconBtn {
   display: inline-grid;
   place-items: center;
   width: 1.55rem;
@@ -401,25 +381,13 @@
   cursor: pointer;
   transition: background 180ms ease, color 180ms ease;
 }
-.widgetDismiss:hover {
+.widgetIconBtn:hover {
   background: rgb(255 255 255 / 0.15);
   color: #fff;
 }
-.widgetDismiss svg {
+.widgetIconBtn svg {
   width: 0.8rem;
   height: 0.8rem;
-}
-
-.ytHiddenHost {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  width: 200px;
-  height: 200px;
-  overflow: hidden;
-  opacity: 0.001;
-  pointer-events: none;
 }
 
 .widgetProgress {
@@ -429,7 +397,22 @@
   left: 0;
   height: 4px;
   background: rgb(255 255 255 / 0.09);
+}
+.widgetProgress input {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
+}
+.widgetProgress input:disabled { cursor: default; }
+.widgetProgress:has(input:focus-visible) {
+  outline: 2px solid #f6f2e8;
+  outline-offset: -2px;
 }
 .widgetProgress span {
   display: block;
@@ -475,6 +458,7 @@
   inset: 0;
   z-index: 2;
   display: block;
+  border: 1px solid rgb(255 255 255 / 0.1);
   box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / 0.32);
   transition: transform 300ms ease;
 }
@@ -485,11 +469,13 @@
   top: 6%;
   right: -16%;
   z-index: 1;
+  display: block;
   width: 88%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: repeating-radial-gradient(circle, #171717 0 2px, #262626 3px 4px);
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.4);
+  pointer-events: none;
   transition: transform 320ms ease, opacity 200ms ease;
 }
 .vinylLabel { position: absolute; inset: 34%; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 0.3rem #e2cfa7; }
@@ -498,13 +484,32 @@
 .card:hover .sleeve { transform: translateX(-4%); }
 .card:hover .vinyl { transform: translateX(16%) rotate(24deg); }
 
-/* pulled out of the sleeve, ready to fly (translate only so its rect stays round) */
+/* Pulled out of the sleeve, ready to fly (translate only so its rect stays round). */
 .card[data-ejecting] .sleeve { transform: translateX(-6%); }
 .card[data-ejecting] .vinyl { transform: translateX(62%); transition: transform 380ms cubic-bezier(.3, .7, .2, 1); }
 
-/* record is on the turntable: empty sleeve */
+/* The record is away from its sleeve (flying or on the platter). */
 .card[data-on-deck] .vinyl { opacity: 0; transform: none; transition: none; }
 .card[data-on-deck] .sleeve { transform: none; }
+
+/* The flying record is appended to <body>, outside the module tree. */
+.flyRecord {
+  position: fixed;
+  z-index: 1000;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #171717 0 2px, #262626 3px 4px);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.flyRecord img {
+  position: absolute;
+  inset: 34%;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.3rem #e2cfa7;
+}
 
 .badge {
   position: absolute;
@@ -536,28 +541,6 @@
 .meta small { color: #9b9ca2; font-size: 0.8rem; }
 .card[aria-pressed="true"] .meta strong { color: #fff; }
 
-/* The flying copy is appended to <body>, outside the module tree. */
-.flyRecord {
-  position: fixed;
-  z-index: 1000;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, #121212 0 2px, #222 3px 4px);
-  transform-origin: 0 0;
-  pointer-events: none;
-}
-.flyRecord img {
-  position: absolute;
-  inset: 34%;
-  width: 32%;
-  height: 32%;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 4px #e2cfa7;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes settle { from { transform: scale(1.03); } to { transform: scale(1); } }
-
 @media (max-width: 1023px) {
   .layout { grid-template-columns: 1fr; }
   .deckColumn { position: static; width: min(100%, 34rem); }
@@ -566,8 +549,7 @@
   .crate { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sleeve, .vinyl, .tonearm, .tonearm[data-moving], .widgetProgress span { transition: none; }
+  .sleeve, .vinyl, .widgetProgress span { transition: none; }
   .card:hover .sleeve, .card:hover .vinyl { transform: none; }
-  .record, .widgetCard[data-playing] .eq i { animation: none; }
-  .recordSpin { animation-duration: 6s; }
+  .widgetCard[data-playing] .eq i { animation: none; }
 }

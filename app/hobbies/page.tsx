@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { TiltCard } from "@/components/about/TiltCard";
 import { RecordPlayer, type Track } from "@/components/hobbies/RecordPlayer";
 import { Reveal, RevealLines } from "@/components/Reveal";
+import { AmbientVideo } from "@/components/video/AmbientVideo";
 import styles from "./hobbies.module.css";
 
 export const metadata: Metadata = {
   title: "Hobbies & Interests",
   description:
-    "Baseball, collecting Pokémon and sports cards, music on repeat, and freelance client builds outside of coursework.",
+    "Baseball, collecting Pokémon and sports cards, music on repeat, and visual design.",
   alternates: { canonical: "/hobbies" },
   openGraph: {
     title: "Hobbies & Interests · Vincent Pronel",
     description:
-      "Yankees baseball, Pokémon and sports cards, music on repeat, and freelance work.",
+      "Yankees baseball, Pokémon and sports cards, music on repeat, and visual design.",
     images: ["/opengraph-image"],
   },
 };
@@ -47,7 +49,6 @@ const tracks: Track[] = [
     duration: "3:13",
     art: "/about/art-team.jpg",
     spotifyId: "1RjUaJM9aKGixVZlbcFUZv",
-    youtubeIds: ["EvzsL7JjHkM", "YQxK8OmNbWE"],
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/c2/46/74c24675-7cdd-d09e-b39c-223a2881686d/mzaf_13266583961202843842.plus.aac.p.m4a",
   },
@@ -57,7 +58,6 @@ const tracks: Track[] = [
     duration: "4:28",
     art: "/about/art-semi-charmed-life.jpg",
     spotifyId: "42et6fnHCw1HIPSrdPprMl",
-    youtubeIds: ["WwwUeGXe2wo", "beINamVRGy4"],
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/cc/8f/d2cc8f6e-34cd-2bed-40ee-ce88d1abef67/mzaf_17781769716708632611.plus.aac.p.m4a",
   },
@@ -67,7 +67,6 @@ const tracks: Track[] = [
     duration: "3:19",
     art: "/about/art-landslide.jpg",
     spotifyId: "5ihS6UUlyQAfmp48eSkxuQ",
-    youtubeIds: ["ONzuVds6hPE", "G_I90DnOpe0"],
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/ef/3a/c3ef3af9-c1bd-6c59-8c43-b5ca5398b928/mzaf_7314623142360207399.plus.aac.p.m4a",
   },
@@ -77,7 +76,6 @@ const tracks: Track[] = [
     duration: "4:27",
     art: "/about/art-we-are-the-people.jpg",
     spotifyId: "3zEN0ii6s4DHHBpnTp3RP7",
-    youtubeIds: ["2rm0gwqCR_0", "J7MFQAB6R-Q"],
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/e8/87/2fe887e4-4bb7-161b-86b2-227bfd8e6fa5/mzaf_17662569943770409881.plus.aac.p.m4a",
   },
@@ -87,7 +85,6 @@ const tracks: Track[] = [
     duration: "3:33",
     art: "/about/art-vienna.jpg",
     spotifyId: "7gREIuHognJFspylIDJ94p",
-    youtubeIds: ["fV_-a0P2L3o", "1XJpqanQvOc"],
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/d2/03/e8d203cc-ce97-278b-5abb-c6de33d36d37/mzaf_5153648922176185845.plus.aac.p.m4a",
   },
@@ -97,28 +94,52 @@ const tracks: Track[] = [
     duration: "3:23",
     art: "/about/art-cant-take-my-eyes-off-you.jpg",
     spotifyId: "1WGWauvubSyDZYSCGqZt1k",
-    youtubeIds: ["ZWrhh8iMvhE", "LcJm1pOswfM"],
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/2e/17/7a2e1747-7e64-edf2-c29b-2c86c15011b4/mzaf_6591723009430087093.plus.aac.p.m4a",
   },
+  {
+    title: "Mice on Venus",
+    artist: "C418",
+    duration: "4:41",
+    art: "/about/art-mice-on-venus.jpg",
+    spotifyId: "5fqjfiMOFapIb8uFcxBStH",
+    previewUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/23/b1/4723b185-2024-4c19-194e-2c20d4ae96e0/mzaf_16491799506678093456.plus.aac.p.m4a",
+  },
+  {
+    title: "Home (Music Box)",
+    artist: "Toby Fox",
+    duration: "2:03",
+    art: "/about/art-home-music-box.jpg",
+    spotifyId: "1DkjqnjgbbpT7cYL2D2ma4",
+    previewUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/c3/00/90c3002d-562b-c1e9-45eb-782badb1fca7/mzaf_10735231396308874595.plus.aac.p.m4a",
+  },
 ];
 
-const clients = [
+/* PLACEHOLDER: swap these for your real picks. */
+const screenPicks = [
+  { label: "Anime", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
+  { label: "Series", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
+  { label: "Film", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
+];
+
+const designPieces = [
   {
     name: "Deaf Shark Coffee",
-    detail: "Cold pitch → ordering platform",
+    detail: "Warm palette, editorial type & motion",
     image: "/projects/deaf-shark-coffee-hero.png",
     href: "/projects/deaf-shark-coffee",
   },
   {
     name: "Day’s Ice Cream",
-    detail: "First paying client",
+    detail: "Nostalgic color & playful layout",
     image: "/projects/days-ice-cream-hero.png",
     href: "/projects/days-ice-cream",
   },
   {
     name: "AIO Training",
-    detail: "Booking and payments",
+    detail: "High-contrast athletic hierarchy",
     image: "/projects/aio-training-hero.png",
     href: "/projects/aio-training",
   },
@@ -128,7 +149,7 @@ const principles = [
   ["The collector", "Notices condition, scarcity, provenance, and the detail everyone else skipped."],
   ["The fan", "Understands that loyalty is emotional, and that the best experiences make people feel part of something."],
   ["The listener", "Cares about pacing, contrast, sequencing, and knowing when a moment needs room to breathe."],
-  ["The freelancer", "Turns an observation into a pitch, a pitch into a system, and a system into something useful."],
+  ["The designer", "Sweats typography, spacing, motion, and the small visual choices that make a screen feel considered."],
 ] as const;
 
 export default function HobbiesPage() {
@@ -144,9 +165,9 @@ export default function HobbiesPage() {
             playsInline
             preload="auto"
             disablePictureInPicture
-            poster="/hobbies/emerald-scroll.webp"
+            poster="/hobbies/pokemon-route.webp"
           >
-            <source src="/hobbies/emerald-scroll.mp4" type="video/mp4" />
+            <source src="/hobbies/pokemon-route.mp4" type="video/mp4" />
           </video>
         </div>
 
@@ -159,8 +180,8 @@ export default function HobbiesPage() {
               id="hobbies-title"
               className={styles.heroTitle}
               lines={[
-                "Life outside",
-                <>
+                "Life outside ",
+                <Fragment key="code-line">
                   of{" "}
                   <code className={styles.codeToken}>
                     <span className={styles.codePunct} aria-hidden="true">&lt;</span>
@@ -168,15 +189,18 @@ export default function HobbiesPage() {
                     <span className={styles.codePunct} aria-hidden="true">/&gt;</span>
                   </code>
                   .
-                </>,
+                </Fragment>,
               ]}
             />
           </div>
 
           <div className={`${styles.heroSide} rise`} style={{ "--delay": "0.34s" } as React.CSSProperties}>
             <p className={styles.heroLead}>
-              Yankees baseball, Pokémon and sports cards, records on repeat,
-              and building sites for local businesses.
+              <span className={styles.leadYankees}>Yankees baseball</span>,{" "}
+              <span className={styles.leadHolo}>Pokémon &amp; sports cards</span>,{" "}
+              <span className={styles.leadSerif}>records on repeat</span>,{" "}
+              <span className={styles.leadCraft}>visual design</span>, and{" "}
+              <span className={styles.leadCinema}>stories worth staying up for</span>.
             </p>
             <nav aria-label="Hobbies sections">
               <ul className={styles.heroIndex}>
@@ -211,12 +235,23 @@ export default function HobbiesPage() {
                   </a>
                 </li>
                 <li>
-                  <a href="#freelancing">
+                  <a href="#design">
                     <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.4" />
-                      <path d="M1.75 6h12.5M6.4 8.2L4.9 9.6 6.4 11m3.2-2.8l1.5 1.4-1.5 1.4" />
+                      <path d="M2.5 13.5 5 6.8 11.6 2.4l2 2L9.2 11z" />
+                      <path d="m8.8 4.3 2.9 2.9M2.5 13.5 6.3 9.7" />
+                      <circle cx="6.7" cy="9.3" r="0.9" fill="currentColor" stroke="none" />
                     </svg>
-                    Freelancing
+                    Design
+                  </a>
+                </li>
+                <li>
+                  <a href="#entertainment">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="1.1" />
+                      <path d="M1.75 6.1h12.5M1.75 9.9h12.5" />
+                      <path d="M6.9 7.1l2.6 1.4-2.6 1.4z" fill="currentColor" stroke="none" />
+                    </svg>
+                    Screen
                   </a>
                 </li>
               </ul>
@@ -235,53 +270,59 @@ export default function HobbiesPage() {
           <Reveal>
             <div className={styles.sectionLabel}><span>01</span><span>Baseball</span><span>New York</span></div>
           </Reveal>
-          <div className={styles.baseballMedia}>
-            <div className={styles.umpCam} aria-hidden="true">
-              <video
-                className={styles.umpCamVideo}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                disablePictureInPicture
-                poster="/hobbies/judge-ump-cam.webp"
-              >
-                <source src="/hobbies/judge-ump-cam.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div className={styles.sunsetStadium}>
-              <Image
-                src="/hobbies/yankee-stadium-sunset.jpg"
-                alt="View of the field at Yankee Stadium from behind home plate at sunset"
-                fill
-                sizes="(min-width: 901px) 45vw, 100vw"
-              />
-            </div>
-          </div>
-          <div className={styles.baseballLayout}>
-            <Reveal className={styles.baseballCopy}>
-              <p className={styles.overline}>Bronx, NY</p>
-              <h2 id="baseball-title">Yankees baseball.</h2>
-              <p>
-                Baseball comes first: Yankees in the summer, Giants in the fall.
-                Nothing beats a night game in the Bronx.
+
+          <div className={styles.baseballIntro}>
+            <Reveal className={styles.baseballHeading}>
+              <div className={styles.baseballCrestRow}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hobbies/yankees-crest.svg" alt="" aria-hidden="true" className={styles.yankeesCrest} />
+                <span className={styles.pinstripeTag}>Bronx, NY · Est. 1903</span>
+              </div>
+              <h2 id="baseball-title">Baseball comes first.</h2>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <p className={styles.baseballLede}>
+                <span className={styles.wordBaseball}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8.5" fill="#fffdf7" stroke="#132448" strokeWidth="1.3" />
+                    <path d="M5.2 4.1c2 1.6 3 3.6 3 5.9s-1 4.3-3 5.9M14.8 4.1c-2 1.6-3 3.6-3 5.9s1 4.3 3 5.9" fill="none" stroke="#c8102e" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="1.6 2.1" />
+                  </svg>
+                  Baseball
+                </span>{" "}
+                is easily my <span className={styles.wordSerifAccent}>favorite sport</span>, and the{" "}
+                <span className={styles.wordYankees}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/hobbies/yankees-ny.svg" alt="" aria-hidden="true" />
+                  Yankees
+                </span>{" "}
+                have always been my favorite team. Nothing beats the tension of a{" "}
+                <span className={styles.wordBronx}>night game in the Bronx</span>, with the{" "}
+                <span className={styles.wordGiants}>Giants</span> taking over in the fall.
               </p>
             </Reveal>
-            <Reveal delay={0.12} className={styles.stadiumPhoto}>
+          </div>
+
+          <div className={styles.baseballMedia}>
+            <AmbientVideo
+              className={styles.umpCam}
+              src="/hobbies/judge-ump-cam.mp4"
+              poster="/hobbies/judge-ump-cam.webp"
+            />
+            <div className={styles.stadiumPhoto}>
               <Image
                 src="/hobbies/yankee-stadium.jpg"
                 alt="Aerial view of Yankee Stadium lit up at night in the Bronx"
                 fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
+                sizes="(min-width: 901px) 52vw, 100vw"
               />
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="collecting" className={styles.collecting} aria-labelledby="collecting-title">
-        <div className={styles.holoField} aria-hidden="true" />
+        <div className={styles.pikachuScene} aria-hidden="true" />
         <div className="container-site relative z-[1]">
           <Reveal>
             <div className={styles.sectionLabel}><span>02</span><span>Collecting</span><span>Pokémon + sports</span></div>
@@ -290,9 +331,12 @@ export default function HobbiesPage() {
             <Reveal className={styles.collectingCopy}>
               <p className={styles.overline}>Pokémon + sports</p>
               <h2 id="collecting-title">Cards worth keeping.</h2>
-              <p>
-                I collect Pokémon and sports cards, and sell the singles or sealed product
-                I move on from. Half the fun is the artwork, and the other half is the hunt.
+              <p className={styles.collectingLede}>
+                I collect <span className={styles.wordHolo}>Pokémon</span> and{" "}
+                <span className={styles.wordChrome}>sports cards</span>, and flip the singles or{" "}
+                <span className={styles.wordSealed}>sealed product</span> I move on from. Half the fun is{" "}
+                <span className={styles.wordType}>the artwork</span>, and the other half is{" "}
+                <span className={styles.wordHunt}>the hunt</span>.
               </p>
             </Reveal>
             <div className={styles.cardStage} aria-label="Selected cards from Vincent’s collection">
@@ -313,14 +357,16 @@ export default function HobbiesPage() {
           </Reveal>
           <div className={styles.musicHeader}>
             <Reveal>
-              <p className={styles.overline}>Sequencing matters</p>
-              <h2 id="music-title">Every good experience has rhythm.</h2>
+              <h2 id="music-title">On repeat.</h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p>
-                My rotation moves from Lorde to Fleetwood Mac to Frankie Valli. Different decades,
-                same standard: a strong opening, a memorable hook, and enough space for the feeling to land.
-                That sense of pacing follows me into motion, layout, and storytelling.
+              <p className={styles.musicLede}>
+                From <span className={styles.musicArtist}>Lorde</span> and{" "}
+                <span className={styles.musicArtist}>Fleetwood Mac</span> to{" "}
+                <span className={styles.musicArtist}>Frankie Valli</span>,{" "}
+                <span className={styles.musicArtist}>C418</span>, and{" "}
+                <span className={styles.musicArtist}>Toby Fox</span>. Pull any sleeve to{" "}
+                <span className={styles.wordSpin}>spin it</span>.
               </p>
             </Reveal>
           </div>
@@ -330,33 +376,81 @@ export default function HobbiesPage() {
         </div>
       </section>
 
-      <section id="freelancing" className={styles.freelance} aria-labelledby="freelance-title">
+      <section id="design" className={styles.design} aria-labelledby="design-title">
         <div className="container-site">
           <Reveal>
-            <div className={styles.sectionLabel}><span>04</span><span>Freelancing</span><span>Real businesses</span></div>
+            <div className={styles.sectionLabel}><span>04</span><span>Design</span><span>Visual craft</span></div>
           </Reveal>
-          <div className={styles.freelanceIntro}>
+          <div className={styles.designIntro}>
             <Reveal>
-              <p className={styles.overline}>The hobby that became work</p>
-              <h2 id="freelance-title">I like making the pitch as much as making the product.</h2>
+              <h2 id="design-title">Designing how things feel.</h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p>
-                Freelancing lets me combine design, development, sales, and empathy. I notice a business problem,
-                explain a better version, build it, and leave the owner with something they can actually use.
+              {/* Each craft word is set in the thing it names: the serif for
+                  typography, a gradient for color, tracking for spacing, and
+                  a slow drift for motion. */}
+              <p className={styles.designLede}>
+                Even away from <span className={styles.wordCode}>code</span>, I pay attention to{" "}
+                <span className={styles.wordType}>typography</span>,{" "}
+                <span className={styles.wordColor}>color</span>,{" "}
+                <span className={styles.wordSpacing}>spacing</span>, and{" "}
+                <span className={styles.wordMotion}>motion</span>.
               </p>
-              <ol className={styles.process} aria-label="Freelance process">
-                <li><span>01</span>Notice</li><li><span>02</span>Pitch</li><li><span>03</span>Build</li><li><span>04</span>Hand off</li>
-              </ol>
             </Reveal>
           </div>
-          <div className={styles.clientGrid}>
-            {clients.map((client, index) => (
-              <Reveal key={client.name} delay={index * 0.07}>
-                <Link href={client.href} className={styles.clientCard}>
-                  <div className={styles.clientImage}><Image src={client.image} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" /></div>
-                  <div><strong>{client.name}</strong><span>{client.detail}</span></div>
+          <div className={styles.designGrid}>
+            {designPieces.map((piece, index) => (
+              <Reveal key={piece.name} delay={index * 0.07}>
+                <Link href={piece.href} className={styles.designCard}>
+                  <div className={styles.designImage}><Image src={piece.image} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" /></div>
+                  <div><strong>{piece.name}</strong><span>{piece.detail}</span></div>
                 </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="entertainment" className={styles.entertainment} aria-labelledby="entertainment-title">
+        <div className="container-site">
+          <Reveal>
+            <div className={`${styles.sectionLabel} ${styles.sectionLabelDark}`}><span>05</span><span>Entertainment</span><span>Screen time</span></div>
+          </Reveal>
+        </div>
+        <Reveal>
+          {/* True letterbox: the still is pinned to a 2.39:1 window with the
+              black bars of the section showing above and below it. */}
+          <figure className={styles.letterbox}>
+            <Image
+              src="/hobbies/naruto.gif"
+              alt=""
+              fill
+              unoptimized
+              sizes="100vw"
+              className={styles.letterboxImage}
+            />
+            <figcaption className={styles.letterboxCaption}>
+              <p className={styles.overline}>Now playing</p>
+              <h2 id="entertainment-title">Stories that sit with you after.</h2>
+              <p>
+                The ones I come back to are patient. They let{" "}
+                <span className={styles.cinemaHold}>a quiet frame hold</span>, trust you to
+                keep up, and <span className={styles.cinemaEarn}>earn the moment</span> they have
+                been building toward the whole time.
+              </p>
+            </figcaption>
+          </figure>
+        </Reveal>
+        <div className="container-site">
+          <div className={styles.screenLists}>
+            {screenPicks.map((column) => (
+              <Reveal key={column.label} className={styles.screenList}>
+                <p className={styles.overline}>{column.label}</p>
+                <ul>
+                  {column.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </Reveal>
             ))}
           </div>
@@ -366,19 +460,17 @@ export default function HobbiesPage() {
       <section className={styles.connection} aria-labelledby="connection-title">
         <div className="container-site">
           <Reveal>
-            <p className={styles.overline}>The connective tissue</p>
-            <h2 id="connection-title">Different interests.<br />The same instincts.</h2>
+            <h2 id="connection-title">What I bring to my work.</h2>
           </Reveal>
           <div className={styles.principleGrid}>
             {principles.map(([title, text], index) => (
               <Reveal key={title} delay={index * 0.06}>
-                <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>
+                <article><h3>{title}</h3><p>{text}</p></article>
               </Reveal>
             ))}
           </div>
           <Reveal className={styles.closingBand}>
-            <p>This is what I bring back to the screen.</p>
-            <Link href="/projects">See it in the work</Link>
+            <Link href="/projects">See my work</Link>
           </Reveal>
         </div>
       </section>

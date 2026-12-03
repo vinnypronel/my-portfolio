@@ -1,29 +1,28 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type Phase = "hidden" | "enter" | "exit";
 
-const COVER_MS = 100;
-const EXIT_MS = 300;
-const FAILSAFE_MS = 4000;
+const EXIT_MS = 180;
+const FAILSAFE_MS = 3500;
 
 export function RouteTransition() {
   const pathname = usePathname();
-  const router = useRouter();
   const [phase, setPhase] = useState<Phase>("hidden");
   const phaseRef = useRef<Phase>("hidden");
   const lastPath = useRef(pathname);
-  const startedAt = useRef(0);
-  const arrivalTimer = useRef(0);
   const failsafeTimer = useRef(0);
 
   function changePhase(next: Phase) {
     phaseRef.current = next;
     setPhase(next);
-    if (next === "hidden") delete document.documentElement.dataset.route;
-    else document.documentElement.dataset.route = next === "enter" ? "out" : "in";
+    if (next === "exit") {
+      document.documentElement.dataset.route = "in";
+    } else {
+      delete document.documentElement.dataset.route;
+    }
   }
 
   useEffect(() => {
@@ -50,14 +49,10 @@ export function RouteTransition() {
       if (destination.pathname === window.location.pathname) return;
       if (destination.pathname === "/admin" || destination.pathname.startsWith("/keystatic")) return;
 
-      event.preventDefault();
-      if (phaseRef.current === "enter") return;
-      window.clearTimeout(arrivalTimer.current);
+      // Never preventDefault: let Next.js <Link> perform its native concurrent
+      // transition immediately, while we drive the top progress bar alongside it.
       window.clearTimeout(failsafeTimer.current);
-      startedAt.current = performance.now();
       changePhase("enter");
-      const url = destination.pathname + destination.search + destination.hash;
-      router.push(url);
       failsafeTimer.current = window.setTimeout(() => {
         if (phaseRef.current === "enter") changePhase("exit");
       }, FAILSAFE_MS);
@@ -66,22 +61,15 @@ export function RouteTransition() {
     document.addEventListener("click", onClick, true);
     return () => {
       document.removeEventListener("click", onClick, true);
-      window.clearTimeout(arrivalTimer.current);
       window.clearTimeout(failsafeTimer.current);
     };
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     if (pathname === lastPath.current) return;
     lastPath.current = pathname;
-    if (phaseRef.current !== "enter") return;
     window.clearTimeout(failsafeTimer.current);
-    const remaining = Math.max(0, COVER_MS - (performance.now() - startedAt.current));
-    if (remaining) {
-      arrivalTimer.current = window.setTimeout(() => {
-        if (phaseRef.current === "enter") changePhase("exit");
-      }, remaining);
-    } else {
+    if (phaseRef.current === "enter") {
       changePhase("exit");
     }
   }, [pathname]);
@@ -92,9 +80,12 @@ export function RouteTransition() {
     return () => window.clearTimeout(timer);
   }, [phase]);
 
-  useEffect(() => () => {
-    delete document.documentElement.dataset.route;
-  }, []);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.route;
+    },
+    [],
+  );
 
   return <div aria-hidden="true" className="route-line" data-phase={phase} />;
 }

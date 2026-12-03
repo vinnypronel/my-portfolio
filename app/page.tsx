@@ -6,7 +6,7 @@ import { Tracks } from "@/components/home/Tracks";
 import { WorkExperienceEntry } from "@/components/home/WorkExperienceEntry";
 import { CaseStudyRow } from "@/components/CaseStudyRow";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
+import { Reveal, RevealLines } from "@/components/Reveal";
 import { featuredProjects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -19,12 +19,48 @@ export default function HomePage() {
       {/* Selected work */}
       <section aria-labelledby="selected-work-title" className="w-full pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pb-28">
         <div className="container-site">
-          <SectionHeading
-            id="selected-work-title"
-            eyebrow="Selected work"
-            lines={["In use every day,", "doing real work online."]}
-            link={{ label: "All work", href: "/projects" }}
-          />
+          <div className="grid items-end gap-8 border-t border-line pt-7 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <p className="eyebrow">
+                01 &mdash; {String(featuredProjects.length).padStart(2, "0")} &middot; Shipped &amp; live
+              </p>
+              <RevealLines
+                as="h2"
+                id="selected-work-title"
+                lines={["In use every day,", "doing real work online."]}
+                className="display-lg mt-5 font-semibold text-fg"
+              />
+            </div>
+
+            <Reveal delay={0.12} className="lg:col-span-6">
+              <div className="flex flex-col gap-3 lg:items-end lg:text-right">
+                <div className="flex w-full items-center justify-between gap-4 border-b border-line pb-3 lg:max-w-[28rem]">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-fg-faint uppercase">
+                    <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    Archive &middot; [{String(featuredProjects.length).padStart(2, "0")}]
+                  </span>
+                  <Link
+                    href="/projects"
+                    className="link-sweep font-mono text-[12px] tracking-[0.12em] text-fg uppercase transition-colors hover:text-accent"
+                  >
+                    All work &#8599;
+                  </Link>
+                </div>
+
+                <p
+                  aria-hidden="true"
+                  className="pt-1 text-[clamp(2.35rem,4.3vw,4rem)] leading-[0.96] tracking-[-0.04em] text-fg"
+                >
+                  <span className="font-[Georgia,'Times_New_Roman',serif] font-normal italic text-fg-soft">
+                    Selected
+                  </span>{" "}
+                  <span className="font-display font-semibold text-fg">
+                    Work<span className="text-accent">.</span>
+                  </span>
+                </p>
+              </div>
+            </Reveal>
+          </div>
           {/* Every featured project gets the same full row; the visual alternates sides. */}
           <div className="mt-16 flex flex-col gap-24 sm:gap-32">
             {featuredProjects.map((project, i) => (
@@ -54,17 +90,18 @@ export default function HomePage() {
             <Reveal delay={0.1}>
               <div className="prose-measure mt-8 flex flex-col gap-5">
                 <p>
-                  I am a first-generation college student. My parents never
+                  I am a <span className="ink-serif">first-generation</span> college student. My parents never
                   went, and college was never discussed in my house. The first
-                  computer that was mine was a $250 machine I built at twelve
+                  computer that was mine was a <span className="ink-code">$250 machine</span> I built at twelve
                   out of parts I asked for at Christmas, and I learned most of
                   what I know on it.
                 </p>
                 <p>
                   I wanted computer engineering, missed the application window,
-                  and landed in computer science without knowing what it was.
-                  I never quit anything academically, so I stayed. Five paying
-                  clients and two conference presentations later, I am glad the
+                  and landed in <span className="ink-code">computer science</span> without knowing what it was.
+                  I never quit anything academically, so I stayed.{" "}
+                  <span className="ink-strong">Five paying clients</span> and{" "}
+                  <span className="ink-serif">two conference presentations</span> later, I am glad the
                   form closed when it did.
                 </p>
               </div>

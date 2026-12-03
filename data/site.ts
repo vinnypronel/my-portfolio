@@ -1,6 +1,5 @@
 /**
- * Sitewide constants. Everything marked PLACEHOLDER should be swapped
- * with real values before launch; nothing else references them directly.
+ * Sitewide constants for the portfolio.
  *
  * Positioning is candidate-first: Vincent is the brand, pronelweb is the
  * freelance practice he runs. The primary visitor is a hiring manager, so
@@ -24,10 +23,7 @@ export const site = {
     "Vincent Pronel is a computer science senior at Kean University who ships production software for paying clients and runs HCI and data research presented at GMiS and UR2PhD.",
   email: "vinnypronel050@gmail.com",
   location: "New Jersey",
-  // Production domain. Registered but not pointed at the deployment yet:
-  // add it in the Vercel project's Domains tab, or canonical URLs, the
-  // sitemap, and Open Graph cards will all point at a host that 404s.
-  url: "https://pronelweb.tech",
+  url: "https://www.pronelweb.tech",
   socials: {
     github: "https://github.com/vinnypronel",
     linkedin: "https://www.linkedin.com/in/vincent-pronel/",

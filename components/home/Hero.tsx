@@ -37,9 +37,16 @@ export function Hero() {
             <RevealLines immediate delay={0.35} as="h1" className="display-xl mt-8 max-w-[16ch] font-semibold text-fg" lines={["I build, study,", "and ship software."]} />
             <Reveal immediate delay={0.5} y={16}>
               <p className="prose-measure mt-8 max-w-[46ch]">
-                Five production sites for paying clients, two research studies
-                presented at national conferences, and a one-person practice I
-                started from nothing. {site.availability}
+                <span className="ink-strong">Five production sites</span> for paying clients,{" "}
+                <span className="ink-serif">two research studies</span> presented at national
+                conferences, and a <span className="ink-code">one-person practice</span> I
+                started from nothing.{" "}
+                <span className="mt-2 inline-block">
+                  <span className="ink-live">
+                    <span className="ink-live-dot" aria-hidden="true" />
+                    {site.availability}
+                  </span>
+                </span>
               </p>
             </Reveal>
             <div className="mt-8 flex flex-wrap gap-3">

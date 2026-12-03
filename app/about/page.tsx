@@ -234,13 +234,15 @@ export default function AboutPage() {
           <Reveal immediate delay={0.45}>
             <div className="prose-measure mt-10 flex flex-col gap-5">
               <p>
-                I&rsquo;m {site.fullName}, a computer science senior at{" "}
-                {site.school}, graduating {site.graduation}. Neither of my
+                I&rsquo;m <span className="text-fg font-medium">{site.fullName}</span>, a{" "}
+                <span className="ink-code">computer science</span> senior at{" "}
+                <span className="ink-navy">{site.school}</span>, graduating {site.graduation}. Neither of my
                 parents went to college. College was never discussed in my house. It
                 didn&rsquo;t mean anything there.
               </p>
               <p>
-                I had no clear route into tech, so I worked one out myself.
+                I had no clear route into tech, so I{" "}
+                <span className="ink-serif">worked one out myself</span>.
                 Most of the time, I found out whether a decision was right only
                 after I&rsquo;d already made it.
               </p>

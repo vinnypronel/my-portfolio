@@ -34,8 +34,10 @@ export default function ProjectsPage() {
       />
       <Reveal immediate delay={0.4}>
         <p className="prose-measure mt-8">
-          Client builds, research, and competition work side by side. Filter by
-          category or scan it all. Featured projects always lead.
+          <span className="ink-strong">Client builds</span>,{" "}
+          <span className="ink-serif">academic research</span>, and{" "}
+          <span className="ink-code">competition work</span> side by side. Filter by
+          category or scan the full archive. <span className="text-fg font-medium">Featured projects</span> always lead.
         </p>
       </Reveal>
 

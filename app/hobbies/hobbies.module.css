@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Syne Hobbies";
-  src: url("/fonts/syne-latin.woff2") format("woff2");
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400 800;
-}
-
 .page {
   --navy: #101b34;
   --score-green: #173f31;
@@ -107,10 +99,47 @@
 
 .heroLead {
   max-width: 44ch;
-  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
-  line-height: 1.5;
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+  line-height: 1.62;
   letter-spacing: -0.015em;
-  color: #1c2c4c;
+  color: #24385c;
+}
+
+.leadYankees {
+  padding: 0.08em 0.38em;
+  border: 1px solid rgb(19 36 72 / 0.22);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #fffdf8 0 6px, rgb(19 36 72 / 0.09) 6px 7px);
+  font-weight: 650;
+  color: #132448;
+}
+
+.leadHolo {
+  background: linear-gradient(100deg, #0d3b66 5%, #7b2cbf 48%, #c9184a 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 650;
+}
+
+.leadSerif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: #101b34;
+}
+
+.leadCraft {
+  font-weight: 600;
+  color: #101b34;
+  text-decoration: underline;
+  text-decoration-color: rgb(19 36 72 / 0.35);
+  text-underline-offset: 0.2em;
+}
+
+.leadCinema {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: #101b34;
 }
 
 .heroIndex {
@@ -181,7 +210,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .heroScene {
-    background: url("/hobbies/emerald-scroll.webp") 8% bottom / cover no-repeat;
+    background: url("/hobbies/pokemon-route.webp") 8% bottom / cover no-repeat;
   }
   .heroVideo { display: none; }
   .heroIndex a, .scrollCue { transition: none; }
@@ -198,16 +227,136 @@
   text-transform: uppercase;
 }
 
-.baseball { padding: clamp(5rem, 10vw, 10rem) 0; background: var(--stadium); }
-/* Side-by-side row: 768×494 ump-cam clip + 4:3 sunset stadium photo,
-   proportioned (1.555 : 1.333 ≈ 1.166 : 1) so both share the exact same height
-   and stay near their native resolutions. */
+.baseball {
+  position: relative;
+  padding: clamp(5rem, 10vw, 10rem) 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(19 36 72 / 0.032) 46px 47px),
+    var(--stadium);
+}
+
+.baseballIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(20rem, 1.18fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-top: clamp(2.75rem, 5.5vw, 5rem);
+}
+
+.baseballCrestRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.yankeesCrest {
+  width: 3.1rem;
+  height: 3.1rem;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgb(19 36 72 / 0.14));
+}
+
+.pinstripeTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgb(19 36 72 / 0.24);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #faf7ef 0 7px, rgb(19 36 72 / 0.1) 7px 8px);
+  color: #132448;
+  font: 650 0.68rem/1.1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.baseballHeading h2 {
+  color: #132448;
+}
+
+.baseballLede {
+  max-width: 38ch;
+  font-size: clamp(1.3rem, 2.05vw, 1.85rem);
+  font-weight: 480;
+  line-height: 1.44;
+  letter-spacing: -0.02em;
+  color: #242933;
+  text-wrap: pretty;
+}
+
+.wordBaseball {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  padding: 0.06em 0.42em 0.08em 0.3em;
+  border: 1px solid rgb(19 36 72 / 0.22);
+  border-radius: 999px;
+  background: #fffdf7;
+  box-shadow: 0 2px 6px rgb(19 36 72 / 0.08);
+  color: #132448;
+  font-weight: 620;
+  vertical-align: -0.06em;
+}
+
+.wordBaseball svg {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+}
+
+.wordSerifAccent {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #132448;
+}
+
+.wordYankees {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  padding: 0.06em 0.44em 0.08em 0.28em;
+  border-radius: 4px;
+  background: #132448;
+  box-shadow: 0 3px 10px rgb(19 36 72 / 0.22);
+  color: #fff;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  vertical-align: -0.06em;
+}
+
+.wordYankees img {
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: 2px;
+  object-fit: contain;
+}
+
+.wordBronx {
+  border-bottom: 2px solid #c8102e;
+  padding-bottom: 0.03em;
+  font-weight: 600;
+  color: #132448;
+}
+
+.wordGiants {
+  padding: 0.04em 0.34em 0.06em;
+  border: 1px solid rgb(11 34 101 / 0.26);
+  border-radius: 3px;
+  background: rgb(11 34 101 / 0.09);
+  color: #0b2265;
+  font-weight: 620;
+}
+
+/* Side-by-side row: 768×494 ump-cam clip + 735×413 night aerial stadium photo,
+   proportioned (1.555 : 1.780 ≈ 1 : 1.145) so both share the exact same height. */
 .baseballMedia {
   display: grid;
-  grid-template-columns: minmax(0, 1.166fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.145fr);
   gap: clamp(1rem, 2.5vw, 2rem);
   align-items: stretch;
-  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  margin-top: clamp(2.75rem, 5vw, 4rem);
 }
 
 .umpCam {
@@ -219,83 +368,285 @@
   background: #0f1511;
 }
 
-.umpCamVideo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.sunsetStadium {
+.stadiumPhoto {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 735 / 413;
   overflow: hidden;
   border-radius: 3px;
   background: #1b2418;
 }
 
-.sunsetStadium img {
+.stadiumPhoto img {
   object-fit: cover;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .umpCam {
-    background: url("/hobbies/judge-ump-cam.webp") center / contain no-repeat #0f1511;
-  }
-  .umpCamVideo { display: none; }
+.collectingCopy h2 { margin-top: 0.75rem; }
+.baseballHeading h2,
+.collectingCopy h2,
+.designIntro h2,
+.connection h2 { font: 600 clamp(2.2rem, 4.2vw, 3.8rem)/1.05 var(--font-sans); letter-spacing: -0.045em; }
+.musicHeader h2 { font: 600 clamp(1.85rem, 3.2vw, 2.75rem)/1.08 var(--font-sans); letter-spacing: -0.04em; }
+
+.collectingLede {
+  margin-top: 1.35rem;
+  max-width: 38ch;
+  font-size: clamp(1.12rem, 1.45vw, 1.32rem);
+  line-height: 1.6;
+  color: #122342;
 }
 
-.baseballLayout { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(25rem, 1.28fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 6vw, 5.5rem); }
-.baseballCopy h2,
-.collectingCopy h2 { margin-top: 0.75rem; font: 690 clamp(2.2rem, 4.2vw, 3.8rem)/0.98 "Syne Hobbies", var(--font-sans); letter-spacing: -0.055em; }
-.musicHeader h2,
-.freelanceIntro h2,
-.connection h2 { margin-top: 1rem; font: 690 clamp(2.65rem, 6vw, 6rem)/0.95 "Syne Hobbies", var(--font-sans); letter-spacing: -0.065em; }
-.baseballCopy > p:last-of-type,
-.collectingCopy > p:last-of-type,
-.musicHeader > div:last-child p,
-.freelanceIntro > div:last-child > p { margin-top: 1.4rem; max-width: 40ch; font-size: 1.05rem; line-height: 1.65; opacity: 0.72; }
+.wordHolo {
+  padding: 0.06em 0.38em 0.08em;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 4px;
+  background: linear-gradient(120deg, #ffe066 0%, #9bf6ff 48%, #bdb2ff 100%);
+  box-shadow: 0 2px 8px rgb(16 27 52 / 0.12);
+  color: #101b34;
+  font-weight: 650;
+}
 
-.stadiumPhoto { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 0.55rem solid #d8d0bd; border-radius: 0.2rem; background: #1b2418; box-shadow: 0 1.5rem 4rem rgb(36 43 28 / 0.18); }
-.stadiumPhoto img { object-fit: cover; }
+.wordChrome {
+  font-weight: 650;
+  color: #0b1c38;
+  text-decoration: underline;
+  text-decoration-color: rgb(16 27 52 / 0.35);
+  text-underline-offset: 0.18em;
+}
 
-.collecting { position: relative; isolation: isolate; padding: clamp(5rem, 10vw, 10rem) 0; overflow: hidden; background: #ecebff; }
-.holoField { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 10% 20%, rgb(255 95 69 / 0.22), transparent 25rem), radial-gradient(circle at 84% 22%, rgb(63 205 255 / 0.3), transparent 30rem), radial-gradient(circle at 62% 90%, rgb(194 115 255 / 0.25), transparent 27rem), linear-gradient(120deg, transparent 34%, rgb(255 255 255 / 0.42) 50%, transparent 66%); }
+.wordSealed {
+  padding: 0.05em 0.34em;
+  border: 1px solid rgb(16 27 52 / 0.22);
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: #101b34;
+}
+
+.wordHunt {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d1f3d;
+}
+
+.musicLede {
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.6;
+  color: #a7a8b0;
+}
+
+.musicArtist {
+  color: #f6f2e8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.wordSpin {
+  display: inline-block;
+  padding: 0.05em 0.4em 0.08em;
+  border: 1px solid rgb(30 215 96 / 0.35);
+  border-radius: 999px;
+  background: rgb(30 215 96 / 0.12);
+  color: #1ed760;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cinemaHold {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.cinemaEarn {
+  border-bottom: 1px solid rgb(242 239 231 / 0.55);
+  padding-bottom: 0.04em;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* The design lede states four crafts, so each word is set in the thing it
+   names. */
+.designLede {
+  max-width: 34ch;
+  margin-top: 0.4rem;
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.wordCode {
+  padding: 0.06em 0.34em;
+  border-radius: 3px;
+  background: rgb(24 24 22 / 0.08);
+  color: #3f3a32;
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  letter-spacing: -0.01em;
+}
+
+.wordType {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.wordColor {
+  background: linear-gradient(96deg, #b4530a 8%, #a3362a 32%, #6d3f8f 58%, #1d6f6a 86%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+.wordSpacing {
+  letter-spacing: 0.34em;
+  word-spacing: 0.1em;
+}
+
+.wordMotion {
+  display: inline-block;
+  animation: wordDrift 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes wordDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.3em); }
+}
+
+
+.collecting {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(13rem, 23vw, 20rem);
+  overflow: hidden;
+  background: #77b8f4;
+  color: #101b34;
+}
+
+.pikachuScene {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: clamp(280px, 54vw, 760px);
+  background: url("/hobbies/pikachu-cliff.gif") center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(to bottom, transparent, #000 8%);
+}
 
 .collectingLayout { display: grid; grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 6vw, 5.5rem); }
 .cardStage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 2.4vw, 2rem); align-items: center; perspective: 1000px; }
 .cardSlot:nth-child(1) { transform: translateY(2.5rem) rotate(-5deg); }.cardSlot:nth-child(2) { transform: translateY(-1.8rem); }.cardSlot:nth-child(3) { transform: translateY(2.2rem) rotate(5deg); }
 
-.music { padding: clamp(5rem, 10vw, 10rem) 0; background: #111319; color: #f6f2e8; }
+.music { padding: clamp(4.5rem, 8vw, 7.5rem) 0; background: #111319; color: #f6f2e8; }
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
-.musicHeader { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.68fr); gap: clamp(2rem, 8vw, 8rem); align-items: end; margin-top: clamp(3.5rem, 7vw, 7rem); }
-.musicHeader > div:last-child p { color: #bbb9b2; opacity: 1; }
+.musicHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: baseline; margin-top: clamp(2rem, 4vw, 3.25rem); }
+.musicHeader > div:last-child p { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: #a7a8b0; }
 
-.freelance { padding: clamp(5rem, 10vw, 10rem) 0; background: #f6f2e8; }
-.freelanceIntro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.65fr); gap: clamp(2.5rem, 8vw, 8rem); align-items: start; margin-top: clamp(3.5rem, 7vw, 7rem); }
-.process { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; border: 1px solid rgb(24 24 22 / 0.22); }
-.process li { display: flex; gap: 0.7rem; padding: 0.85rem; border-right: 1px solid rgb(24 24 22 / 0.22); border-bottom: 1px solid rgb(24 24 22 / 0.22); font: 650 0.75rem/1.3 var(--font-mono); text-transform: uppercase; }.process li:nth-child(2n) { border-right: 0; }.process li:nth-last-child(-n+2) { border-bottom: 0; }.process span { opacity: 0.45; }
-.clientGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3.5rem, 7vw, 7rem); }
-.clientCard { display: block; overflow: hidden; border: 1px solid rgb(24 24 22 / 0.16); background: #fff; transition: transform 220ms ease, box-shadow 220ms ease; }
-.clientCard:hover { transform: translateY(-0.4rem); box-shadow: 0 1.3rem 3rem rgb(45 38 26 / 0.12); }
-.clientImage { position: relative; aspect-ratio: 1.35; overflow: hidden; background: #ddd; }.clientImage img { object-fit: cover; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }.clientCard:hover img { transform: scale(1.04); }
-.clientCard > div:last-child { display: grid; gap: 0.35rem; padding: 1.1rem; }.clientCard strong { font-size: 1rem; }.clientCard span { color: #66635e; font-size: 0.85rem; }
+.design { padding: clamp(5rem, 10vw, 10rem) 0; background: #f6f2e8; }
+.designIntro { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(20rem, 1.18fr); gap: clamp(2.5rem, 8vw, 8rem); align-items: start; margin-top: clamp(3.5rem, 7vw, 7rem); }
+.designGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3.5rem, 7vw, 7rem); }
+.designCard { display: block; overflow: hidden; border: 1px solid rgb(24 24 22 / 0.16); background: #fff; transition: transform 220ms ease, box-shadow 220ms ease; }
+.designCard:hover { transform: translateY(-0.4rem); box-shadow: 0 1.3rem 3rem rgb(45 38 26 / 0.12); }
+.designImage { position: relative; aspect-ratio: 1.35; overflow: hidden; background: #ddd; }.designImage img { object-fit: cover; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }.designCard:hover img { transform: scale(1.04); }
+.designCard > div:last-child { display: grid; gap: 0.35rem; padding: 1.1rem; }.designCard strong { font-size: 1rem; }.designCard span { color: #66635e; font-size: 0.85rem; }
 
-.connection { padding: clamp(5rem, 10vw, 10rem) 0; background: var(--electric); color: #181816; }
-.connection h2 { font-size: clamp(3.3rem, 8vw, 8rem); }
-.principleGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(4rem, 8vw, 8rem); border-top: 1px solid rgb(24 24 22 / 0.55); }
-.principleGrid article { min-height: 19rem; padding: 1.2rem 1.2rem 1.6rem 0; border-right: 1px solid rgb(24 24 22 / 0.55); }.principleGrid > div:last-child article { border-right: 0; padding-left: 1.2rem; }.principleGrid > div:not(:first-child):not(:last-child) article { padding-left: 1.2rem; }
-.principleGrid article > span { font: 650 0.68rem/1.3 var(--font-mono); opacity: 0.55; }.principleGrid h3 { margin-top: 4.5rem; font: 680 1.35rem/1.1 "Syne Hobbies", var(--font-sans); text-transform: capitalize; }.principleGrid p { margin-top: 1rem; font-size: 0.95rem; line-height: 1.55; opacity: 0.78; }
-.closingBand { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: clamp(4rem, 8vw, 8rem); padding-top: 1.5rem; border-top: 2px solid currentColor; }.closingBand p { font: 680 clamp(1.4rem, 3vw, 2.6rem)/1.1 "Syne Hobbies", var(--font-sans); }.closingBand a { flex: none; padding: 0.9rem 1.1rem; border: 1px solid currentColor; font: 650 0.75rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; transition: background 180ms ease, color 180ms ease; }.closingBand a:hover { background: #181816; color: var(--electric); }
+.connection { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #ece7dc; color: #181816; }
+/* Entertainment: a letterboxed still with the section's own black acting as
+   the bars, then the picks listed underneath. */
+.entertainment {
+  padding: clamp(5rem, 10vw, 10rem) 0 clamp(4rem, 8vw, 7rem);
+  background: #07080b;
+  color: #f2efe7;
+}
+
+.letterbox {
+  position: relative;
+  aspect-ratio: 2.39 / 1;
+  max-height: 72svh;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  overflow: hidden;
+  background: #04050a;
+}
+
+.letterboxImage {
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: 0.78;
+}
+
+.letterboxCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 6vw, 6rem) clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(to top, rgb(4 5 10 / 0.92) 12%, rgb(4 5 10 / 0.55) 55%, transparent);
+}
+
+.letterboxCaption h2 {
+  max-width: 18ch;
+  margin-top: 0.75rem;
+  font: 600 clamp(1.75rem, 3.6vw, 3.1rem)/1.05 var(--font-sans);
+  letter-spacing: -0.042em;
+}
+
+.letterboxCaption p:last-child {
+  max-width: 46ch;
+  margin-top: 1rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+.letterboxCaption .overline { color: #e8b27a; }
+
+.screenLists {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid rgb(242 239 231 / 0.18);
+}
+
+.screenList ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.screenList li {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.35;
+}
+
+.principleGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.5rem; }
+.principleGrid article { padding-top: 1rem; border-top: 1px solid rgb(24 24 22 / 0.26); }
+.principleGrid h3 { font-size: 1.2rem; font-weight: 600; }
+.principleGrid p { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.55; }
+.closingBand { margin-top: 2.5rem; }
+.closingBand a { display: inline-block; padding: 0.9rem 1.1rem; border: 1px solid currentColor; font: 650 0.75rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.closingBand a:hover { background: #181816; color: #ece7dc; }
 
 @media (max-width: 900px) {
-  .heroContent, .baseballMedia, .baseballLayout, .collectingLayout, .musicHeader, .freelanceIntro { grid-template-columns: 1fr; }
+  .heroContent, .baseballIntro, .baseballMedia, .collectingLayout, .designIntro { grid-template-columns: 1fr; }
   .hero { padding-bottom: 15rem; }
-  .baseballLayout, .collectingLayout { gap: 4rem; }
-  .clientGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collectingLayout { gap: 4rem; }
+  .designGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .principleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .principleGrid article { border-bottom: 1px solid rgb(24 24 22 / 0.55); }
-  .principleGrid > div:nth-child(2n) article { border-right: 0; }
 }
 
 @media (max-width: 600px) {
@@ -303,12 +654,17 @@
   .scrollCue { display: none; }
   .sectionLabel { grid-template-columns: 2.6rem 1fr; }.sectionLabel span:last-child { display: none; }
   .cardStage { gap: 0.5rem; }.cardSlot:nth-child(1), .cardSlot:nth-child(2), .cardSlot:nth-child(3) { transform: none; }
-  .clientGrid { grid-template-columns: 1fr; }
-  .principleGrid { grid-template-columns: 1fr; }.principleGrid article { min-height: auto; padding: 1.2rem 0 2rem !important; border-right: 0; }.principleGrid h3 { margin-top: 2rem; }
-  .closingBand { align-items: flex-start; flex-direction: column; }
+  .designGrid { grid-template-columns: 1fr; }
+  .screenLists { grid-template-columns: 1fr; gap: 2rem; }
+  .letterbox { aspect-ratio: 16 / 10; }
+  .principleGrid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clientCard, .clientImage img { transition: none; }
-  .clientCard:hover, .clientCard:hover img { transform: none; }
+  .pikachuScene { background-image: url("/hobbies/pikachu-cliff.png"); }
+  .letterbox { background: url("/hobbies/entertainment-still.webp") center 38% / cover no-repeat #04050a; }
+  .letterboxImage { display: none; }
+  .designCard, .designImage img { transition: none; }
+  .wordMotion { animation: none; }
+  .designCard:hover, .designCard:hover img { transform: none; }
 }

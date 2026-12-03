@@ -34,10 +34,14 @@ export default function ContactPage() {
           />
           <Reveal immediate delay={0.45}>
             <p className="prose-measure mt-8">
-              I&rsquo;m looking for summer 2027 internships and new grad
-              software roles, and I&rsquo;m open to research collaborations. If
-              you run a business and need a site or a booking flow built, that
-              still goes here too.
+              I&rsquo;m open to{" "}
+              <span className="ink-live">
+                <span className="ink-live-dot" aria-hidden="true" />
+                summer 2027 internships &amp; new grad roles
+              </span>
+              , as well as <span className="ink-serif">research collaborations</span>. If
+              you run a business and need <span className="ink-strong">a site or a booking flow</span>{" "}
+              built, that still goes right here too.
             </p>
           </Reveal>
 

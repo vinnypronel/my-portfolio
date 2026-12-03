@@ -47,7 +47,7 @@ export const tracks: Track[] = [
       "HCI and data analysis work, presented at GMiS and the UR2PhD showcase. The same rigor that goes into a study goes into every build.",
     points: ["HCI study design", "Data pipelines", "Visualization"],
     href: "/research",
-    image: "/projects/jobs-vs-wages.png",
-    imageAlt: "The jobs versus wages dashboard, showing the comparison chart",
+    image: "/research/jobs-vs-wages-poster.png",
+    imageAlt: "Jobs vs. Wages research poster with charts and findings",
   },
 ];

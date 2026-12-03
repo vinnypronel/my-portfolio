@@ -7,6 +7,25 @@ export interface ProjectLink {
   href: string;
 }
 
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  title: string;
+  detail: string;
+}
+
+export interface ProjectSection {
+  eyebrow: string;
+  title: string;
+  body: string[];
+  items?: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -23,6 +42,11 @@ export interface Project {
   built: string[];
   outcome: string[];
   links: ProjectLink[];
+  metrics?: ProjectMetric[];
+  galleryTitle?: string;
+  gallery?: ProjectGalleryItem[];
+  caseStudySections?: ProjectSection[];
+  limitations?: string[];
   /**
    * PLACEHOLDER: set `image` to a real screenshot path once you have one,
    * e.g. image: "/projects/days-ice-cream.png" (drop the file in /public/projects/).
@@ -77,8 +101,9 @@ export const projects: Project[] = [
       // PLACEHOLDER: add a GitHub repo link here if/when you make one public, e.g.
       // { label: "View code on GitHub", href: "https://github.com/YOUR-GITHUB-USERNAME/jobs-vs-wages" },
     ],
-    image: "/projects/jobs-vs-wages.png",
-    imageAlt: "Jobs vs. Wages scatter plot comparing unemployment rate and median household income",
+    image: "/research/jobs-vs-wages-poster.png",
+    imageAlt: "Jobs vs. Wages research poster with the study's charts and findings",
+    imageAspect: "4 / 3",
     researchAnchor: "/research#jobs-vs-wages",
   },
   {
@@ -294,57 +319,197 @@ export const projects: Project[] = [
     slug: "sonder-figbuild",
     title: "Sonder · FigBuild 2026",
     oneLiner:
-      "A trauma-informed identity hub app for people with DID, prototyped in Figma and placed at FigBuild 2026.",
+      "A speculative identity-presence experience for people with DID and plurality, designed during Figma's three-day FigBuild 2026 designathon.",
     category: "leadership",
-    timeframe: "FigBuild 2026",
+    timeframe: "FigBuild 2026 · Three-day designathon",
+    client: "Figma · FigBuild 2026",
     role: "Designer & prototyper",
-    stack: ["Figma", "Prototyping", "Trauma-informed design"],
+    team: "Vincent Pronel, Kiana Nunez, Matthew Ngoy & Karina Ponze",
+    stack: ["Figma", "Interactive prototyping", "Trauma-informed design", "UX concepting"],
     problem:
-      "People with dissociative identity disorder (DID) lack digital tools designed around their actual needs. Sonder prototyped an identity hub built trauma-informed from the ground up.",
+      "Conventional memory-based tracking can break down across dissociative barriers, while clinical support is not always available in the moment. Sonder explores how an interface could help a plural system recognize who is present, communicate internal state, and move through moments of uncertainty with less friction.",
     built: [
-      "A complete app prototype designed and built in Figma for the FigBuild 2026 competition",
-      "Trauma-informed interaction patterns and flows designed specifically for DID users",
+      "A navigable prototype spanning onboarding, identity selection, sensory calibration, and a five-question grounding flow",
+      "A visual language of deep-space gradients, cyan and violet light, glass panels, and restrained motion that makes the speculative technology feel coherent",
+      "Feature concepts for biometric switch awareness, light-field interface depth, internal system management, and alter orientation",
+      "A future-facing framing around Identity Presence: perceiving and understanding who within a plural system is present at a given moment",
     ],
-    outcome: ["Placed in the FigBuild 2026 competition"],
-    links: [
-      // PLACEHOLDER: add the public Figma prototype link if you want it viewable.
+    outcome: [
+      "Completed and presented a cohesive team prototype within the three-day FigBuild deadline",
+      "Turned a sensitive, abstract prompt into a clear interaction model without presenting speculative concepts as shipped medical technology",
+      "Did not win the competition, but produced a distinctive end-to-end concept the team was proud to publish",
     ],
-    imageAlt: "Sonder app prototype screens",
+    links: [{ label: "Explore the live prototype", href: "https://pseudo-tint-27343815.figma.site/" }],
+    metrics: [
+      { value: "3", label: "days to prototype" },
+      { value: "4", label: "team members" },
+      { value: "5", label: "grounding prompts" },
+      { value: "4", label: "feature concepts" },
+    ],
+    image: "/projects/sonder-logo-gradient.png",
+    imageAspect: "408 / 241",
+    imageAlt: "Sonder logo with mirrored lettering, keyholes, and a rising line motif",
+    galleryTitle: "Inside the Sonder experience.",
+    gallery: [
+      {
+        src: "/projects/sonder/landing.png",
+        alt: "Sonder prototype landing screen with a glowing mirrored logo on a deep blue and violet grid",
+        title: "A cinematic first impression",
+        detail: "The launch screen establishes the speculative system with a dark spatial grid, a soft violet glow, and the custom mirrored Sonder mark.",
+      },
+      {
+        src: "/projects/sonder/grounding.png",
+        alt: "Sonder grounding flow asking how the user feels with eight selectable emotional states",
+        title: "Grounding before identification",
+        detail: "When someone is unsure who is present, a five-step question flow begins with emotional state and offers multiple low-pressure answers.",
+      },
+    ],
+    caseStudySections: [
+      {
+        eyebrow: "Concept",
+        title: "Designing around Identity Presence.",
+        body: [
+          "The central idea is not another profile switcher. Sonder frames Identity Presence as an awareness layer: a way to sense, name, and communicate who is present within a plural system at a given moment.",
+          "That framing gave the team a consistent question for every screen: does this interaction reduce uncertainty and support self-understanding, or does it add another demand?",
+        ],
+        items: ["Choose or create an identity", "Calibrate relevant perceptions", "Use grounding questions when unsure", "Review speculative system-support features"],
+      },
+      {
+        eyebrow: "Interaction design",
+        title: "A calm path through uncertainty.",
+        body: [
+          "The prototype avoids forcing an immediate answer. Someone can identify an existing self, begin a new identity profile, or choose “I'm not sure” and move into a guided grounding sequence.",
+          "Progress indicators, plain-language prompts, large response targets, and reversible steps make the experience legible even when attention or certainty is limited.",
+        ],
+      },
+      {
+        eyebrow: "Visual system",
+        title: "Making speculative technology feel tangible.",
+        body: [
+          "The UI combines luminous cyan and violet accents with a dark coordinate grid, glass-like panels, restrained bloom, and a mirrored logo built around keyhole imagery. The result feels futuristic without becoming visually chaotic.",
+          "Feature panels clearly describe biometric detection and light-field ideas as future concepts inside the prototype—not capabilities the team actually shipped.",
+        ],
+      },
+    ],
   },
   {
     slug: "howtoob",
     title: "HowToob",
     oneLiner:
-      "A YouTube-style learning platform built as an object-oriented team project, with AI-generated quizzes from uploaded lessons.",
+      "A full-stack instructional video platform built by five developers to prove an object-oriented design—not just ship another video feed.",
     category: "leadership",
-    // PLACEHOLDER: add your teammates' names and your specific contribution
-    // (which parts you owned) so this reads as your work rather than the
-    // team's in general. The repo sits under a teammate's account.
-    role: "Developer, team course project",
+    timeframe: "Spring 2026",
+    client: "Object Oriented Analysis and Design · Kean University",
+    role: "Frontend / UI lead · Database / Persistence",
+    team: "Five-person development team",
     stack: [
+      "Python",
+      "Flask",
+      "Flask-SQLAlchemy",
+      "Flask-Login",
+      "SQLite",
       "React",
       "Vite",
-      "Flask",
-      "Python",
-      "PostgreSQL",
-      "Docker",
+      "Chart.js",
+      "CSS Modules",
     ],
     problem:
-      "A course project to build a full learning platform end to end: video lessons, accounts, and a way to check that people actually learned something.",
+      "YouTube is optimized for entertainment and discovery, so structured learning on it is accidental. HowToob treats each upload as a lesson—with progress, skill categories, subscriptions, creator analytics, and a comprehension quiz—while keeping the implementation faithful to the domain, class, sequence, and use-case models the course actually graded.",
     built: [
-      "A Flask backend paired with a React and Vite frontend, served through Flask as a single deployment",
-      "AI quiz generation from uploaded lesson media, with transcript caching and video frame sampling",
-      "Role-based access with user roles and subscription tiers",
-      "Database migrations through Flask-Migrate and Alembic, with SQLite for local development and PostgreSQL in production",
-      "Docker containerization targeting DigitalOcean App Platform",
+      "The complete 7,700-line React interface: design tokens, layout shell, reusable component library, feed, search, authentication, watch experience, Creator Studio, and quiz flow",
+      "A layered Flask REST API where Blueprint controllers hand business rules to services before SQLAlchemy models touch persistence",
+      "Role-gated viewer, creator, and admin paths with Flask-Login sessions, protected routes, and tiered creator subscriptions",
+      "Video upload and local streaming, threaded comments, like toggles, watch progress, and paginated server-side search",
+      "Database schema, ORM relationships, cascade rules, composite uniqueness constraints, seed scripts, and isolated test fixtures",
     ],
     outcome: [
-      "Delivered as a working MVP for the course, with the full stack running from a single URL",
+      "32 passing pytest integration tests across authentication, video CRUD, pagination, search, threaded comments, likes, and subscriptions",
+      "A working end-to-end course application backed by submitted OOAD artifacts and demonstrated through staged milestones",
+      "Clear team ownership: I led the frontend and shared database/persistence work while teammates owned backend subsystems, authentication/RBAC, QA, and integration",
     ],
-    links: [
-      { label: "View the repo on GitHub", href: "https://github.com/loraencb/HowToob" },
+    links: [],
+    metrics: [
+      { value: "5", label: "developers" },
+      { value: "7.7K", label: "lines of UI" },
+      { value: "28", label: "backend modules" },
+      { value: "32/32", label: "tests passing" },
     ],
-    imageAlt: "HowToob learning platform screens",
+    image: "/projects/howtoob/home.png",
+    imageAspect: "16 / 9",
+    imageAlt: "HowToob home feed with a continue-learning hero, category filters, and tutorial cards",
+    galleryTitle: "One system, across every learning moment.",
+    gallery: [
+      {
+        src: "/projects/howtoob/watch.png",
+        alt: "HowToob lesson watch page with video controls, lesson details, comments, and related tutorials",
+        title: "The watch experience",
+        detail: "The largest UI surface: player, social actions, quiz entry, threaded comments, and a related-video rail.",
+      },
+      {
+        src: "/projects/howtoob/creator-dashboard.png",
+        alt: "HowToob Creator Studio analytics dashboard with views, subscribers, and Chart.js graphs",
+        title: "Creator Studio",
+        detail: "Lifetime metrics with seven-day view trends and four-week subscriber charts rendered through Chart.js.",
+      },
+      {
+        src: "/projects/howtoob/quiz.png",
+        alt: "HowToob comprehension quiz with progress, lettered answers, and lesson navigation",
+        title: "Lesson quiz",
+        detail: "A per-video comprehension flow with progress state, answer selection, and a documented mock question source.",
+      },
+      {
+        src: "/projects/howtoob/register.png",
+        alt: "HowToob registration screen with role selection and account validation",
+        title: "Role-aware registration",
+        detail: "Client validation and server errors, with viewer or creator selection determining the path through the product.",
+      },
+    ],
+    caseStudySections: [
+      {
+        eyebrow: "The course constraint",
+        title: "The application was the proof, not the point.",
+        body: [
+          "Object Oriented Analysis and Design is a software-design course. The graded work was the use-case model, domain model, class diagram, sequence diagrams, and the argument that the running code matched those decisions.",
+          "That made a layered architecture worth the extra ceremony: routes never talk directly to the database, module boundaries mirror team ownership, and each milestone moves from documentation toward working software.",
+        ],
+        items: [
+          "Controller: Blueprint routes parse and validate requests",
+          "Service: AuthService, VideoService, and SocialService hold business rules",
+          "Model: SQLAlchemy entities own persistence and relationships",
+          "Storage: SQLite plus local video and thumbnail files",
+        ],
+      },
+      {
+        eyebrow: "My ownership",
+        title: "The full product surface and the data beneath it.",
+        body: [
+          "I led the frontend: the entire React application, visual system, shared components, responsive shell, routing, contexts, feeds, watch page, forms, analytics, and quiz flow.",
+          "I also shared database and persistence ownership: schema design, ORM models, relationship behavior, database constraints, and the seed and test-data scripts used during demos.",
+        ],
+        items: [
+          "React 18 SPA with route-level code splitting",
+          "AuthContext and ProgressContext instead of a global store",
+          "CSS Modules backed by a two-file token system",
+          "SQLAlchemy cascades and composite unique constraints",
+        ],
+      },
+      {
+        eyebrow: "OO principles in code",
+        title: "Concrete structure instead of vocabulary on a slide.",
+        body: [
+          "Passwords are encapsulated behind hashing methods; controllers depend on service interfaces rather than ORM details; every entity presents a uniform to_dict() interface; and role checks live behind one ordered hierarchy and decorator.",
+          "The Comment model is self-referential for threaded replies, while Video composes comments and likes with delete-orphan cascades. Invariants such as one like per user and video are enforced in the schema instead of left to hopeful application logic.",
+        ],
+      },
+    ],
+    limitations: [
+      "Profile, Settings, Playlists, Watch History, and Subscription pages remain placeholders",
+      "Quiz questions use a documented mock source; generation was left as a team decision",
+      "Subscription pricing has no payment backend",
+      "The admin blueprint exists but is not registered in the application factory",
+      "Creator analytics use presentation data rather than a computed event table",
+      "The current application is desktop-first and still needs a full responsive pass",
+    ],
   },
   {
     slug: "wicys-kean-website",

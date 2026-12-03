@@ -15,12 +15,12 @@ type ShowcaseLinkProps = {
   ariaLabel?: string;
 };
 
-export function ShowcaseLink({ href, children, className, tone, ref, onNavigate, prefetch = false, compact, icon, ariaLabel }: ShowcaseLinkProps) {
+export function ShowcaseLink({ href, children, className, tone, ref, onNavigate, prefetch, compact, icon, ariaLabel }: ShowcaseLinkProps) {
   return (
     <Link
       ref={ref}
       href={href}
-      prefetch={prefetch}
+      prefetch={onNavigate ? false : prefetch}
       onNavigate={onNavigate}
       data-route-transition-off={onNavigate ? "" : undefined}
       data-tone={tone}
