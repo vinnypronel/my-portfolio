@@ -477,10 +477,10 @@
 .music {
   position: relative;
   isolation: isolate;
-  padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(5rem, 9vw, 8rem);
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(2rem, 3vw, 3rem);
   /* The field's grass at the top and the sky of the next section at the bottom
      bleed into one colour wash: green, to teal, to blue. */
-  background: linear-gradient(to bottom, #6d9049 0, #4b8159 10%, #327566 30%, #2c7a8c 58%, #2c84a6 82%, #2f8aae 100%);
+  background: linear-gradient(to bottom, rgb(109 144 73) 0%, rgb(105 143 76) 7%, rgb(99 141 83) 13%, rgb(95 140 86) 20%, rgb(88 137 90) 27%, rgb(74 131 98) 33%, rgb(64 127 104) 40%, rgb(61 126 108) 47%, rgb(53 124 121) 53%, rgb(46 122 133) 60%, rgb(44 122 137) 67%, rgb(44 127 150) 73%, rgb(44 131 163) 80%, rgb(44 132 167) 87%, rgb(46 136 171) 93%, rgb(45 137 173) 100%);
   color: #f6f2e8;
 }
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
@@ -497,17 +497,17 @@
 }
 
 .screenIntro {
-  --lead: clamp(7rem, 14vw, 13rem);
-  padding: 0 0 var(--lead);
+  --lead: clamp(3rem, 6vw, 5.5rem);
+  padding: clamp(1.5rem, 2.5vw, 2.5rem) 0 var(--lead);
   background:
-    linear-gradient(to bottom, #2f8aae 0, #2f8aae calc(100% - var(--lead)), rgb(47 138 174 / 0) 100%),
-    linear-gradient(to right, rgb(59 148 184) 4%, rgb(48 141 177) 12%, rgb(46 140 176) 21%, rgb(45 137 173) 29%, rgb(70 147 178) 38%, rgb(154 184 198) 46%, rgb(138 173 193) 54%, rgb(69 144 176) 62%, rgb(52 138 173) 71%, rgb(46 137 173) 79%, rgb(45 135 171) 88%, rgb(45 135 171) 96%);
+    linear-gradient(to bottom, rgb(45 137 173) 0, rgb(45 137 173) calc(100% - var(--lead)), rgb(45 137 173 / 0) 100%),
+    linear-gradient(to right, rgb(51 140 176) 2.1%, rgb(48 140 175) 6.2%, rgb(46 138 174) 10.4%, rgb(45 137 171) 14.6%, rgb(46 138 174) 18.8%, rgb(45 137 171) 22.9%, rgb(45 137 171) 27.1%, rgb(45 137 173) 31.2%, rgb(45 137 173) 35.4%, rgb(45 137 173) 39.6%, rgb(46 137 173) 43.8%, rgb(53 141 176) 47.9%, rgb(69 146 180) 52.1%, rgb(56 140 174) 56.2%, rgb(53 139 174) 60.4%, rgb(46 137 173) 64.6%, rgb(45 137 173) 68.8%, rgb(45 137 173) 72.9%, rgb(45 137 173) 77.1%, rgb(45 137 173) 81.2%, rgb(45 137 173) 85.4%, rgb(45 134 170) 89.6%, rgb(47 136 173) 93.8%, rgb(46 136 173) 97.9%);
   color: #f6f2e8;
 }
 
 /* The dark picks list under the video, easing out into the closing section. */
 .screenArea {
-  --lead: clamp(9rem, 15vw, 14rem);
+  --lead: clamp(6rem, 10vw, 9rem);
   display: flow-root;
   padding: var(--lead) 0 clamp(5rem, 9vw, 8rem);
   background:
@@ -523,7 +523,6 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 92svh;
   margin: 0;
   overflow: hidden;
   background: #04050a;
