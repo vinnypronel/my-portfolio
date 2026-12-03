@@ -429,16 +429,14 @@ export default function HobbiesPage() {
           </Reveal>
         </div>
         <Reveal>
-          {/* True letterbox: the still is pinned to a 2.39:1 window with the
+          {/* True letterbox: the loop is pinned to a 2.39:1 window with the
               black bars of the section showing above and below it. */}
           <figure className={styles.letterbox}>
-            <Image
-              src="/hobbies/naruto.gif"
-              alt=""
-              fill
-              unoptimized
-              sizes="100vw"
-              className={styles.letterboxImage}
+            <AmbientVideo
+              className="absolute inset-0"
+              src="/hobbies/naruto-horizon.mp4"
+              poster="/hobbies/naruto-horizon-poster.webp"
+              videoClassName={styles.letterboxImage}
             />
             <figcaption className={styles.letterboxCaption}>
               <p className={styles.overline}>Now playing</p>
