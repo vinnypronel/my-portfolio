@@ -137,8 +137,8 @@ function LogoRow({ marks, narrower = false }: { marks: Mark[]; narrower?: boolea
 
 export function Connections() {
   return (
-    <section aria-labelledby="connections-title" className="w-full py-14 sm:py-20">
-      <div className="container-site">
+    <section aria-labelledby="connections-title" className="flex min-h-svh w-full items-center py-24 sm:py-28">
+      <div className="container-site w-full">
         <h2 id="connections-title" className="display-lg max-w-none font-semibold text-fg lg:whitespace-nowrap">
           The communities and clients behind the work.
         </h2>
