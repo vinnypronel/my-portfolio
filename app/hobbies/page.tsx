@@ -293,7 +293,7 @@ export default function HobbiesPage() {
                 is easily my <span className={styles.wordSerifAccent}>favorite sport</span>, and the{" "}
                 <span className={styles.wordYankees}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/hobbies/yankees-ny.svg" alt="" aria-hidden="true" />
+                  <img src="/hobbies/yankees-ny-mark.svg" alt="" aria-hidden="true" />
                   Yankees
                 </span>{" "}
                 have always been my favorite team. Nothing beats the tension of a{" "}

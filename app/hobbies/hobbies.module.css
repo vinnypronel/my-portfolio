@@ -27,8 +27,8 @@
   position: absolute;
   inset: auto 0 0;
   z-index: 0;
-  height: clamp(6rem, 12vw, 11rem);
-  background: linear-gradient(to bottom, rgb(233 227 212 / 0), var(--stadium));
+  height: clamp(9rem, 18vw, 16rem);
+  background: linear-gradient(to bottom, rgb(233 227 212 / 0.000) 0%, rgb(233 227 212 / 0.016) 12%, rgb(233 227 212 / 0.104) 25%, rgb(233 227 212 / 0.275) 38%, rgb(233 227 212 / 0.500) 50%, rgb(233 227 212 / 0.725) 62%, rgb(233 227 212 / 0.896) 75%, rgb(233 227 212 / 0.984) 88%, rgb(233 227 212 / 1.000) 100%);
   pointer-events: none;
 }
 
@@ -236,7 +236,8 @@
 .baseball {
   position: relative;
   padding: clamp(5rem, 10vw, 10rem) 0;
-  background: var(--stadium);
+  --blend: clamp(22rem, 36vw, 34rem);
+  background: linear-gradient(to bottom, var(--stadium) 0, var(--stadium) calc(100% - var(--blend)), rgb(233 227 212) calc(100% - var(--blend)), rgb(232 227 212) calc(100% - var(--blend) * 0.900), rgb(229 226 214) calc(100% - var(--blend) * 0.800), rgb(223 224 218) calc(100% - var(--blend) * 0.700), rgb(213 222 223) calc(100% - var(--blend) * 0.600), rgb(201 219 230) calc(100% - var(--blend) * 0.500), rgb(189 216 236) calc(100% - var(--blend) * 0.400), rgb(179 214 241) calc(100% - var(--blend) * 0.300), rgb(173 212 245) calc(100% - var(--blend) * 0.200), rgb(170 211 247) calc(100% - var(--blend) * 0.100), rgb(169 211 247) calc(100% - var(--blend) * 0.000));
 }
 
 .baseballIntro {
@@ -336,12 +337,12 @@
 .wordGiants {
   display: inline-flex;
   align-items: center;
-  gap: 0.22em;
-  vertical-align: -0.28em;
+  gap: 0.18em;
+  vertical-align: -0.12em;
 }
 
-.wordGiants img:first-child { width: auto; height: 1.35em; }
-.wordGiants img:last-child { width: auto; height: 0.95em; }
+.wordGiants img:first-child { width: auto; height: 0.95em; }
+.wordGiants img:last-child { width: auto; height: 0.66em; }
 
 /* Side-by-side row: 768×494 ump-cam clip + 735×413 night aerial stadium photo,
    proportioned (1.555 : 1.780 ≈ 1 : 1.145) so both share the exact same height. */
@@ -518,7 +519,7 @@
   isolation: isolate;
   padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(13rem, 23vw, 20rem);
   overflow: hidden;
-  background: linear-gradient(to bottom, var(--stadium) 0, #a9d3f7 clamp(5rem, 9vw, 9rem), #77b8f4 clamp(14rem, 24vw, 22rem));
+  background: linear-gradient(to bottom, rgb(169 211 247) calc(clamp(16rem, 26vw, 26rem) * 0.000), rgb(169 211 247) calc(clamp(16rem, 26vw, 26rem) * 0.100), rgb(166 209 247) calc(clamp(16rem, 26vw, 26rem) * 0.200), rgb(161 207 247) calc(clamp(16rem, 26vw, 26rem) * 0.300), rgb(153 202 246) calc(clamp(16rem, 26vw, 26rem) * 0.400), rgb(144 198 246) calc(clamp(16rem, 26vw, 26rem) * 0.500), rgb(135 193 245) calc(clamp(16rem, 26vw, 26rem) * 0.600), rgb(127 188 244) calc(clamp(16rem, 26vw, 26rem) * 0.700), rgb(122 186 244) calc(clamp(16rem, 26vw, 26rem) * 0.800), rgb(119 184 244) calc(clamp(16rem, 26vw, 26rem) * 0.900), rgb(119 184 244) calc(clamp(16rem, 26vw, 26rem) * 1.000), #77b8f4 clamp(16rem, 26vw, 26rem));
   color: #101b34;
 }
 
@@ -528,8 +529,8 @@
   position: absolute;
   inset: auto 0 0;
   z-index: 0;
-  height: clamp(7rem, 14vw, 13rem);
-  background: linear-gradient(to bottom, rgb(17 19 25 / 0), #111319);
+  height: clamp(14rem, 26vw, 24rem);
+  background: linear-gradient(to bottom, rgb(17 19 25 / 0.000) 0%, rgb(17 19 25 / 0.009) 10%, rgb(17 19 25 / 0.058) 20%, rgb(17 19 25 / 0.163) 30%, rgb(17 19 25 / 0.317) 40%, rgb(17 19 25 / 0.500) 50%, rgb(17 19 25 / 0.683) 60%, rgb(17 19 25 / 0.837) 70%, rgb(17 19 25 / 0.942) 80%, rgb(17 19 25 / 0.991) 90%, rgb(17 19 25 / 1.000) 100%);
   pointer-events: none;
 }
 
@@ -548,7 +549,12 @@
 .cardStage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.4rem); align-items: start; align-self: start; width: min(100%, 31rem); margin-left: auto; margin-top: -2.5rem; perspective: 1000px; }
 .cardSlot:nth-child(1) { transform: translateY(0.9rem) rotate(-5deg); }.cardSlot:nth-child(2) { transform: translateY(-0.8rem); }.cardSlot:nth-child(3) { transform: translateY(0.7rem) rotate(5deg); }
 
-.music { padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(11rem, 18vw, 17rem); background: linear-gradient(to bottom, #111319 0, #111319 calc(100% - clamp(10rem, 16vw, 15rem)), #f6f2e8 100%); color: #f6f2e8; }
+.music {
+  --blend: clamp(14rem, 24vw, 22rem);
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0 var(--blend);
+  background: linear-gradient(to bottom, #111319 0, #111319 calc(100% - var(--blend)), rgb(17 19 25) calc(100% - var(--blend)), rgb(19 21 27) calc(100% - var(--blend) * 0.900), rgb(30 32 37) calc(100% - var(--blend) * 0.800), rgb(54 55 59) calc(100% - var(--blend) * 0.700), rgb(90 90 91) calc(100% - var(--blend) * 0.600), rgb(132 130 128) calc(100% - var(--blend) * 0.500), rgb(173 171 166) calc(100% - var(--blend) * 0.400), rgb(209 206 198) calc(100% - var(--blend) * 0.300), rgb(233 229 220) calc(100% - var(--blend) * 0.200), rgb(244 240 230) calc(100% - var(--blend) * 0.100), rgb(246 242 232) calc(100% - var(--blend) * 0.000));
+  color: #f6f2e8;
+}
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
 .musicHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: baseline; margin-top: clamp(2rem, 4vw, 3.25rem); }
 .musicHeader > div:last-child p { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: #a7a8b0; }
@@ -573,8 +579,9 @@
 /* The dark picks list under the video, easing out into the closing section. */
 .screenArea {
   display: flow-root;
-  padding: 0 0 clamp(9rem, 14vw, 13rem);
-  background: linear-gradient(to bottom, #07080b 0, #07080b calc(100% - clamp(8rem, 12vw, 11rem)), #ece7dc 100%);
+  --blend: clamp(10rem, 16vw, 15rem);
+  padding: 0 0 var(--blend);
+  background: linear-gradient(to bottom, #07080b 0, #07080b calc(100% - var(--blend)), rgb(7 8 11) calc(100% - var(--blend)), rgb(9 10 13) calc(100% - var(--blend) * 0.900), rgb(20 21 23) calc(100% - var(--blend) * 0.800), rgb(44 44 45) calc(100% - var(--blend) * 0.700), rgb(80 79 77) calc(100% - var(--blend) * 0.600), rgb(122 120 116) calc(100% - var(--blend) * 0.500), rgb(163 160 154) calc(100% - var(--blend) * 0.400), rgb(199 195 186) calc(100% - var(--blend) * 0.300), rgb(223 218 208) calc(100% - var(--blend) * 0.200), rgb(234 229 218) calc(100% - var(--blend) * 0.100), rgb(236 231 220) calc(100% - var(--blend) * 0.000));
   color: #f2efe7;
 }
 
@@ -596,13 +603,14 @@
   position: absolute;
   inset: 0 0 auto;
   z-index: 1;
-  height: clamp(5rem, 11vw, 10rem);
-  background: linear-gradient(to bottom, #f6f2e8, rgb(246 242 232 / 0));
+  height: clamp(8rem, 16vw, 15rem);
+  background: linear-gradient(to bottom, rgb(246 242 232 / 1.000) 0%, rgb(246 242 232 / 0.991) 10%, rgb(246 242 232 / 0.942) 20%, rgb(246 242 232 / 0.837) 30%, rgb(246 242 232 / 0.683) 40%, rgb(246 242 232 / 0.500) 50%, rgb(246 242 232 / 0.317) 60%, rgb(246 242 232 / 0.163) 70%, rgb(246 242 232 / 0.058) 80%, rgb(246 242 232 / 0.009) 90%, rgb(246 242 232 / 0.000) 100%);
   pointer-events: none;
 }
 .letterbox::after {
   inset: auto 0 0;
-  background: linear-gradient(to top, #07080b, rgb(7 8 11 / 0));
+  height: clamp(7rem, 12vw, 11rem);
+  background: linear-gradient(to top, rgb(7 8 11 / 1.000) 0%, rgb(7 8 11 / 0.991) 10%, rgb(7 8 11 / 0.942) 20%, rgb(7 8 11 / 0.837) 30%, rgb(7 8 11 / 0.683) 40%, rgb(7 8 11 / 0.500) 50%, rgb(7 8 11 / 0.317) 60%, rgb(7 8 11 / 0.163) 70%, rgb(7 8 11 / 0.058) 80%, rgb(7 8 11 / 0.009) 90%, rgb(7 8 11 / 0.000) 100%);
 }
 .letterboxCaption { z-index: 2; }
 
