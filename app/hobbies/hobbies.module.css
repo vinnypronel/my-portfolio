@@ -324,12 +324,14 @@
 }
 
 .wordGiants {
-  color: #0b2265;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-color: rgb(11 34 101 / 0.35);
-  text-underline-offset: 0.18em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  vertical-align: -0.28em;
 }
+
+.wordGiants img:first-child { width: auto; height: 1.35em; }
+.wordGiants img:last-child { width: auto; height: 0.95em; }
 
 /* Side-by-side row: 768×494 ump-cam clip + 735×413 night aerial stadium photo,
    proportioned (1.555 : 1.780 ≈ 1 : 1.145) so both share the exact same height. */

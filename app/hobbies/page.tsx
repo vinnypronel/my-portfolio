@@ -298,7 +298,12 @@ export default function HobbiesPage() {
                 </span>{" "}
                 have always been my favorite team. Nothing beats the tension of a{" "}
                 <span className={styles.wordBronx}>night game in the Bronx</span>, with the{" "}
-                <span className={styles.wordGiants}>Giants</span> taking over in the fall.
+                <span className={styles.wordGiants} role="img" aria-label="New York Giants">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/hobbies/giants-ny.png" alt="" aria-hidden="true" width={500} height={387} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/hobbies/giants-giants.png" alt="" aria-hidden="true" width={500} height={193} />
+                </span> taking over in the fall.
               </p>
             </Reveal>
           </div>
