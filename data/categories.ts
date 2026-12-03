@@ -32,7 +32,7 @@ export const categoryMeta: Record<Category, CategoryMeta> = {
   },
   leadership: {
     key: "leadership",
-    label: "Extras",
+    label: "Extras & Leadership",
     shortLabel: "Extras",
     href: "/projects?cat=leadership",
     blurb:
