@@ -11,6 +11,7 @@ type Mark = {
   image: string;
   href: string;
   treatment?: "nextgen" | "tedi" | "kean" | "aio";
+  wide?: boolean;
 };
 
 // The work people can visit and the research behind it lead the section.
@@ -28,6 +29,7 @@ const supporting: Mark[] = [
   { name: "CRA", role: "UR2PhD program", image: "/affiliations/cra.png", href: "https://cra.org/" },
   { name: "GMiS", role: "Research poster presenter", image: "/affiliations/gmis.png", href: "/research#jobs-vs-wages" },
   { name: "NextGen Cyber", role: "Kean student community", image: "/affiliations/nextgen-cyber.png", href: "https://dannyg26.github.io/nextgen-cyber/", treatment: "nextgen" },
+  { name: "FigBuild 2026", role: "Figma community event", image: "/affiliations/figbuild-2026.png", href: "https://www.figma.com/", wide: true },
   { name: "CodePath", role: "TIP103 interview prep", image: "/about/education/codepath.png", href: "/about" },
   { name: "Kean University", role: "Computer science", image: "/about/education/kean.png", href: "/about", treatment: "kean" },
 ];
@@ -45,7 +47,7 @@ function LogoSequence({ marks, duplicate }: { marks: Mark[]; duplicate?: boolean
       {marks.map((mark) => {
         const content = (
           <>
-            <span className={styles.logoArt}>
+            <span className={`${styles.logoArt} ${mark.wide ? styles.wide : ""}`}>
               <Image
                 src={mark.image}
                 alt=""
@@ -135,13 +137,12 @@ function LogoRow({ marks, narrower = false }: { marks: Mark[]; narrower?: boolea
 
 export function Connections() {
   return (
-    <section aria-labelledby="connections-title" className="w-full py-24 sm:py-32">
+    <section aria-labelledby="connections-title" className="w-full py-14 sm:py-20">
       <div className="container-site">
-        <p className="eyebrow">Connections</p>
-        <h2 id="connections-title" className="display-lg mt-4 max-w-[22ch] font-semibold text-fg">
+        <h2 id="connections-title" className="display-lg max-w-none font-semibold text-fg lg:whitespace-nowrap">
           The communities and clients behind the work.
         </h2>
-        <p className="prose-measure mt-5 max-w-[55ch]">
+        <p className="prose-measure mt-3 max-w-none lg:whitespace-nowrap">
           Research communities I have learned from, and the businesses and teams that use what I build.
         </p>
         {/* Extract the bright lettering from the supplied NextGen square,
@@ -151,7 +152,7 @@ export function Connections() {
             <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0 0.5  1.8 1.8 1.8 0 -3.9" />
           </filter>
         </svg>
-        <div className="mt-14 flex flex-col gap-12 sm:mt-20 sm:gap-16">
+        <div className="mt-8 flex flex-col gap-8 sm:mt-10 sm:gap-10">
           <LogoRow marks={featured} />
           <LogoRow marks={supporting} narrower />
         </div>

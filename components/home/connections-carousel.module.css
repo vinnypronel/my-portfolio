@@ -1,5 +1,5 @@
 .viewport {
-  --slide-width: clamp(180px, 15vw, 230px);
+  --slide-width: clamp(140px, 11.5vw, 175px);
   --slide-gap: clamp(24px, 3vw, 48px);
   width: 100%;
   overflow: hidden;
@@ -7,7 +7,7 @@
 }
 
 .narrower {
-  --slide-width: clamp(200px, 18vw, 245px);
+  --slide-width: clamp(150px, 13.5vw, 185px);
   max-width: 1050px;
   margin-inline: auto;
 }
@@ -58,8 +58,10 @@
 .logoArt {
   position: relative;
   display: block;
-  height: 112px;
+  height: 84px;
 }
+
+.wide { padding-inline: 8px; }
 
 .image {
   object-fit: contain;
@@ -97,8 +99,8 @@
 }
 
 @media (max-width: 639px) {
-  .viewport { --slide-width: 150px; --slide-gap: 24px; }
-  .logoArt { height: 80px; }
+  .viewport { --slide-width: 120px; --slide-gap: 24px; }
+  .logoArt { height: 64px; }
   .name { margin-top: 12px; }
 }
 
