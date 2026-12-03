@@ -3,6 +3,9 @@
   --slide-gap: clamp(24px, 3vw, 48px);
   width: 100%;
   overflow: hidden;
+  /* Room for the hover scale so it is not clipped by overflow. */
+  padding-block: 16px;
+  margin-block: -16px;
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
 
