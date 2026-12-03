@@ -335,7 +335,7 @@ export default function HobbiesPage() {
           <div className={styles.collectingLayout}>
             <Reveal className={styles.collectingCopy}>
               <p className={styles.overline}>Pokémon + sports</p>
-              <h2 id="collecting-title">Cards worth keeping.</h2>
+              <h2 id="collecting-title">Collectibles.</h2>
               <p className={styles.collectingLede}>
                 I collect {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/hobbies/pokemon-logo.png" alt="Pokémon" width={700} height={257} className={styles.wordLogo} /> and{" "}
