@@ -21,11 +21,14 @@ export function TiltCard({
   alt,
   name,
   scale,
+  caption = true,
 }: {
   src: string;
   alt: string;
   name: string;
   scale: number;
+  /** Show the card name under the card. */
+  caption?: boolean;
 }) {
   const frame = useRef<HTMLDivElement>(null);
 
@@ -72,9 +75,11 @@ export function TiltCard({
           />
         </div>
       </div>
-      <figcaption className="mt-2 text-xs font-medium text-fg-soft sm:text-sm">
-        {name}
-      </figcaption>
+      {caption && (
+        <figcaption className="mt-2 text-xs font-medium text-fg-soft sm:text-sm">
+          {name}
+        </figcaption>
+      )}
     </figure>
   );
 }

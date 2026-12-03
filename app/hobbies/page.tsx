@@ -332,7 +332,8 @@ export default function HobbiesPage() {
               <p className={styles.overline}>Pokémon + sports</p>
               <h2 id="collecting-title">Cards worth keeping.</h2>
               <p className={styles.collectingLede}>
-                I collect <span className={styles.wordHolo}>Pokémon</span> and{" "}
+                I collect {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hobbies/pokemon-logo.png" alt="Pokémon" width={700} height={257} className={styles.wordLogo} /> and{" "}
                 <span className={styles.wordChrome}>sports cards</span>, and flip the singles or{" "}
                 <span className={styles.wordSealed}>sealed product</span> I move on from. Half the fun is{" "}
                 <span className={styles.wordType}>the artwork</span>, and the other half is{" "}
@@ -342,7 +343,7 @@ export default function HobbiesPage() {
             <div className={styles.cardStage} aria-label="Selected cards from Vincent’s collection">
               {cards.map((card, index) => (
                 <Reveal key={card.name} delay={0.08 * index} className={styles.cardSlot}>
-                  <TiltCard {...card} />
+                  <TiltCard {...card} caption={false} />
                 </Reveal>
               ))}
             </div>
