@@ -356,10 +356,12 @@ export default function HobbiesPage() {
       </section>
 
       <section id="entertainment" className={styles.entertainment} aria-labelledby="entertainment-title">
-        <div className="container-site">
-          <Reveal>
-            <div className={styles.sectionLabel}><span>04</span><span>Entertainment</span><span>Screen time</span></div>
-          </Reveal>
+        <div className={styles.screenIntro}>
+          <div className="container-site">
+            <Reveal>
+              <div className={`${styles.sectionLabel} ${styles.sectionLabelDark}`}><span>04</span><span>Entertainment</span><span>Screen time</span></div>
+            </Reveal>
+          </div>
         </div>
         <Reveal>
           {/* Wide frame: the loop fades in from the cream above

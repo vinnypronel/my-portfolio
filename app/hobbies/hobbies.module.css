@@ -218,20 +218,9 @@
   position: relative;
   isolation: isolate;
   padding: clamp(5rem, 10vw, 10rem) 0;
-  --blend: clamp(22rem, 36vw, 34rem);
-  background: linear-gradient(to bottom, var(--stadium) 0, var(--stadium) calc(100% - var(--blend)), rgb(233 227 212) calc(100% - var(--blend)), rgb(232 227 212) calc(100% - var(--blend) * 0.900), rgb(226 224 214) calc(100% - var(--blend) * 0.800), rgb(214 220 217) calc(100% - var(--blend) * 0.700), rgb(196 213 222) calc(100% - var(--blend) * 0.600), rgb(176 204 228) calc(100% - var(--blend) * 0.500), rgb(155 196 233) calc(100% - var(--blend) * 0.400), rgb(137 189 238) calc(100% - var(--blend) * 0.300), rgb(125 185 241) calc(100% - var(--blend) * 0.200), rgb(119 182 243) calc(100% - var(--blend) * 0.100), rgb(118 182 243) calc(100% - var(--blend) * 0.000));
-}
-
-/* The hero's last row of grass eases into the beige, below the scene so no
-   artwork is veiled. */
-.baseball::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: clamp(10rem, 18vw, 16rem);
-  background: linear-gradient(to bottom, rgb(105 164 96) 0%, rgb(106 165 97) 10%, rgb(112 168 103) 20%, rgb(126 174 115) 30%, rgb(146 184 133) 40%, rgb(169 196 154) 50%, rgb(192 207 175) 60%, rgb(212 217 193) 70%, rgb(226 223 205) 80%, rgb(232 226 211) 90%, rgb(233 227 212) 100%);
-  pointer-events: none;
+  /* Green from the hero above bleeds through soft mint and pale sky into the
+     deeper blue of the collecting section below. */
+  background: linear-gradient(to bottom, #69a460 0, #86b974 4%, #aed49b 12%, #cfe6cf 34%, #cde6e6 56%, #b4dbf2 78%, #93c7f4 92%, #76b6f3 100%);
 }
 
 .baseballIntro {
@@ -419,7 +408,7 @@
   max-width: 48ch;
   font-size: clamp(1rem, 1.25vw, 1.14rem);
   line-height: 1.6;
-  color: #a7a8b0;
+  color: rgb(246 242 232 / 0.86);
 }
 
 .musicArtist {
@@ -488,42 +477,46 @@
 .music {
   position: relative;
   isolation: isolate;
-  --blend: clamp(14rem, 24vw, 22rem);
-  padding: clamp(4.5rem, 8vw, 7.5rem) 0 var(--blend);
-  background: linear-gradient(to bottom, #111319 0, #111319 calc(100% - var(--blend)), rgb(17 19 25) calc(100% - var(--blend)), rgb(19 21 27) calc(100% - var(--blend) * 0.900), rgb(30 32 37) calc(100% - var(--blend) * 0.800), rgb(54 55 59) calc(100% - var(--blend) * 0.700), rgb(90 90 91) calc(100% - var(--blend) * 0.600), rgb(132 130 128) calc(100% - var(--blend) * 0.500), rgb(173 171 166) calc(100% - var(--blend) * 0.400), rgb(209 206 198) calc(100% - var(--blend) * 0.300), rgb(233 229 220) calc(100% - var(--blend) * 0.200), rgb(244 240 230) calc(100% - var(--blend) * 0.100), rgb(246 242 232) calc(100% - var(--blend) * 0.000));
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(5rem, 9vw, 8rem);
+  /* The field's grass at the top and the sky of the next section at the bottom
+     bleed into one colour wash: green, to teal, to blue. */
+  background: linear-gradient(to bottom, #6d9049 0, #4b8159 10%, #327566 30%, #2c7a8c 58%, #2c84a6 82%, #2f8aae 100%);
   color: #f6f2e8;
-}
-/* The field's last row of grass darkens into the music section, below the
-   scene so nothing in the artwork is veiled. */
-.music::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: clamp(12rem, 20vw, 18rem);
-  background: linear-gradient(to bottom, rgb(109 144 73) 0%, rgb(108 143 73) 10%, rgb(104 137 70) 20%, rgb(94 124 65) 30%, rgb(80 104 58) 40%, rgb(63 82 49) 50%, rgb(46 59 40) 60%, rgb(32 39 33) 70%, rgb(22 26 28) 80%, rgb(18 20 25) 90%, rgb(17 19 25) 100%);
-  pointer-events: none;
 }
 .sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
 .musicHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: baseline; margin-top: clamp(2rem, 4vw, 3.25rem); }
-.musicHeader > div:last-child p { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: #a7a8b0; }
+.musicHeader > div:last-child p { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: rgb(246 242 232 / 0.86); }
 
 .connection { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #ece7dc; color: #181816; }
 /* Entertainment: a letterboxed still with the section's own black acting as
    the bars, then the picks listed underneath. */
 .entertainment {
-  padding: clamp(4rem, 7vw, 6.5rem) 0 0;
+  padding: 0;
   background: #f6f2e8;
   color: #181816;
 }
 
+.screenIntro {
+  --lead: clamp(7rem, 14vw, 13rem);
+  padding: 0 0 var(--lead);
+  background:
+    linear-gradient(to bottom, #2f8aae 0, #2f8aae calc(100% - var(--lead)), rgb(47 138 174 / 0) 100%),
+    linear-gradient(to right, rgb(59 148 184) 4%, rgb(48 141 177) 12%, rgb(46 140 176) 21%, rgb(45 137 173) 29%, rgb(70 147 178) 38%, rgb(154 184 198) 46%, rgb(138 173 193) 54%, rgb(69 144 176) 62%, rgb(52 138 173) 71%, rgb(46 137 173) 79%, rgb(45 135 171) 88%, rgb(45 135 171) 96%);
+  color: #f6f2e8;
+}
+
 /* The dark picks list under the video, easing out into the closing section. */
 .screenArea {
+  --lead: clamp(9rem, 15vw, 14rem);
   display: flow-root;
-  --blend: clamp(10rem, 16vw, 15rem);
-  padding: 0 0 var(--blend);
-  background: linear-gradient(to bottom, #07080b 0, #07080b calc(100% - var(--blend)), rgb(7 8 11) calc(100% - var(--blend)), rgb(9 10 13) calc(100% - var(--blend) * 0.900), rgb(20 21 23) calc(100% - var(--blend) * 0.800), rgb(44 44 45) calc(100% - var(--blend) * 0.700), rgb(80 79 77) calc(100% - var(--blend) * 0.600), rgb(122 120 116) calc(100% - var(--blend) * 0.500), rgb(163 160 154) calc(100% - var(--blend) * 0.400), rgb(199 195 186) calc(100% - var(--blend) * 0.300), rgb(223 218 208) calc(100% - var(--blend) * 0.200), rgb(234 229 218) calc(100% - var(--blend) * 0.100), rgb(236 231 220) calc(100% - var(--blend) * 0.000));
-  color: #f2efe7;
+  padding: var(--lead) 0 clamp(5rem, 9vw, 8rem);
+  background:
+    linear-gradient(to bottom, rgb(236 231 220 / 0.000) calc(var(--lead) * 0.000), rgb(236 231 220 / 0.009) calc(var(--lead) * 0.100), rgb(236 231 220 / 0.058) calc(var(--lead) * 0.200), rgb(236 231 220 / 0.163) calc(var(--lead) * 0.300), rgb(236 231 220 / 0.317) calc(var(--lead) * 0.400), rgb(236 231 220 / 0.500) calc(var(--lead) * 0.500), rgb(236 231 220 / 0.683) calc(var(--lead) * 0.600), rgb(236 231 220 / 0.837) calc(var(--lead) * 0.700), rgb(236 231 220 / 0.942) calc(var(--lead) * 0.800), rgb(236 231 220 / 0.991) calc(var(--lead) * 0.900), rgb(236 231 220 / 1.000) calc(var(--lead) * 1.000), #ece7dc calc(var(--lead)), #ece7dc 100%),
+    linear-gradient(to right, rgb(79 130 87) 4%, rgb(92 140 87) 12%, rgb(129 167 93) 21%, rgb(109 160 97) 29%, rgb(150 189 103) 38%, rgb(142 186 104) 46%, rgb(156 197 105) 54%, rgb(175 211 108) 62%, rgb(168 207 108) 71%, rgb(140 182 100) 79%, rgb(116 164 92) 88%, rgb(91 141 88) 96%);
+  background-repeat: no-repeat;
+  background-size: 100% var(--lead), 100% var(--lead);
+  background-color: #ece7dc;
+  color: #181816;
 }
 
 .letterbox {
@@ -531,28 +524,12 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 92svh;
-  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  margin: 0;
   overflow: hidden;
   background: #04050a;
   color: #f2efe7;
 }
 
-/* Fade the loop in from the cream above and out into the dark list below. */
-.letterbox::before,
-.letterbox::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: clamp(8rem, 16vw, 15rem);
-  background: linear-gradient(to bottom, rgb(246 242 232 / 1.000) 0%, rgb(246 242 232 / 0.991) 10%, rgb(246 242 232 / 0.942) 20%, rgb(246 242 232 / 0.837) 30%, rgb(246 242 232 / 0.683) 40%, rgb(246 242 232 / 0.500) 50%, rgb(246 242 232 / 0.317) 60%, rgb(246 242 232 / 0.163) 70%, rgb(246 242 232 / 0.058) 80%, rgb(246 242 232 / 0.009) 90%, rgb(246 242 232 / 0.000) 100%);
-  pointer-events: none;
-}
-.letterbox::after {
-  inset: auto 0 0;
-  height: clamp(7rem, 12vw, 11rem);
-  background: linear-gradient(to top, rgb(7 8 11 / 1.000) 0%, rgb(7 8 11 / 0.991) 10%, rgb(7 8 11 / 0.942) 20%, rgb(7 8 11 / 0.837) 30%, rgb(7 8 11 / 0.683) 40%, rgb(7 8 11 / 0.500) 50%, rgb(7 8 11 / 0.317) 60%, rgb(7 8 11 / 0.163) 70%, rgb(7 8 11 / 0.058) 80%, rgb(7 8 11 / 0.009) 90%, rgb(7 8 11 / 0.000) 100%);
-}
 .letterboxCaption { z-index: 2; }
 
 .letterboxImage {
@@ -567,7 +544,7 @@
   position: absolute;
   inset: auto 0 0 0;
   padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 6vw, 6rem) clamp(1.5rem, 4vw, 3rem);
-  background: linear-gradient(to top, rgb(4 5 10 / 0.68) 0%, rgb(4 5 10 / 0.34) 45%, transparent);
+  background: linear-gradient(to top, rgb(14 36 14 / 0.5) 0%, rgb(14 36 14 / 0.22) 45%, transparent);
   text-shadow: 0 1px 14px rgb(4 5 10 / 0.55);
 }
 
@@ -594,7 +571,7 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid rgb(242 239 231 / 0.18);
+  border-top: 1px solid rgb(24 24 22 / 0.18);
 }
 
 .screenList ul {
