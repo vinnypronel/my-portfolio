@@ -551,8 +551,8 @@
 .letterbox {
   position: relative;
   width: 100%;
-  aspect-ratio: 2.39 / 1;
-  max-height: 72svh;
+  aspect-ratio: 16 / 9;
+  max-height: 92svh;
   margin: clamp(2.5rem, 5vw, 4rem) 0 0;
   overflow: hidden;
   background: #04050a;
@@ -562,15 +562,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 78%;
-  opacity: 0.92;
+  object-position: center 70%;
+  opacity: 1;
 }
 
 .letterboxCaption {
   position: absolute;
   inset: auto 0 0 0;
   padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 6vw, 6rem) clamp(1.5rem, 4vw, 3rem);
-  background: linear-gradient(to top, rgb(4 5 10 / 0.92) 12%, rgb(4 5 10 / 0.55) 55%, transparent);
+  background: linear-gradient(to top, rgb(4 5 10 / 0.68) 0%, rgb(4 5 10 / 0.34) 45%, transparent);
+  text-shadow: 0 1px 14px rgb(4 5 10 / 0.55);
 }
 
 .letterboxCaption h2 {
@@ -588,7 +589,7 @@
   opacity: 0.78;
 }
 
-.letterboxCaption .overline { color: #e8b27a; }
+.letterboxCaption .overline { color: #f6e3c8; }
 
 .screenLists {
   display: grid;
@@ -634,7 +635,7 @@
   .cardStage { gap: 0.5rem; }.cardSlot:nth-child(1), .cardSlot:nth-child(2), .cardSlot:nth-child(3) { transform: none; }
   .designGrid { grid-template-columns: 1fr; }
   .screenLists { grid-template-columns: 1fr; gap: 2rem; }
-  .letterbox { aspect-ratio: 16 / 10; }
+  .letterbox { aspect-ratio: 4 / 3; }
   .principleGrid { grid-template-columns: 1fr; }
 }
 

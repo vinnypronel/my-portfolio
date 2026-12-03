@@ -429,7 +429,7 @@ export default function HobbiesPage() {
           </Reveal>
         </div>
         <Reveal>
-          {/* True letterbox: the loop is pinned to a 2.39:1 window with the
+          {/* Wide frame: the loop is pinned to a 2.39:1 window with the
               black bars of the section showing above and below it. */}
           <figure className={styles.letterbox}>
             <AmbientVideo
