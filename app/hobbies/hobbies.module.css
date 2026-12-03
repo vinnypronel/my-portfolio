@@ -552,6 +552,7 @@
 
 .letterbox {
   position: relative;
+  width: 100%;
   aspect-ratio: 2.39 / 1;
   max-height: 72svh;
   margin: clamp(2.5rem, 5vw, 4rem) 0 0;
