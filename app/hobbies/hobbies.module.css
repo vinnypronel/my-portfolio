@@ -106,12 +106,11 @@
 }
 
 .leadYankees {
-  padding: 0.08em 0.38em;
-  border: 1px solid rgb(19 36 72 / 0.22);
-  border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #fffdf8 0 6px, rgb(19 36 72 / 0.09) 6px 7px);
   font-weight: 650;
   color: #132448;
+  text-decoration: underline;
+  text-decoration-color: rgb(19 36 72 / 0.4);
+  text-underline-offset: 0.2em;
 }
 
 .leadHolo {
@@ -192,8 +191,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem 0 0.35rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.55);
-  color: #f6f2e8;
+  border-bottom: 1px solid rgb(16 27 52 / 0.5);
+  color: #101b34;
   font: 650 0.66rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
