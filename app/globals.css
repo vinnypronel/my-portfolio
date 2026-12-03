@@ -644,9 +644,21 @@ main:has([data-work-experience]) {
 .stack-card-last {
   position: relative;
 }
+/* Hold: <main> runs a little past its last card, and the footer is pulled up
+   into that run. The last card therefore stays pinned while the footer rises
+   over it, instead of the footer simply scrolling in below. */
+.stack-root {
+  --stack-hold: 60svh;
+}
+/* A spacer, not padding: sticky only travels within the parent's content box. */
+.stack-root::after {
+  content: "";
+  display: block;
+  height: var(--stack-hold);
+}
 /* The stacked footer slides over the pinned sections instead of leaving a gap. */
 .stack-root + [data-site-footer].stack-card {
-  margin-top: 0;
+  margin-top: calc(-1 * var(--stack-hold, 0px));
   border-top-color: transparent;
 }
 

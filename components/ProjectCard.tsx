@@ -14,7 +14,6 @@ export function ProjectCard({ project }: { project: Project }) {
     <Link href={`/projects/${project.slug}`} className="group flex h-full flex-col">
       <div
         className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800 transition-colors duration-500 group-hover:border-line-strong"
-        style={project.imageAspect ? { aspectRatio: project.imageAspect } : undefined}
       >
         <div className={`absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${project.imageAspect ? "" : "motion-safe:group-hover:scale-[1.04]"}`}>
           <ProjectVisual
@@ -28,21 +27,19 @@ export function ProjectCard({ project }: { project: Project }) {
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 pt-5">
-        <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-1 flex-col pt-5">
+        <div className="flex h-6 items-center gap-4">
           <CategoryTag category={project.category} />
           {project.status && <StatusBadge status={project.status} />}
-          {project.timeframe && (
-            <span className="ml-auto font-mono text-[11px] tracking-[0.12em] text-fg-faint">
-              {project.timeframe}
-            </span>
-          )}
         </div>
-        <h3 className="text-2xl font-semibold tracking-tight text-fg transition-colors duration-300 group-hover:text-accent">
+        <p className="mt-2 h-4 truncate font-mono text-[11px] tracking-[0.12em] text-fg-faint">
+          {project.timeframe}
+        </p>
+        <h3 className="mt-3 line-clamp-2 min-h-[2lh] text-2xl font-semibold tracking-tight text-fg transition-colors duration-300 group-hover:text-accent">
           {project.title}
         </h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-fg-soft">{project.oneLiner}</p>
-        <div className="mt-auto pt-3">
+        <p className="mt-3 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-fg-soft">{project.oneLiner}</p>
+        <div className="mt-auto pt-5">
           <TechStackLogos stack={project.stack} />
         </div>
       </div>
