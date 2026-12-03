@@ -32,8 +32,8 @@ export const categoryMeta: Record<Category, CategoryMeta> = {
   },
   leadership: {
     key: "leadership",
-    label: "Hackathons & Leadership",
-    shortLabel: "Leadership",
+    label: "Extras",
+    shortLabel: "Extras",
     href: "/projects?cat=leadership",
     blurb:
       "Competition builds, e-board leadership, mentorship, and teaching: the work that happens alongside the work.",

@@ -9,7 +9,7 @@ export function CategoryTag({
   full = false,
 }: {
   category: Category;
-  /** use the full label ("Hackathons & Leadership") instead of the short one */
+  /** use the full label ("Extras") instead of the short one */
   full?: boolean;
 }) {
   const meta = categoryMeta[category];
