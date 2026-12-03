@@ -11,12 +11,12 @@ import styles from "./hobbies.module.css";
 export const metadata: Metadata = {
   title: "Hobbies & Interests",
   description:
-    "Baseball, collecting Pokémon and sports cards, music on repeat, and visual design.",
+    "Baseball, collecting Pokémon and sports cards, and music on repeat.",
   alternates: { canonical: "/hobbies" },
   openGraph: {
     title: "Hobbies & Interests · Vincent Pronel",
     description:
-      "Yankees baseball, Pokémon and sports cards, music on repeat, and visual design.",
+      "Yankees baseball, Pokémon and sports cards, and music on repeat.",
     images: ["/opengraph-image"],
   },
 };
@@ -124,27 +124,6 @@ const screenPicks = [
   { label: "Film", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
 ];
 
-const designPieces = [
-  {
-    name: "Deaf Shark Coffee",
-    detail: "Warm palette, editorial type & motion",
-    image: "/projects/deaf-shark-coffee-hero.png",
-    href: "/projects/deaf-shark-coffee",
-  },
-  {
-    name: "Day’s Ice Cream",
-    detail: "Nostalgic color & playful layout",
-    image: "/projects/days-ice-cream-hero.png",
-    href: "/projects/days-ice-cream",
-  },
-  {
-    name: "AIO Training",
-    detail: "High-contrast athletic hierarchy",
-    image: "/projects/aio-training-hero.png",
-    href: "/projects/aio-training",
-  },
-];
-
 const principles = [
   ["The collector", "Notices condition, scarcity, provenance, and the detail everyone else skipped."],
   ["The fan", "Understands that loyalty is emotional, and that the best experiences make people feel part of something."],
@@ -198,8 +177,7 @@ export default function HobbiesPage() {
             <p className={styles.heroLead}>
               <span className={styles.leadYankees}>Yankees baseball</span>,{" "}
               <span className={styles.leadHolo}>Pokémon &amp; sports cards</span>,{" "}
-              <span className={styles.leadSerif}>records on repeat</span>,{" "}
-              <span className={styles.leadCraft}>visual design</span>, and{" "}
+              <span className={styles.leadSerif}>records on repeat</span>, and{" "}
               <span className={styles.leadCinema}>stories worth staying up for</span>.
             </p>
             <nav aria-label="Hobbies sections">
@@ -232,16 +210,6 @@ export default function HobbiesPage() {
                       <path d="M4.6 5.4a4.3 4.3 0 0 1 2.6-1.5" />
                     </svg>
                     Music
-                  </a>
-                </li>
-                <li>
-                  <a href="#design">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M2.5 13.5 5 6.8 11.6 2.4l2 2L9.2 11z" />
-                      <path d="m8.8 4.3 2.9 2.9M2.5 13.5 6.3 9.7" />
-                      <circle cx="6.7" cy="9.3" r="0.9" fill="currentColor" stroke="none" />
-                    </svg>
-                    Design
                   </a>
                 </li>
                 <li>
@@ -387,49 +355,14 @@ export default function HobbiesPage() {
         </div>
       </section>
 
-      <section id="design" className={styles.design} aria-labelledby="design-title">
-        <div className="container-site">
-          <Reveal>
-            <div className={styles.sectionLabel}><span>04</span><span>Design</span><span>Visual craft</span></div>
-          </Reveal>
-          <div className={styles.designIntro}>
-            <Reveal>
-              <h2 id="design-title">Designing how things feel.</h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              {/* Each craft word is set in the thing it names: the serif for
-                  typography, a gradient for color, tracking for spacing, and
-                  a slow drift for motion. */}
-              <p className={styles.designLede}>
-                Even away from <span className={styles.wordCode}>code</span>, I pay attention to{" "}
-                <span className={styles.wordType}>typography</span>,{" "}
-                <span className={styles.wordColor}>color</span>,{" "}
-                <span className={styles.wordSpacing}>spacing</span>, and{" "}
-                <span className={styles.wordMotion}>motion</span>.
-              </p>
-            </Reveal>
-          </div>
-          <div className={styles.designGrid}>
-            {designPieces.map((piece, index) => (
-              <Reveal key={piece.name} delay={index * 0.07}>
-                <Link href={piece.href} className={styles.designCard}>
-                  <div className={styles.designImage}><Image src={piece.image} alt="" fill sizes="(min-width: 900px) 33vw, 100vw" /></div>
-                  <div><strong>{piece.name}</strong><span>{piece.detail}</span></div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="entertainment" className={styles.entertainment} aria-labelledby="entertainment-title">
         <div className="container-site">
           <Reveal>
-            <div className={styles.sectionLabel}><span>05</span><span>Entertainment</span><span>Screen time</span></div>
+            <div className={styles.sectionLabel}><span>04</span><span>Entertainment</span><span>Screen time</span></div>
           </Reveal>
         </div>
         <Reveal>
-          {/* Wide frame: the loop fades in from the cream design section above
+          {/* Wide frame: the loop fades in from the cream above
               and out into the dark picks list below. */}
           <figure className={styles.letterbox}>
             <AmbientVideo
