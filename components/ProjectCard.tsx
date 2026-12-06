@@ -6,8 +6,9 @@ import { ProjectVisual } from "./ProjectVisual";
 import { TechStackLogos } from "./TechStackLogos";
 
 /**
- * Work-index card: visual in a dark frame, then title, one-liner, and a mono
- * stack line. Hover scales the visual and sweeps an accent hairline.
+ * Work-index card: visual in a dark frame, then a title with the stack marks
+ * boxed beside it, and the one-liner below. Hover scales the visual and sweeps
+ * an accent hairline.
  */
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -35,13 +36,15 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="mt-2 h-4 truncate font-mono text-[11px] tracking-[0.12em] text-fg-faint">
           {project.timeframe}
         </p>
-        <h3 className="mt-3 line-clamp-2 min-h-[2lh] text-2xl font-semibold tracking-tight text-fg transition-colors duration-300 group-hover:text-accent">
-          {project.title}
-        </h3>
-        <p className="mt-3 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-fg-soft">{project.oneLiner}</p>
-        <div className="mt-auto pt-5">
-          <TechStackLogos stack={project.stack} />
+        <div className="mt-3 flex min-h-[2lh] items-start justify-between gap-4">
+          <h3 className="line-clamp-2 text-2xl font-semibold tracking-tight text-fg transition-colors duration-300 group-hover:text-accent">
+            {project.title}
+          </h3>
+          <div className="mr-9 shrink-0 -mt-8">
+            <TechStackLogos stack={project.stack} variant="box" />
+          </div>
         </div>
+        <p className="mt-3 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-fg-soft">{project.oneLiner}</p>
       </div>
     </Link>
   );

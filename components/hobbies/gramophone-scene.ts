@@ -358,7 +358,7 @@ export async function createGramophone(
     shine.intensity = shineLevel * 85;
     for (const entry of hornMaterials) entry.material.roughness = entry.roughness * (1 - 0.35 * shineLevel);
     if (catActionTime < 1.4) {
-      catActionTime += dt;
+      catActionTime += dt * 1.3;
       // Reach first, guide the arm, then withdraw the paw.
       catReach = smooth(catActionTime / 0.28) * (1 - smooth((catActionTime - 1.02) / 0.35));
       armPosition = catArmStart + (armTarget - catArmStart) * smooth((catActionTime - 0.28) / 0.65);

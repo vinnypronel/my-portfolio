@@ -1,9 +1,9 @@
 "use client";
 
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { GramophoneView } from "./GramophoneView";
 import type { GramophoneHandle } from "./GramophoneView";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
@@ -258,7 +258,7 @@ function WidgetInner({
   );
 }
 
-export function RecordPlayer({ tracks }: { tracks: Track[] }) {
+export function RecordPlayer({ tracks, room }: { tracks: Track[]; room: HTMLElement | null }) {
   const standSlots = standLayouts[3];
   const [vinylSurface, setVinylSurface] = useState<string>();
   useEffect(() => { setVinylSurface(vinylTextureUrl()); }, []);
@@ -685,45 +685,56 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const displayIndex = activeIndex ?? hoveredAlbum ?? focusedAlbum;
   const displayAlbum = displayIndex === null ? null : tracks[displayIndex];
 
-  return (
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const widget = widgetRef.current;
+    if (!widget) return;
+    let pinned: boolean | undefined;
+    let bounce: Animation | undefined;
+    const position = () => {
+      const anchor = anchorRef.current?.getBoundingClientRect();
+      const curtain = room && document.getElementById("entertainment")?.getBoundingClientRect();
+      const dock = !anchor || !anchor.width || anchor.bottom > innerHeight + 2 ||
+        anchor.top < 68 || (curtain && curtain.top <= innerHeight + 1) ||
+        (room && room.getBoundingClientRect().bottom < innerHeight - 2);
+      if (!dock && anchor) {
+        bounce?.cancel();
+        widget.style.right = document.documentElement.clientWidth - anchor.right + "px";
+        widget.style.bottom = innerHeight - anchor.bottom + "px";
+        widget.style.width = anchor.width + "px";
+      } else if (!pinned) {
+        const from = widget.getBoundingClientRect();
+        widget.style.right = widget.style.bottom = widget.style.width = "";
+        if (pinned === false && !reduce) {
+          const to = widget.getBoundingClientRect();
+          bounce = widget.animate([
+            { transform: `translate(${from.right-to.right}px, ${from.bottom-to.bottom}px)`, easing: "ease-in" },
+            { transform: "translateX(12px)", offset: .65, easing: "ease-out" },
+            { transform: "translateX(-5px)", offset: .85, easing: "ease-in-out" },
+            { transform: "none" },
+          ], { duration: 460 });
+        }
+      }
+      pinned = Boolean(dock);
+    };
+    position();
+    window.addEventListener("scroll", position, { passive: true });
+    window.addEventListener("resize", position);
+    return () => {
+      bounce?.cancel();
+      window.removeEventListener("scroll", position);
+      window.removeEventListener("resize", position);
+    };
+  }, [room, track, reduce]);
+
+  const scene = (
     <div className={styles.layout}>
       <div className={styles.roomBackdrop} aria-hidden="true" />
       <div className={styles.catTree} aria-hidden="true">
         <div className={styles.catPlatform} data-level="0" />
         <div className={styles.catPlatform} data-level="1" />
       </div>
-      <audio
-        ref={audioRef}
-        preload="none"
-        onPlaying={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => {
-          setPlaying(false);
-          setCanSeek(false);
-          setPlaybackError(true);
-        }}
-        onDurationChange={(event) => {
-          const { duration: d } = event.currentTarget;
-          const valid = Number.isFinite(d) && d > 0;
-          setCanSeek(valid);
-          if (valid) setDuration(d);
-        }}
-        onTimeUpdate={(event) => {
-          const { duration: d, currentTime: t } = event.currentTarget;
-          setCurrentTime(t);
-          if (Number.isFinite(d) && d > 0) {
-            setDuration(d);
-            setProgress(Math.min(1, t / d));
-          }
-        }}
-        onEnded={() => {
-          setPlaying(false);
-          setProgress(0);
-          setCurrentTime(0);
-          setArm("rest");
-        }}
-      />
-
       <div className={styles.deckColumn}>
         <div ref={deckRef} className={styles.deck} data-playing={playing && arm === "cued" ? "" : undefined}>
           <div className={styles.gramophoneStage}>
@@ -843,18 +854,61 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
               </linearGradient>
             </defs>
             <g transform={`translate(${24 - row * 4.19} ${20.6 + row * 18.39}) skewY(5)`}>
-              <path fill="#62452e" d="M0 0h61v1.35l-6 5H-6V5Z" />
-              <path fill={`url(#oak-${row})`} d="M0 0h61l-6 5H-6Z" />
-              <path fill="#936e50" d="M-6 5h61v1H-6Z" />
-              <path stroke="#e0bd99" strokeWidth=".22" d="M-6 5h61" />
-              <path data-rail={row} d="M-3 2.5h61" fill="none" />
+              <path fill="#62452e" d="M-11 0h72v1.35l-6 5H-17V5Z" />
+              <path fill={`url(#oak-${row})`} d="M-11 0h72l-6 5H-17Z" />
+              <path fill="#936e50" d="M-17 5h72v1H-17Z" />
+              <path stroke="#e0bd99" strokeWidth=".22" d="M-17 5h72" />
+              <path data-rail={row} d="M-14 2.5h72" fill="none" />
             </g>
           </svg>
         ))}
       </div>
       <div className={styles.albumCaption} aria-live="polite" aria-atomic="true">
         {displayAlbum && track ? (
-          <div className={styles.widgetFlight} role="region" aria-label="Now playing">
+          <div ref={anchorRef} className={styles.widgetFlight} aria-hidden />
+        ) : (
+          <><strong>Pick a record</strong><span>Select an album to play it on the gramophone.</span></>
+        )}
+      </div>
+      </div>
+
+    </div>
+  );
+  return <>
+      <audio
+        ref={audioRef}
+        preload="none"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => {
+          setPlaying(false);
+          setCanSeek(false);
+          setPlaybackError(true);
+        }}
+        onDurationChange={(event) => {
+          const { duration: d } = event.currentTarget;
+          const valid = Number.isFinite(d) && d > 0;
+          setCanSeek(valid);
+          if (valid) setDuration(d);
+        }}
+        onTimeUpdate={(event) => {
+          const { duration: d, currentTime: t } = event.currentTarget;
+          setCurrentTime(t);
+          if (Number.isFinite(d) && d > 0) {
+            setDuration(d);
+            setProgress(Math.min(1, t / d));
+          }
+        }}
+        onEnded={() => {
+          setPlaying(false);
+          setProgress(0);
+          setCurrentTime(0);
+          setArm("rest");
+        }}
+      />
+
+      {room && createPortal(scene, room)}
+      {track && (<div ref={widgetRef} className={styles.floatingPlayer} role="region" aria-label="Now playing">
             <WidgetInner
               track={track}
               playing={playing}
@@ -870,13 +924,6 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
               onSeek={seek}
               onClose={stop}
             />
-          </div>
-        ) : (
-          <><strong>Pick a record</strong><span>Select an album to play it on the gramophone.</span></>
-        )}
-      </div>
-      </div>
-
-    </div>
-  );
+          </div>)}
+  </>;
 }

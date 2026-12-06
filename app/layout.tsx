@@ -1,3 +1,4 @@
+import { MusicProvider } from "@/components/hobbies/MusicProvider";
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -69,12 +70,14 @@ export default function RootLayout({
           <SmoothScroll />
           <Cursor />
           <Nav />
+          <MusicProvider>
           <main
             id="main"
             className="relative z-[1]"
           >
             {children}
           </main>
+          </MusicProvider>
           <Footer />
           <Scrollbar />
           <StackSections />

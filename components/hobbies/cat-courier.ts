@@ -39,14 +39,14 @@ function rackPosition(sleeve: HTMLElement) {
   if (!slot || !rail?.width || !vinyl) return null;
   const projection = new DOMMatrix(getComputedStyle(slot).transform);
   const slope = rail.height / rail.width;
-  const side = index % 3 === 0 ? -1 : 1;
+  const side = 1;
   const radius = vinyl.offsetWidth / 2;
   const rackSize = radius * 2.48;
   const openingX = bounds.left + bounds.width / 2 - projection.c * sleeve.offsetHeight / 2;
   const openingY = bounds.top + projection.b * sleeve.offsetWidth / 2;
   const railAt = (x: number) => ({ x, y: rail.top + (x - rail.left) * slope });
   const shelf = railAt(openingX - side * (rackSize * .82 + radius * .74));
-  const approach = railAt(Math.max(rail.left + rackSize * .48, shelf.x - rackSize * .67));
+  const approach = index % 3 === 0 ? shelf : railAt(Math.max(rail.left + rackSize * .48, shelf.x - rackSize * .67));
   const rackFacing = (direction: number) => new Quaternion()
     .setFromAxisAngle(new Vector3(0, 0, 1), -Math.atan(slope))
     .multiply(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), .22))
@@ -128,11 +128,14 @@ export async function retrieveRecord(
     }
     renderer.render(scene, camera);
   };
+  // Chain poses on the same frame clock, avoiding an idle frame at each joint.
+  let lastPoseTime = 0;
   const animate = (duration: number, update: (t: number) => void) => new Promise<boolean>((resolve) => {
-    let start = 0;
+    let start = lastPoseTime;
     const tick = (time: number) => {
       if (!current() || document.hidden) { resolve(false); return; }
       start ||= time;
+      lastPoseTime = time;
       const t = Math.min(1, (time - start) / duration);
       update(t);
       draw();
@@ -152,7 +155,7 @@ export async function retrieveRecord(
     const startRotation = cat.quaternion.clone();
     const facing = source.rotation.clone().multiply(new Quaternion().setFromAxisAngle(
       new Vector3(0, 1, 0), dx >= 0 ? .78 : -1.83));
-    const walked = await animate(seated ? 340 : 235, (t) => {
+    const walked = await animate(seated ? 200 : 115, (t) => {
       const step = smooth(t);
       const posture = seated ? smooth(t / .38) : 1;
       const stride = Math.min(1, Math.abs(run) / (size * .5)) * Math.sin(Math.PI * t) * posture;
@@ -166,7 +169,7 @@ export async function retrieveRecord(
     const endSize = to === approach ? rackSize / catModel.scale.x : source.scale;
     const clearance = (from.y + to.y) / 2 - 68 - 1.22 * catModel.scale.x * Math.max(startSize, endSize);
     const height = Math.min(110, 46 + Math.abs(dx) * .18, Math.max(16, clearance));
-    const ok = await animate(450, (t) => {
+    const ok = await animate(310, (t) => {
       const flight = Math.min(1, Math.max(0, (t - .1) / .69));
       const jump = 4 * flight * (1 - flight);
       const crouch = 1 - smooth(t / .1)
@@ -180,7 +183,7 @@ export async function retrieveRecord(
     position = to;
     if (ok && to.x === source.x && to.y === source.y) {
       seated = true;
-      return animate(245, t => {
+      return animate(160, t => {
         cat.quaternion.slerpQuaternions(facing, source.rotation, smooth(t));
         setTabbyStandingBlend(catModel, 1 - smooth(t));
       });
@@ -233,7 +236,7 @@ export async function retrieveRecord(
         const dx = shelf.x - old.shelf.x;
         const walking = old.row === rack.row;
         const facing = rackFacing(Math.sign(dx) || side);
-        if (!await animate(walking ? 490 : 590, t => {
+        if (!await animate(walking ? 325 : 390, t => {
           const travel = smooth((t - .12) / .76);
           const arc = walking ? 0 : 4 * travel * (1 - travel);
           cat.position.set(old.shelf.x + dx * travel,
@@ -246,7 +249,7 @@ export async function retrieveRecord(
         })) return true;
       } else {
         for (const stop of [...route, approach]) if (!await hop(stop)) return true;
-        if (!await animate(350, t => {
+        if (approach !== shelf && !await animate(220, t => {
           const walk = smooth(t / (side < 0 ? .65 : 1));
           const foot = railAt(approach.x + (shelf.x - approach.x) * walk);
           cat.position.set(foot.x, -foot.y, 0);
@@ -298,14 +301,14 @@ export async function retrieveRecord(
       if (!returning) {
         // Settle hover lift before matching the exposed crescent.
         vinyl.style.transform = "none";
-        if (!await animate(295, t => poseGrip(smooth(t), 0))) return true;
+        if (!await animate(210, t => poseGrip(smooth(t), 0))) return true;
         pickup();
         pickedUp = true;
         scene.add(record);
         clip(true);
-        if (!await animate(480, t => poseGrip(1, smooth((t - .19) / .81)))) return true;
+        if (!await animate(380, t => poseGrip(1, smooth((t - .19) / .81)))) return true;
         clip(false);
-        if (!await animate(195, t => poseGrip(1 - smooth(t), 1))) return true;
+        if (!await animate(125, t => poseGrip(1 - smooth(t), 1))) return true;
         carried = true;
         for (const stop of [...route].reverse().concat([{ x: source.x, y: source.y }])) if (!await hop(stop)) return true;
 
@@ -315,7 +318,7 @@ export async function retrieveRecord(
         const fromRotation = record.quaternion.clone();
         const end = new Vector3(target.left + target.width / 2, -(target.top + target.height / 2), 40);
         const finalRotation = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -target.angle * Math.PI / 180);
-        if (!await animate(295, (t) => {
+        if (!await animate(210, (t) => {
           const e = smooth(t);
           record.position.lerpVectors(from, end, e);
           record.quaternion.copy(fromRotation).slerp(finalRotation, e);
@@ -325,20 +328,20 @@ export async function retrieveRecord(
         land();
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
       } else {
-        if (!await animate(240, t => poseGrip(smooth(t), 1))) return true;
+        if (!await animate(155, t => poseGrip(smooth(t), 1))) return true;
         clip(true);
-        if (!await animate(370, t => poseGrip(1, 1 - smooth(t)))) return true;
+        if (!await animate(285, t => poseGrip(1, 1 - smooth(t)))) return true;
         scene.remove(record);
         clip(false);
         if (rack === old) {
           vinyl.style.removeProperty("opacity");
           (label.material as MeshBasicMaterial).map = labelTexture;
-          if (!await animate(185, t => poseGrip(1 - smooth(t), 0))) return true;
+          if (!await animate(120, t => poseGrip(1 - smooth(t), 0))) return true;
           continue;
         }
         delivered = true;
         land();
-        if (!await animate(240, t => poseGrip(1 - smooth(t), 0))) return true;
+        if (!await animate(155, t => poseGrip(1 - smooth(t), 0))) return true;
         for (const stop of [...route].reverse().concat([{ x: source.x, y: source.y }])) if (!await hop(stop)) return true;
       }
     }

@@ -7,8 +7,9 @@ import styles from "./scroll-word-carousel.module.css";
 const lines = [
   { text: <>Baseball is easily my <em>favorite sport.</em></>, className: styles.rowBlue },
   { text: <>The <span className={styles.logoWord}><img src="/hobbies/yankees-ny-mark.svg" alt="" aria-hidden="true" />Yankees</span> have always been my favorite team.</>, className: styles.rowWarm },
-  { text: <>The best moments happen <strong>between innings.</strong></>, className: styles.rowGreen },
   { text: <>With the <span className={styles.logoWord}><img src="/hobbies/giants-ny.png" alt="" aria-hidden="true" />Giants</span> taking over in the fall.</>, className: styles.rowBlue },
+  { text: <>The details matter more than <strong>the highlight.</strong></>, className: styles.rowGreen },
+  { text: <>Still learning, <em>still showing up.</em></>, className: styles.rowWarm },
 ];
 
 function ScrollLine({ line, index, progress }: { line: typeof lines[number]; index: number; progress: MotionValue<number> }) {

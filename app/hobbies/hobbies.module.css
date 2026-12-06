@@ -27,6 +27,17 @@
   color: #101b34;
 }
 
+/* Driven by HeroNightSky from the clip's own time: the page above the route
+   falls to night with it instead of staying bright. */
+.heroNight {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(to bottom, #0f1437 0%, #1a2150 62%, #243063 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .heroScene {
   position: absolute;
   right: 0;
@@ -34,8 +45,11 @@
   left: 0;
   z-index: -1;
   width: 100%;
-  /* Match the 1280 x 480 route. Only narrow screens crop horizontally. */
+  /* Match the 1920 x 580 route. Only narrow screens crop horizontally. */
   height: var(--scene-height);
+  /* The clip darkens to night mid-loop, so it needs a long ramp into the
+     hero's own background: a short one shows that shift as a hard line. */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26%);
 }
 
 .heroVideo {

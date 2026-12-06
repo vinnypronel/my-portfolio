@@ -65,11 +65,19 @@ function Icon({ src, label }: { src?: string; label: string }) {
 }
 
 /** Logo-first technology list with desktop tooltips and touch-friendly labels. */
-export function TechStackLogos({ stack, limit = 4 }: { stack: string[]; limit?: number }) {
+export function TechStackLogos({
+  stack,
+  limit = 4,
+  /** "box" packs the marks into a 2x2 block, for sitting beside a title */
+  variant = "row",
+}: { stack: string[]; limit?: number; variant?: "row" | "box" }) {
   const technologies = stack.slice(0, limit);
 
   return (
-    <ul className={styles.list} aria-label={`Technology stack: ${technologies.join(", ")}`}>
+    <ul
+      className={`${styles.list} ${variant === "box" ? styles.box : ""}`}
+      aria-label={`Technology stack: ${technologies.join(", ")}`}
+    >
       {technologies.map((technology) => {
         const src = localIcons[technology];
 

@@ -90,3 +90,15 @@
 @media (prefers-reduced-motion: reduce) {
   .icon, .tooltip { transition: none; }
 }
+
+/* Beside a card title: a compact 2x2 block, captions off so it stays square. */
+.box {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 0.55rem 0.7rem;
+}
+
+.box .mobileLabel { display: none; }
+.box .icon { width: 1.75rem; height: 1.75rem; }
+.box .icon img { width: 1.4rem; height: 1.4rem; }

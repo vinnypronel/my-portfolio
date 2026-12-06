@@ -362,9 +362,9 @@ export default function AboutPage() {
       <section aria-labelledby="roles-title" className="mt-24">
         <div className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
           <h2 id="roles-title" className="display-md font-semibold text-fg">Five roles in 2026.</h2>
-          <a href="/timeline" className="inline-flex items-center gap-6 border border-current px-5 py-3 font-mono text-sm font-semibold hover:text-accent">
+          <Link href="/timeline" className="inline-flex items-center gap-6 border border-current px-5 py-3 font-mono text-sm font-semibold hover:text-accent">
             View full timeline <span aria-hidden="true">&rarr;</span>
-          </a>
+          </Link>
         </div>
         <ul className="mt-8 divide-y divide-line border-y border-line">
           {roles.map((role, i) => (
