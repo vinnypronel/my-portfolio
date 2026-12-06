@@ -4,18 +4,24 @@
   --stadium: #e9e3d4;
   --electric: #ff5f45;
   --ice: #dff7f2;
+  /* Sampled from the bottom edge of both the route video and its poster. */
+  --route-grass: rgb(106 165 97);
   overflow: clip;
   background: #f6f2e8;
   color: #181816;
 }
+
+.collecting, .music, .entertainment { scroll-margin-top: 68px; }
 
 .hero {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
+  --scene-height: max(300px, 37.5vw);
   min-height: 100svh;
-  padding: clamp(8.5rem, 16svh, 12.5rem) 0 clamp(16rem, 23vw, 22rem);
+  justify-content: center;
+  padding: clamp(6rem, 13svh, 10rem) 0 calc(var(--scene-height) * .86);
   overflow: hidden;
   background: #c5e5ff;
   color: #101b34;
@@ -28,10 +34,8 @@
   left: 0;
   z-index: -1;
   width: 100%;
-  /* Top 50% of the 1280×480 clip is open #c5e5ff sky; anchoring to bottom:0
-     keeps the mountains, trees, Brendan, and Mudkip flush at the bottom of 100svh. */
-  height: clamp(240px, 37.5vw, 580px);
-  mask-image: linear-gradient(to bottom, transparent, #000 6%);
+  /* Match the 1280 x 480 route. Only narrow screens crop horizontally. */
+  height: var(--scene-height);
 }
 
 .heroVideo {
@@ -75,12 +79,8 @@
   display: inline-flex;
   align-items: baseline;
   padding: 0.05em 0.24em 0.09em;
-  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 0.18em;
   background: #141923;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 0.14em 0.4em rgb(16 27 52 / 0.22);
   font: 500 0.8em/1 var(--font-mono);
   letter-spacing: -0.03em;
   color: #7ee787;
@@ -108,9 +108,6 @@
 .leadYankees {
   font-weight: 650;
   color: #132448;
-  text-decoration: underline;
-  text-decoration-color: rgb(19 36 72 / 0.4);
-  text-underline-offset: 0.2em;
 }
 
 .leadHolo {
@@ -203,24 +200,39 @@
   .heroIndex a, .scrollCue { transition: none; }
 }
 
-.sectionLabel {
-  display: grid;
-  grid-template-columns: 4rem 1fr auto;
-  gap: 1rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid currentColor;
-  font: 650 0.7rem/1.3 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .baseball {
   position: relative;
   isolation: isolate;
-  padding: clamp(5rem, 10vw, 10rem) 0;
-  /* Green from the hero above bleeds through soft mint and pale sky into the
-     deeper blue of the collecting section below. */
-  background: linear-gradient(to bottom, #69a460 0, #86b974 4%, #aed49b 12%, #cfe6cf 34%, #cde6e6 56%, #bfe0f7 78%, #a2cef6 92%, #85c2f6 100%);
+  padding: clamp(1.5rem, 3vw, 3rem) 0 clamp(2.5rem, 4vw, 4rem);
+  /* Starts on the exact green the route clip renders at, holds it through the
+     label and the headline, then ramps into the collecting section's sky. */
+  background: linear-gradient(
+    to bottom,
+    var(--route-grass) 0,
+    var(--route-grass) 12%,
+    rgb(128 174 112) 26%,
+    rgb(158 185 128) 42%,
+    rgb(196 215 186) 58%,
+    rgb(198 223 229) 72%,
+    rgb(176 213 246) 88%,
+    #85c2f6 100%
+  );
+}
+
+/* No rounded lip or shadow here: this card continues the hero's field rather
+   than sliding over it as a separate surface. */
+.baseball:global(.stack-card) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: none;
+}
+
+/* Same for collecting: its sky picks up exactly where the baseball gradient
+   ends, so a lip and a shadow would be the only thing drawing the join. */
+.collecting:global(.stack-card) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: none;
 }
 
 .baseballIntro {
@@ -228,7 +240,7 @@
   grid-template-columns: minmax(0, 0.82fr) minmax(20rem, 1.18fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: end;
-  margin-top: clamp(2.75rem, 5.5vw, 5rem);
+  margin-top: clamp(1rem, 2.5vw, 2rem);
 }
 
 .baseballCrestRow {
@@ -243,19 +255,14 @@
   height: 3.1rem;
   flex: none;
   object-fit: contain;
-  filter: drop-shadow(0 3px 8px rgb(19 36 72 / 0.14));
 }
 
 .pinstripeTag {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid rgb(19 36 72 / 0.24);
-  border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #faf7ef 0 7px, rgb(19 36 72 / 0.1) 7px 8px);
   color: #132448;
-  font: 650 0.68rem/1.1 var(--font-mono);
-  letter-spacing: 0.14em;
+  font: 650 0.72rem/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -311,10 +318,8 @@
 }
 
 .wordBronx {
-  border-bottom: 2px solid #c8102e;
-  padding-bottom: 0.03em;
-  font-weight: 600;
-  color: #132448;
+  font-weight: 620;
+  color: #9e1b32;
 }
 
 .wordGiants {
@@ -362,51 +367,73 @@
 .baseballHeading h2,
 .collectingCopy h2,
 .connection h2 { font: 600 clamp(2.2rem, 4.2vw, 3.8rem)/1.05 var(--font-sans); letter-spacing: -0.045em; }
-.musicHeader h2 { font: 600 clamp(1.85rem, 3.2vw, 2.75rem)/1.08 var(--font-sans); letter-spacing: -0.04em; }
 
-.collectingLede {
-  margin-top: 1.35rem;
-  max-width: 38ch;
-  font-size: clamp(1.12rem, 1.45vw, 1.32rem);
-  line-height: 1.6;
+.collectingBody {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  max-width: 45ch;
+  font-size: clamp(1.06rem, 1.32vw, 1.22rem);
+  line-height: 1.58;
   color: #122342;
+  text-wrap: pretty;
 }
 
 .wordLogo {
   display: inline-block;
   width: auto;
-  height: 1.7em;
-  margin: -0.35em 0.05em -0.3em;
+  height: 1.65em;
+  margin: -0.34em 0.05em -0.28em;
   vertical-align: middle;
 }
 
 .wordChrome {
   font-weight: 650;
   color: #0b1c38;
-  text-decoration: underline;
-  text-decoration-color: rgb(16 27 52 / 0.35);
-  text-underline-offset: 0.18em;
+}
+
+.wordJudge {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #132448;
 }
 
 .wordSealed {
+  padding: 0.05em 0.34em;
+  border-radius: 3px;
+  background: rgb(16 27 52 / 0.09);
   font-family: var(--font-mono);
-  font-size: 0.82em;
+  font-size: 0.8em;
+  font-weight: 560;
   letter-spacing: -0.01em;
   color: #101b34;
 }
 
-.wordHunt {
-  font-family: var(--font-mono);
-  font-size: 0.84em;
+.wordVinted {
   font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0d1f3d;
+  color: #095963;
+}
+
+.wordEbay {
+  background: linear-gradient(90deg, #b81d24 0%, #0047ab 36%, #9a5b00 68%, #266314 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 680;
+}
+
+.wordFacebook {
+  font-weight: 650;
+  color: #0a4499;
 }
 
 .musicLede {
-  max-width: 48ch;
-  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  margin: 0;
+  padding: .55rem 2%;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(.9rem, 1vw, 1.1rem);
   line-height: 1.6;
   color: rgb(246 242 232 / 0.86);
 }
@@ -422,11 +449,8 @@
   font-family: var(--font-mono);
   font-size: 0.8em;
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-color: rgb(246 242 232 / 0.5);
-  text-underline-offset: 0.3em;
 }
 
 .cinemaHold {
@@ -437,8 +461,6 @@
 }
 
 .cinemaEarn {
-  border-bottom: 1px solid rgb(242 239 231 / 0.55);
-  padding-bottom: 0.04em;
   font-weight: 600;
   color: #fff;
 }
@@ -454,38 +476,33 @@
 .collecting {
   position: relative;
   isolation: isolate;
-  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(11rem, 21vw, 18rem);
+  padding: clamp(1.5rem, 3vw, 3rem) 0 calc(clamp(13.5rem, 23.5vw, 20.5rem) - min(5vw, 5rem));
   overflow: hidden;
-  background: #85c2f6;
+  /* Runs from the blue the baseball section lands on into the pale sky the
+     clip starts on, so the video has nothing to cut against. */
+  background: linear-gradient(to bottom, #85c2f6 0%, #93c9f8 38%, #aed2fa 68%, #c6d6fc 100%);
   color: #101b34;
 }
 
 .pikachuScene {
   position: absolute;
   right: 0;
-  bottom: -2rem;
+  bottom: calc(-2rem - min(5vw, 5rem));
   left: 0;
   z-index: -1;
   width: 100%;
   height: clamp(240px, 44vw, 620px);
+  /* The clip fades in rather than starting on a hard crop line, which keeps
+     the join invisible even when the scene height changes. */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
 }
 
-.collectingLayout { display: grid; grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 6vw, 5.5rem); }
-.cardStage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.4rem); align-items: start; align-self: start; width: min(100%, 31rem); margin-left: auto; margin-top: -2.5rem; perspective: 1000px; }
+.collectingLayout { display: grid; grid-template-columns: minmax(20rem, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; margin-top: clamp(1rem, 2.5vw, 2rem); }
+.cardStage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.4rem); align-items: start; align-self: start; width: min(100%, 31rem); margin-left: auto; margin-top: 0.35rem; perspective: 1000px; }
 .cardSlot:nth-child(1) { transform: translateY(0.9rem) rotate(-5deg); }.cardSlot:nth-child(2) { transform: translateY(-0.8rem); }.cardSlot:nth-child(3) { transform: translateY(0.7rem) rotate(5deg); }
 
-.music {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 3vw, 3rem);
-  /* The field's grass at the top and the sky of the next section at the bottom
-     bleed into one colour wash: green, to teal, to blue. */
-  background: linear-gradient(to bottom, rgb(111 147 75) 0%, rgb(107 146 78) 7%, rgb(101 144 85) 13%, rgb(97 143 88) 20%, rgb(88 137 90) 27%, rgb(74 131 98) 33%, rgb(64 127 104) 40%, rgb(61 126 108) 47%, rgb(53 124 121) 53%, rgb(46 122 133) 60%, rgb(44 122 137) 67%, rgb(44 127 150) 73%, rgb(44 131 163) 80%, rgb(44 132 167) 87%, rgb(46 136 171) 93%, rgb(45 137 173) 100%);
-  color: #f6f2e8;
-}
-.sectionLabelDark { color: #f6f2e8; opacity: 0.8; }
-.musicHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; align-items: baseline; margin-top: clamp(2rem, 4vw, 3.25rem); }
-.musicHeader > div:last-child p { max-width: 44ch; font-size: 0.98rem; line-height: 1.55; color: rgb(246 242 232 / 0.86); }
+.music { position: relative; isolation: isolate; color: #f6f2e8; background: #384e49; }
+
 
 .connection { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #ece7dc; color: #181816; }
 /* Entertainment: a letterboxed still with the section's own black acting as
@@ -496,18 +513,25 @@
   color: #181816;
 }
 
-.screenIntro {
-  --lead: clamp(3rem, 6vw, 5.5rem);
-  padding: clamp(1.5rem, 2.5vw, 2.5rem) 0 var(--lead);
-  background:
-    linear-gradient(to bottom, rgb(45 137 173) 0, rgb(45 137 173) calc(100% - var(--lead)), rgb(45 137 173 / 0) 100%),
-    linear-gradient(to right, rgb(51 140 176) 2.1%, rgb(48 140 175) 6.2%, rgb(46 138 174) 10.4%, rgb(45 137 171) 14.6%, rgb(46 138 174) 18.8%, rgb(45 137 171) 22.9%, rgb(45 137 171) 27.1%, rgb(45 137 173) 31.2%, rgb(45 137 173) 35.4%, rgb(45 137 173) 39.6%, rgb(46 137 173) 43.8%, rgb(53 141 176) 47.9%, rgb(69 146 180) 52.1%, rgb(56 140 174) 56.2%, rgb(53 139 174) 60.4%, rgb(46 137 173) 64.6%, rgb(45 137 173) 68.8%, rgb(45 137 173) 72.9%, rgb(45 137 173) 77.1%, rgb(45 137 173) 81.2%, rgb(45 137 173) 85.4%, rgb(45 134 170) 89.6%, rgb(47 136 173) 93.8%, rgb(46 136 173) 97.9%);
-  color: #f6f2e8;
+@media (min-width: 1024px) {
+  .musicRoom {
+    display: grid;
+    grid-template-rows: auto minmax(400px, 1fr);
+    height: max(472px, calc(100svh - 68px));
+  }
+  .roomStage { container-type: size; --room-height: 100cqh; }
+}
+
+/* Hold for 40svh, then let the sky cover the bottom 25svh before release. */
+@media (min-width: 1024px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+  .musicRoom { position: sticky; top: 68px; }
+  .music::after { content: ''; display: block; height: 65svh; }
+  .entertainment { position: relative; margin-top: -25svh; }
 }
 
 /* The dark picks list under the video, easing out into the closing section. */
 .screenArea {
-  --lead: clamp(6rem, 10vw, 9rem);
+  --lead: clamp(1rem, 2vw, 1.5rem);
   display: flow-root;
   padding: var(--lead) 0 clamp(5rem, 9vw, 8rem);
   background:
@@ -522,7 +546,7 @@
 .letterbox {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 5 / 2;
   margin: 0;
   overflow: hidden;
   background: #04050a;
@@ -535,7 +559,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 70%;
+  object-position: center bottom;
+  background-position: center bottom;
   opacity: 1;
 }
 
@@ -566,22 +591,60 @@
 
 .screenLists {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: 0;
+  padding-top: clamp(1rem, 2vw, 1.5rem);
   border-top: 1px solid rgb(24 24 22 / 0.18);
 }
 
-.screenList ul {
+.screenList ol {
   display: grid;
   gap: 0.6rem;
   margin-top: 1rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
 }
+.screenCategoryLists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 5rem); }
+.screenCategoryLists ol { margin-top: 1rem; padding-left: 1.25rem; list-style: decimal; }
 
 .screenList li {
   font-size: clamp(1rem, 1.5vw, 1.2rem);
   line-height: 1.35;
+}
+
+.screenCarousel {
+  overflow: hidden;
+  margin-top: 1.25rem;
+  padding: 0.2rem 0.2rem 0.8rem;
+}
+.screenCarousel:focus-visible { outline: 2px solid #181816; outline-offset: 3px; }
+.screenCarouselTrack {
+  display: flex;
+  width: max-content;
+  gap: 0.65rem;
+  animation: screenCarouselMove 28s linear infinite;
+}
+.screenCarousel:hover .screenCarouselTrack,
+.screenCarousel:focus-within .screenCarouselTrack { animation-play-state: paused; }
+.screenPoster {
+  flex: 0 0 clamp(6.4rem, 11vw, 7.5rem);
+  min-width: 0;
+}
+.screenPosterImage {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid rgb(24 24 22 / 0.18);
+  border-radius: 0.45rem;
+  background: #171715;
+  box-shadow: 0 0.6rem 1.4rem rgb(24 24 22 / 0.16);
+}
+.screenPosterImage img { object-fit: cover; transition: transform 260ms ease; }
+.screenPoster:hover .screenPosterImage img { transform: scale(1.035); }
+@keyframes screenCarouselMove { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .screenCarouselTrack { animation: none; }
 }
 
 .principleGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.5rem; }
@@ -594,16 +657,15 @@
 
 @media (max-width: 900px) {
   .heroContent, .baseballIntro, .baseballMedia, .collectingLayout { grid-template-columns: 1fr; }
-  .hero { padding-bottom: 15rem; }
+
   .collectingLayout { gap: 4rem; }
   .cardStage { margin: 0 auto; }
   .principleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
-  .hero { min-height: 92svh; padding-bottom: 14rem; }
+
   .scrollCue { display: none; }
-  .sectionLabel { grid-template-columns: 2.6rem 1fr; }.sectionLabel span:last-child { display: none; }
   .cardStage { gap: 0.5rem; }.cardSlot:nth-child(1), .cardSlot:nth-child(2), .cardSlot:nth-child(3) { transform: none; }
   .screenLists { grid-template-columns: 1fr; gap: 2rem; }
   .letterbox { aspect-ratio: 4 / 3; }

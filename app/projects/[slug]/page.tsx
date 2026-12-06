@@ -83,7 +83,7 @@ export default async function ProjectDetailPage({
         {/* Hero visual sits beside the title instead of spanning the page */}
         <Reveal immediate delay={0.45}>
           <div
-            className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800"
+            className="relative aspect-[1917/1078] overflow-hidden rounded-[6px] border border-line"
             style={project.videoAspect || project.imageAspect ? { aspectRatio: project.videoAspect ?? project.imageAspect } : undefined}
           >
             <ProjectVisual project={project} variant="hero" priority sizes="(min-width: 1024px) 45vw, 100vw" />
@@ -221,13 +221,13 @@ export default async function ProjectDetailPage({
             {project.gallery.map((item, index) => (
               <Reveal key={item.src} delay={(index % 2) * 0.08}>
                 <figure>
-                  <div className="relative aspect-video overflow-hidden rounded-[6px] border border-line bg-ink-900">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line">
                     <Image
                       src={item.src}
                       alt={item.alt}
                       fill
                       sizes="(min-width: 1440px) 690px, (min-width: 768px) 50vw, 100vw"
-                      className="object-contain"
+                      className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="mt-4 border-t border-line pt-4">

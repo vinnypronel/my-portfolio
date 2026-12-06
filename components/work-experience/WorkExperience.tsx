@@ -197,10 +197,10 @@ export function WorkExperience() {
   return (
     <div ref={root} className={styles.experience} data-work-experience data-stack-skip>
       <h1 className="sr-only">Production work, end to end</h1>
-      <Link ref={exit} href={exitHref} className={styles.exit} aria-label="Exit the experience" prefetch={false}>
+      <Link ref={exit} href={exitHref} className={styles.exit} aria-label="Back to top" prefetch={false}>
         <span className={styles.exitShadow} aria-hidden="true" />
         <span className={styles.exitEdge} aria-hidden="true" />
-        <span className={styles.exitFront}>Exit</span>
+        <span className={styles.exitFront}>Back to top</span>
       </Link>
 
       <div className={styles.introStack} data-intro-stack><DeafSharkIntro /></div>
@@ -224,7 +224,6 @@ export function WorkExperience() {
                 <div className={styles.sceneIndex} aria-hidden="true">
                   {String(index + 1).padStart(2, "0")} / {String(scenes.length).padStart(2, "0")}
                 </div>
-                {index === 0 && <p className={styles.scrollCue}>Scroll to explore <span aria-hidden="true">↓</span></p>}
                 <div className={styles.sceneMeta} data-scene-meta>
                   <div className={styles.creditIdentity}>
                     {id === "tedi" ? (
@@ -252,7 +251,9 @@ export function WorkExperience() {
       ))}
 
       <div className={styles.outro}>
-        <h2>Six sites, out there doing the work.</h2>
+        <h2>
+          Six<span className={styles.typingCursor} aria-hidden="true" /> sites &amp; counting
+        </h2>
         <ShowcaseLink href={exitHref} tone="dark">Back to the portfolio</ShowcaseLink>
       </div>
     </div>

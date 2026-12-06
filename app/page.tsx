@@ -77,15 +77,15 @@ export default function HomePage() {
                 <p>
                   I am a <span className="ink-serif">first-generation</span> college student. My parents never
                   went, and college was never discussed in my house. The first
-                  computer that was mine was a <span className="ink-code">$250 machine</span> I built at twelve
-                  out of parts I asked for at Christmas, and I learned most of
-                  what I know on it.
+                  I learned to build by starting small and staying curious,
+                  turning early experiments into production software for real
+                  people.
                 </p>
                 <p>
                   I wanted computer engineering, missed the application window,
                   and landed in <span className="ink-code">computer science</span> without knowing what it was.
                   I never quit anything academically, so I stayed.{" "}
-                  <span className="ink-strong">Five paying clients</span> and{" "}
+                  <span className="ink-chroma">Five paying clients</span> and{" "}
                   <span className="ink-serif">two conference presentations</span> later, I am glad the
                   form closed when it did.
                 </p>

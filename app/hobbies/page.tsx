@@ -6,6 +6,7 @@ import { TiltCard } from "@/components/about/TiltCard";
 import { RecordPlayer, type Track } from "@/components/hobbies/RecordPlayer";
 import { Reveal, RevealLines } from "@/components/Reveal";
 import { AmbientVideo } from "@/components/video/AmbientVideo";
+import { ScrollWordCarousel } from "@/components/hobbies/ScrollWordCarousel";
 import styles from "./hobbies.module.css";
 
 export const metadata: Metadata = {
@@ -115,13 +116,82 @@ const tracks: Track[] = [
     previewUrl:
       "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/c3/00/90c3002d-562b-c1e9-45eb-782badb1fca7/mzaf_10735231396308874595.plus.aac.p.m4a",
   },
+  {
+    title: "Avian",
+    artist: "Mac Miller",
+    duration: "3:18",
+    art: "/about/art-avian.webp",
+    spotifyId: "3P0mZWUWThSofCgvC9ZJYH",
+    streamUrl: "https://music.apple.com/us/album/avian/1848241290?i=1848241624",
+    streamLabel: "Apple Music clean version",
+    previewUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/a8/ce/17a8ce73-bed1-6002-51b7-0898aa0478fb/mzaf_9315575015202989489.plus.aac.p.m4a",
+  },
+  {
+    title: "Alternative Outro (Clean)",
+    artist: "LUCKI",
+    duration: "4:55",
+    art: "/about/art-alternative-outro.webp",
+    spotifyId: "0ZFQxmNIOj03o7OMaiPcVX",
+    streamUrl: "https://www.youtube.com/watch?v=UAnHHM-RwQg",
+    streamLabel: "YouTube clean edit",
+  },
+  {
+    title: "Sweet Boy",
+    artist: "Malcolm Todd",
+    duration: "3:00",
+    art: "/about/art-sweet-boy.webp",
+    spotifyId: "59c2xv2kMzYM6HR9oY6BIa",
+    previewUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/82/2e/d0822e13-ca65-5354-fdc3-752f9e436d24/mzaf_13310718639918742988.plus.aac.p.m4a",
+  },
+  {
+    title: "drive ME crazy! (Clean)",
+    artist: "Lil Yachty",
+    duration: "3:50",
+    art: "/about/art-drive-me-crazy.webp",
+    spotifyId: "6luBKkFUt5wTwz7hpLhp12",
+    streamUrl: "https://music.apple.com/us/album/drive-me-crazy-feat-diana-gordon/1669139852?i=1669140193",
+    streamLabel: "Apple Music clean version",
+    previewUrl:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/99/5f/41995fea-361a-f337-2407-1fccaab4e32e/mzaf_4542021973554561510.plus.aac.p.m4a",
+  },
 ];
 
-/* PLACEHOLDER: swap these for your real picks. */
 const screenPicks = [
-  { label: "Anime", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
-  { label: "Series", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
-  { label: "Film", items: ["PLACEHOLDER title", "PLACEHOLDER title", "PLACEHOLDER title"] },
+  {
+    label: "Anime",
+    items: [
+      { title: "Naruto", cover: "/hobbies/screen-picks/naruto-shippuden.webp" },
+      { title: "One Outs", cover: "/hobbies/screen-picks/one-outs.webp" },
+      { title: "Yu Yu Hakusho", cover: "/hobbies/screen-picks/yu-yu-hakusho.webp" },
+      { title: "Death Note", cover: "/hobbies/screen-picks/death-note.webp" },
+    ],
+  },
+  {
+    label: "Series",
+    items: [
+      { title: "Better Call Saul", cover: "/hobbies/screen-picks/better-call-saul.webp" },
+      { title: "Breaking Bad", cover: "/hobbies/screen-picks/breaking-bad.webp" },
+      { title: "Suits", cover: "/hobbies/screen-picks/suits.webp" },
+      { title: "The Flash", cover: "/hobbies/screen-picks/the-flash.webp" },
+    ],
+  },
+  {
+    label: "Film",
+    items: [
+      { title: "Memento", cover: "/hobbies/screen-picks/memento.webp" },
+      { title: "The Sixth Sense", cover: "/hobbies/screen-picks/sixth-sense.webp" },
+      { title: "The Green Mile", cover: "/hobbies/screen-picks/green-mile.webp" },
+      { title: "The Machinist", cover: "/hobbies/screen-picks/the-machinist.webp" },
+    ],
+  },
+];
+
+const screenCarouselItems = [
+  screenPicks[0].items[0], screenPicks[2].items[0], screenPicks[1].items[1],
+  screenPicks[0].items[2], screenPicks[1].items[2], screenPicks[0].items[1],
+  screenPicks[2].items[2], screenPicks[1].items[0], screenPicks[2].items[1],
 ];
 
 const principles = [
@@ -232,66 +302,7 @@ export default function HobbiesPage() {
         </a>
       </section>
 
-      <section id="baseball" className={styles.baseball} aria-labelledby="baseball-title">
-        <div className="container-site">
-          <Reveal>
-            <div className={styles.sectionLabel}><span>01</span><span>Baseball</span><span>New York</span></div>
-          </Reveal>
-
-          <div className={styles.baseballIntro}>
-            <Reveal className={styles.baseballHeading}>
-              <div className={styles.baseballCrestRow}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/hobbies/yankees-crest.svg" alt="" aria-hidden="true" className={styles.yankeesCrest} />
-                <span className={styles.pinstripeTag}>Bronx, NY · Est. 1903</span>
-              </div>
-              <h2 id="baseball-title">Baseball comes first.</h2>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <p className={styles.baseballLede}>
-                <span className={styles.wordBaseball}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="10" r="8.5" fill="#fffdf7" stroke="#132448" strokeWidth="1.3" />
-                    <path d="M5.2 4.1c2 1.6 3 3.6 3 5.9s-1 4.3-3 5.9M14.8 4.1c-2 1.6-3 3.6-3 5.9s1 4.3 3 5.9" fill="none" stroke="#c8102e" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="1.6 2.1" />
-                  </svg>
-                  Baseball
-                </span>{" "}
-                is easily my <span className={styles.wordSerifAccent}>favorite sport</span>, and the{" "}
-                <span className={styles.wordYankees}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/hobbies/yankees-ny-mark.svg" alt="" aria-hidden="true" />
-                  Yankees
-                </span>{" "}
-                have always been my favorite team. Nothing beats the tension of a{" "}
-                <span className={styles.wordBronx}>night game in the Bronx</span>, with the{" "}
-                <span className={styles.wordGiants} role="img" aria-label="New York Giants">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/hobbies/giants-ny.png" alt="" aria-hidden="true" width={500} height={387} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/hobbies/giants-giants.png" alt="" aria-hidden="true" width={500} height={193} />
-                </span> taking over in the fall.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className={styles.baseballMedia}>
-            <AmbientVideo
-              className={styles.umpCam}
-              src="/hobbies/judge-ump-cam.mp4"
-              poster="/hobbies/judge-ump-cam.webp"
-            />
-            <div className={styles.stadiumPhoto}>
-              <Image
-                src="/hobbies/yankee-stadium.jpg"
-                alt="Aerial view of Yankee Stadium lit up at night in the Bronx"
-                fill
-                sizes="(min-width: 901px) 52vw, 100vw"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScrollWordCarousel />
 
       <section id="collecting" className={styles.collecting} aria-labelledby="collecting-title">
         <AmbientVideo
@@ -301,21 +312,33 @@ export default function HobbiesPage() {
           videoClassName="h-full w-full object-cover object-bottom [image-rendering:pixelated]"
         />
         <div className="container-site relative z-[1]">
-          <Reveal>
-            <div className={styles.sectionLabel}><span>02</span><span>Collecting</span><span>Pokémon + sports</span></div>
-          </Reveal>
           <div className={styles.collectingLayout}>
             <Reveal className={styles.collectingCopy}>
               <p className={styles.overline}>Pokémon + sports</p>
               <h2 id="collecting-title">Collectibles.</h2>
-              <p className={styles.collectingLede}>
-                I collect {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/hobbies/pokemon-logo.png" alt="Pokémon" width={700} height={257} className={styles.wordLogo} /> and{" "}
-                <span className={styles.wordChrome}>sports cards</span>, and flip the singles or{" "}
-                <span className={styles.wordSealed}>sealed product</span> I move on from. Half the fun is{" "}
-                <span className={styles.wordType}>the artwork</span>, and the other half is{" "}
-                <span className={styles.wordHunt}>the hunt</span>.
-              </p>
+              <div className={styles.collectingBody}>
+                <p>
+                  I collect {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/hobbies/pokemon-logo.png" alt="Pokémon" width={700} height={257} className={styles.wordLogo} /> and{" "}
+                  <span className={styles.wordChrome}>sports cards</span>, mainly{" "}
+                  <span className={styles.wordJudge}>Aaron Judge</span> cards and just about{" "}
+                  <span className={styles.wordYankees}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/hobbies/yankees-ny-mark.svg" alt="" aria-hidden="true" />
+                    every Yankee
+                  </span>{" "}
+                  I could and would get my hands on.
+                </p>
+                <p>
+                  I also actively sell pieces from my collection,{" "}
+                  <span className={styles.wordSealed}>sealed product</span>, and cards I don&rsquo;t
+                  plan to hold long term on{" "}
+                  <span className={styles.wordVinted}>Vinted</span>,{" "}
+                  <span className={styles.wordEbay}>eBay</span>, and{" "}
+                  <span className={styles.wordFacebook}>Facebook Marketplace</span>, averaging{" "}
+                  <span className={styles.wordSealed}>8-12 orders a week</span>.
+                </p>
+              </div>
             </Reveal>
             <div className={styles.cardStage} aria-label="Selected cards from Vincent’s collection">
               {cards.map((card, index) => (
@@ -328,75 +351,80 @@ export default function HobbiesPage() {
         </div>
       </section>
 
-      <section id="music" className={styles.music} aria-labelledby="music-title">
-        <div className="container-site">
-          <Reveal>
-            <div className={`${styles.sectionLabel} ${styles.sectionLabelDark}`}><span>03</span><span>Music</span><span>On repeat</span></div>
-          </Reveal>
-          <div className={styles.musicHeader}>
-            <Reveal>
-              <h2 id="music-title">On repeat.</h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className={styles.musicLede}>
-                From <span className={styles.musicArtist}>Lorde</span> and{" "}
-                <span className={styles.musicArtist}>Fleetwood Mac</span> to{" "}
-                <span className={styles.musicArtist}>Frankie Valli</span>,{" "}
-                <span className={styles.musicArtist}>C418</span>, and{" "}
-                <span className={styles.musicArtist}>Toby Fox</span>. Pull any sleeve to{" "}
-                <span className={styles.wordSpin}>spin it</span>.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal delay={0.12}>
+      <section id="music" className={styles.music} aria-label="Listening room">
+        <div className={styles.musicRoom}>
+          <p className={styles.musicLede}>
+            From <span className={styles.musicArtist}>Lorde</span> and{" "}
+            <span className={styles.musicArtist}>Fleetwood Mac</span> to{" "}
+            <span className={styles.musicArtist}>Mac Miller</span>,{" "}
+            <span className={styles.musicArtist}>LUCKI</span>,{" "}
+            <span className={styles.musicArtist}>Malcolm Todd</span>,{" "}
+            <span className={styles.musicArtist}>Lil Yachty</span>,{" "}
+            <span className={styles.musicArtist}>Frankie Valli</span>,{" "}
+            <span className={styles.musicArtist}>C418</span>, and{" "}
+            <span className={styles.musicArtist}>Toby Fox</span>. Pull any sleeve to{" "}
+            <span className={styles.wordSpin}>spin it</span>.
+          </p>
+          <div className={styles.roomStage}>
             <RecordPlayer tracks={tracks} />
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section id="entertainment" className={styles.entertainment} aria-labelledby="entertainment-title">
-        <div className={styles.screenIntro}>
-          <div className="container-site">
-            <Reveal>
-              <div className={`${styles.sectionLabel} ${styles.sectionLabelDark}`}><span>04</span><span>Entertainment</span><span>Screen time</span></div>
-            </Reveal>
-          </div>
-        </div>
-        <Reveal>
-          {/* Wide frame: the loop fades in from the cream above
-              and out into the dark picks list below. */}
-          <figure className={styles.letterbox}>
-            <AmbientVideo
-              className="absolute inset-0"
-              src="/hobbies/naruto-horizon.mp4"
-              poster="/hobbies/naruto-horizon-poster.webp"
-              videoClassName={styles.letterboxImage}
-            />
-            <figcaption className={styles.letterboxCaption}>
-              <p className={styles.overline}>Now playing</p>
-              <h2 id="entertainment-title">Stories that sit with you after.</h2>
-              <p>
-                The ones I come back to are patient. They let{" "}
-                <span className={styles.cinemaHold}>a quiet frame hold</span>, trust you to
-                keep up, and <span className={styles.cinemaEarn}>earn the moment</span> they have
-                been building toward the whole time.
-              </p>
-            </figcaption>
-          </figure>
-        </Reveal>
+        <figure className={styles.letterbox}>
+          <AmbientVideo
+            className="absolute inset-0"
+            src="/hobbies/naruto-horizon.mp4"
+            poster="/hobbies/naruto-horizon-poster.webp"
+            videoClassName={styles.letterboxImage}
+          />
+          <figcaption className={styles.letterboxCaption}>
+            <p className={styles.overline}>Now playing</p>
+            <h2 id="entertainment-title">Stories that sit with you after.</h2>
+            <p>
+              The ones I come back to are patient. They let{" "}
+              <span className={styles.cinemaHold}>a quiet frame hold</span>, trust you to
+              keep up, and <span className={styles.cinemaEarn}>earn the moment</span> they have
+              been building toward the whole time.
+            </p>
+          </figcaption>
+        </figure>
         <div className={styles.screenArea}>
         <div className="container-site">
           <div className={styles.screenLists}>
-            {screenPicks.map((column) => (
-              <Reveal key={column.label} className={styles.screenList}>
-                <p className={styles.overline}>{column.label}</p>
-                <ul>
-                  {column.items.map((item, index) => (
-                    <li key={`${column.label}-${index}`}>{item}</li>
+            <Reveal className={styles.screenList}>
+              <div className={styles.screenCategoryLists}>
+                {screenPicks.map((category) => (
+                  <div key={category.label}>
+                    <p className={styles.overline}>{category.label}</p>
+                    <ol>
+                      {category.items.map((item) => <li key={item.title}>{item.title}</li>)}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.screenCarousel} role="list" aria-label="Anime, series, and film cover carousel" tabIndex={0}>
+                <div className={styles.screenCarouselTrack}>
+                  {screenCarouselItems.map((item) => (
+                    <figure className={styles.screenPoster} role="listitem" key={item.title}>
+                      <div className={styles.screenPosterImage}>
+                        <Image src={item.cover} alt={`${item.title} cover`} fill sizes="(min-width: 901px) 12vw, 38vw" />
+                      </div>
+                      <figcaption>{item.title}</figcaption>
+                    </figure>
                   ))}
-                </ul>
-              </Reveal>
-            ))}
+                  {screenCarouselItems.map((item) => (
+                    <figure className={styles.screenPoster} aria-hidden="true" key={`${item.title}-duplicate`}>
+                      <div className={styles.screenPosterImage}>
+                        <Image src={item.cover} alt="" fill sizes="(min-width: 901px) 12vw, 38vw" />
+                      </div>
+                      <figcaption>{item.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
         </div>

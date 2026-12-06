@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Open from the project root with a static server to render the transparent tree sprite. -->
+<style>body{margin:0}</style>
+<script type="module">
+import * as T from '../node_modules/three/build/three.module.js'
+const r = new T.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true})
+r.setSize(900,1800)
+r.shadowMap.enabled = true
+document.body.append(r.domElement)
+const scene = new T.Scene()
+const camera = new T.OrthographicCamera(-2,2,4,-4,.1,40)
+camera.position.set(0,9.45,15)
+camera.lookAt(0,3.45,0)
+const sun = new T.DirectionalLight(0xffecd4,2.6)
+sun.position.set(-4,10,5)
+sun.castShadow = true
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:9,bottom:-7})
+sun.shadow.mapSize.set(2048,2048)
+sun.shadow.normalBias=.012
+scene.add(sun,new T.HemisphereLight(0xfff7ec,0xad9179,1.65))
+let seed = 11
+const pixels = new Uint8Array(256*256*4)
+for(let i=0;i<pixels.length;i+=4){
+  seed = (seed*16807)%2147483647
+  pixels[i]=pixels[i+1]=pixels[i+2]=150+seed%106
+  pixels[i+3]=255
+}
+const weave = new T.DataTexture(pixels,256,256)
+weave.needsUpdate=true
+function material(color, cloth=false){
+  return new T.MeshStandardMaterial({color,roughness:cloth?1:.54,
+    ...(cloth?{map:weave,bumpMap:weave,bumpScale:.009}:{})})
+}
+const oak=material(0xad754b), ply=material(0x63402d), rope=material(0xd9b88b,true)
+const moss=material(0x667c61,true), pad=material(0xaaba91,true), piping=material(0xd3cd9f)
+function mesh(shape,mat,x,y,z){
+  const m = new T.Mesh(shape,mat)
+  m.castShadow=m.receiveShadow=true
+  m.position.set(x,y,z)
+  scene.add(m)
+  return m
+}
+function disk(x,y,z,radius,h,mat,depth=1){
+  const bevel=Math.min(.045,h*.38)
+  const points=[new T.Vector2(0,-h/2)]
+  for(const sign of [-1,1]) for(let i=0;i<=6;i++){
+    const a=(i/6+(sign-1)/2)*Math.PI/2
+    points.push(new T.Vector2(radius-bevel+bevel*Math.cos(a),sign*(h/2-bevel)+bevel*Math.sin(a)))
+  }
+  points.push(new T.Vector2(0,h/2))
+  mesh(new T.LatheGeometry(points,96),mat,x,y,z).scale.z=depth
+}
+function ring(x,y,z,radius,tube,mat,depth=1){
+  const m=mesh(new T.TorusGeometry(radius,tube,12,80),mat,x,y,z)
+  m.rotation.x=Math.PI/2
+  m.scale.y=depth
+}
+function board(x,y,z,radius,depth){
+  disk(x,y,z,radius,.19,oak,depth)
+  ring(x,y-.021,z,radius,.011,ply,depth)
+  disk(x,y+.15,z,radius-.035,.16,moss,depth)
+  ring(x,y+.19,z,radius-.04,.014,piping,depth)
+}
+board(0,.12,0,1.58,.74)
+function perch(x,z,y,center,radius,bed){
+  disk(x,y/2+.1,z,.29,y-.32,ply)
+  for(let h=.56;h<y-.26;h+=.058) ring(x,h,z,.287,.037,rope)
+  for(const h of [.46,y-.19]){
+    disk(x,h,z,.34,.21,oak)
+    ring(x,h,z,.34,.014,ply)
+  }
+  const depth = bed ? .83 : .67
+  board(center,y,z,radius,depth)
+  disk(center,y+.235,z,radius-.12,.11,pad,depth)
+  if(bed) ring(center,y+.29,z,radius-.155,.133,moss,.83)
+}
+perch(.72,-.34,6.61,.69,1.23,true)
+perch(-.72,.54,3.54,-.63,1.34,false)
+// Felt ball suspended from the outer lip.
+disk(1.49,6.02,.12,.018,1.08,ply)
+mesh(new T.SphereGeometry(.166,36,24),material(0xd49247,true),1.49,5.41,.12)
+ring(1.49,5.41,.12,.165,.009,piping)
+r.render(scene,camera)
+</script>

@@ -16,7 +16,7 @@ export function ResumeSwitcher() {
         <h1 className="display-xl mt-6 font-semibold text-fg">Three versions.<br />Read them here.</h1>
         <p className="prose-measure mt-8">
           Pick the version tailored to the role: <span className="ink-strong">Software Engineering</span>,{" "}
-          <span className="ink-serif">AI &amp; ML</span>, or <span className="ink-code">Data</span>. Every version reads inline or downloads as a{" "}
+          <span className="ink-chroma">AI &amp; ML</span>, or <span className="ink-serif">Data</span>. Every version reads inline or downloads as a{" "}
           <span className="ink-code">.PDF</span>.
         </p>
 

@@ -283,7 +283,7 @@ export function Nav() {
 
         <nav
           aria-label="Primary"
-          className="container-site flex h-16 items-center justify-between sm:h-20"
+          className="container-site flex h-14 items-center justify-between sm:h-[68px]"
         >
           <Link
             href="/"

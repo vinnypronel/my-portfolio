@@ -108,9 +108,9 @@ for i,(x,z) in enumerate([(-2.35,-1.65),(4.35,-1.65),(-2.35,1.65),(4.35,1.65)]):
     cylinder(f'Rubber table foot {i+1}',(x+(-.12 if x<0 else .12),-2.46,z),.065,.04,black,table)
 
 # Voxel tabby companion; the reaching paw is a named runtime rig.
-fur=material('Tabby | warm brown',(.34,.22,.12),.88)
-stripe=material('Tabby | dark stripes',(.095,.064,.04),.9)
-muzzle=material('Tabby | cream muzzle',(.69,.57,.40),.9)
+fur=material('Tabby | warm brown',(.095,.068,.043),.92)
+stripe=material('Tabby | dark stripes',(.018,.014,.010),.94)
+muzzle=material('Tabby | cream muzzle',(.28,.23,.17),.93)
 pink=material('Tabby | muted nose',(.38,.17,.15),.85)
 eye=material('Tabby | amber eyes',(.58,.39,.09),.65)
 cat=empty('Tabby Cat',(2.8,0,-.30))
@@ -146,8 +146,20 @@ voxel('Tabby reaching foreleg',(0,-.26,0),(.18,.52,.18),fur,paw)
 voxel('Tabby reaching paw',(0,-.55,.025),(.23,.18,.25),muzzle,paw)
 for i in range(3): voxel(f'Tabby arm stripe {i}',(0,-.10-i*.14,.096),(.185,.045,.012),stripe,paw)
 tail=empty('Tabby Tail',(.26,.23,-.24)); tail.parent=cat
-for i,(x,y,z) in enumerate([(.18,0,0),(.34,.04,0),(.48,.15,0),(.52,.32,0),(.52,.49,0),(.47,.63,0)]):
-    voxel(f'Tabby tail voxel {i}',(x,y,z),(.19,.22,.20),stripe if i%2 else fur,tail)
+# A single exposed-surface voxel mesh: no overlapping coplanar cube faces.
+cells={(1,0,0),(2,0,0),(3,0,0),(3,1,0),(3,2,0),(3,3,0),(2,3,0)}
+verts=[]; faces=[]; colors=[]; step=.16
+sides=[((1,0,0),[(1,0,0),(1,1,0),(1,1,1),(1,0,1)]),((-1,0,0),[(0,0,1),(0,1,1),(0,1,0),(0,0,0)]),((0,1,0),[(0,1,0),(0,1,1),(1,1,1),(1,1,0)]),((0,-1,0),[(0,0,1),(0,0,0),(1,0,0),(1,0,1)]),((0,0,1),[(1,0,1),(1,1,1),(0,1,1),(0,0,1)]),((0,0,-1),[(0,0,0),(0,1,0),(1,1,0),(1,0,0)])]
+for cell in sorted(cells):
+    for normal,corners in sides:
+        if tuple(cell[i]+normal[i] for i in range(3)) in cells: continue
+        base=len(verts)
+        verts.extend(xyz(tuple((cell[i]+c[i]-.5)*step for i in range(3))) for c in corners)
+        faces.append(tuple(base+i for i in range(4))); colors.append((cell[0]+cell[1])%2)
+mesh=bpy.data.meshes.new('Tabby seamless voxel tail'); mesh.from_pydata(verts,[],faces); mesh.update()
+obj=bpy.data.objects.new('Tabby striped tail surface',mesh); bpy.context.collection.objects.link(obj); obj.parent=tail
+mesh.materials.append(fur); mesh.materials.append(stripe)
+for face,mat in zip(mesh.polygons,colors): face.material_index=mat
 
 # Cabinet fasteners and control knurling are authored in original local units.
 for i,(x,z) in enumerate([(-1.72,-1.12),(1.72,-1.12),(-1.72,1.12),(1.72,1.12)]):
@@ -239,7 +251,7 @@ def project(p):
     v=world_to_camera_view(scene,camera,xyz(p)); return Vector((v.x,1-v.y))
 layouts={}
 for columns in [1,2,3,4]:
-    slots=[]; size=min(.82,3.12/columns-.22)
+    slots=[]; size=min(.90,3.12/columns-.14)
     for row in range(4):
         tier=3-row; y=.42+tier*.87; z=.91-tier*.61
         for col in range(columns):

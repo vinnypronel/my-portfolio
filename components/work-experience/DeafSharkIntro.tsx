@@ -138,9 +138,6 @@ export function DeafSharkIntro({ opening = false }: { opening?: boolean }) {
             <em data-intro-line>Roasted in Union</em>
           </h2>
           <div className={styles.actions} data-intro-line>
-            <a className={styles.proceed} href="#showcase-scenes" onClick={scrollToShowcase}>
-              Scroll to explore <span aria-hidden="true">↓</span>
-            </a>
             <a className={styles.viewSite} href="https://deafsharkcoffee.com" target="_blank" rel="noreferrer">
               View site <span aria-hidden="true">↗</span>
             </a>

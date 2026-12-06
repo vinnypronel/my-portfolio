@@ -1,33 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import type { createGramophone, GramophoneState, RecordPose } from "./gramophone-scene";
 import styles from "./record-player.module.css";
 
 type View = Awaited<ReturnType<typeof createGramophone>>;
 
-export type GramophoneHandle = { recordPose: (atRest: boolean) => RecordPose | null };
+export type GramophoneHandle = Pick<View, "recordPose" | "catCourier" | "needleReady">;
 
 export function GramophoneView({
   art,
   showRecord,
   spinning,
+  onLift,
   needle,
   reducedMotion,
   handleRef,
 }: GramophoneState & { handleRef?: RefObject<GramophoneHandle | null> }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<View | null>(null);
-  const stateRef = useRef<GramophoneState>({ art, showRecord, spinning, needle, reducedMotion });
+  const stateRef = useRef<GramophoneState>({ art, showRecord, spinning, onLift, needle, reducedMotion });
   const [ready, setReady] = useState(false);
 
-  useEffect(() => {
-    const state = { art, showRecord, spinning, needle, reducedMotion };
+  useLayoutEffect(() => {
+    const state = { art, showRecord, spinning, onLift, needle, reducedMotion };
     stateRef.current = state;
     viewRef.current?.update(state);
-  }, [art, showRecord, spinning, needle, reducedMotion]);
+  }, [art, showRecord, spinning, onLift, needle, reducedMotion]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -84,7 +85,8 @@ export function GramophoneView({
       </div>
       <div
         ref={hostRef}
-        aria-hidden="true"
+        role="group"
+        aria-label="Turntable controls"
         data-ready={ready ? "true" : undefined}
         className={styles.gramophoneCanvas}
       />

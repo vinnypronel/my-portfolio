@@ -31,6 +31,7 @@ const supporting: Mark[] = [
   { name: "NextGen Cyber", role: "Kean student community", image: "/affiliations/nextgen-cyber.png", href: "https://dannyg26.github.io/nextgen-cyber/", treatment: "nextgen" },
   { name: "FigBuild 2026", role: "Figma community event", image: "/affiliations/figbuild-2026.png", href: "https://www.figma.com/", wide: true },
   { name: "CodePath", role: "TIP103 interview prep", image: "/about/education/codepath.png", href: "/about" },
+  { name: "Code Samurai", role: "Peer mentor and tutor", image: "/about/code-samurai-horizontal.png", href: "/about", wide: true },
   { name: "Kean University", role: "Computer science", image: "/about/education/kean.png", href: "/about", treatment: "kean" },
 ];
 
@@ -52,7 +53,7 @@ function LogoSequence({ marks, duplicate }: { marks: Mark[]; duplicate?: boolean
                 src={mark.image}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 245px, 180px"
+                sizes="(min-width: 1024px) 150px, 110px"
                 className={`${styles.image} ${mark.treatment ? logoTreatment[mark.treatment] : ""}`}
               />
             </span>
@@ -148,7 +149,9 @@ export function Connections() {
           The communities and clients behind the work.
         </h2>
         <p className="prose-measure mt-3 max-w-none lg:whitespace-nowrap">
-          Research communities I have learned from, and the businesses and teams that use what I build.
+          <span className="ink-serif">Research communities</span> I have learned from, and the{" "}
+          <span className="ink-strong">businesses and teams</span> that use{" "}
+          <span className="ink-chroma">what I build</span>.
         </p>
         {/* Extract the bright lettering from the supplied NextGen square,
             keeping its original shapes while dropping the baked-in gradient. */}

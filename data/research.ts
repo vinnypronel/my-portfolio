@@ -25,6 +25,10 @@ export interface ResearchNarrative {
   poster?: { src: string; alt: string; caption: string };
 }
 
+export const kiana = { name: "Kiana Nunez", role: "Research collaborator", image: "/research/team/kiana-nunez.png", linkedin: "https://www.linkedin.com/in/kiananunez/" };
+
+export const yanMa = { name: "Dr. Yan Ma", role: "Faculty mentor", image: "/research/team/yan-ma.png", linkedin: "https://www.linkedin.com/in/yan-ma-6ba03b1a7/" };
+
 export const researchNarratives: ResearchNarrative[] = [
   {
     id: "jobs-vs-wages",
@@ -78,10 +82,10 @@ export const researchNarratives: ResearchNarrative[] = [
     title: "Debate Coach",
     topic: "Human-AI interaction",
     teamMembers: [
-      { name: "Kiana Nunez", role: "Research collaborator", image: "/research/team/kiana-nunez.png", linkedin: "https://www.linkedin.com/in/kiananunez/" },
+      kiana,
       { name: "Karina Ponze", role: "Graduate mentor", image: "/research/team/karina-ponze.png", linkedin: "https://www.linkedin.com/in/karina-ponze-9373b05/" },
       { name: "Matthew Ngoy", role: "Research collaborator", image: "/research/team/matthew-ngoy.png", linkedin: "https://www.linkedin.com/in/matthewngoy/" },
-      { name: "Dr. Yan Ma", role: "Faculty mentor", image: "/research/team/yan-ma.png", linkedin: "https://www.linkedin.com/in/yan-ma-6ba03b1a7/" },
+      yanMa,
     ],
     timeframe: "2025-26 academic year",
     question:
@@ -113,7 +117,7 @@ export const researchNarratives: ResearchNarrative[] = [
     title: "Java Execution Visualizer",
     topic: "Developer education",
     status: "in-progress",
-    advisor: "Advisor: Dr. Yan Ma",
+    teamMembers: [yanMa, kiana],
     timeframe: "June 2026 to present · Kean University",
     question:
       "Does an AI-assisted interactive visualizer of Java execution improve learning outcomes and lower cognitive load for undergraduates, compared with static course materials?",

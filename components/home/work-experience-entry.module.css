@@ -110,9 +110,16 @@
 @media (min-width: 761px) {
   .section {
     --showcase-top-space: clamp(1.5rem, 2.6vw, 2.5rem);
-    min-height: calc(100svh - var(--stack-header-h, 80px));
-    padding-block: var(--showcase-top-space) 1rem;
+    /* The card fills the screen, so the copy and the frame are centred in the
+       space below the fixed header rather than sitting at the top of it. */
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--stack-header-h, 80px) + var(--showcase-top-space))
+      var(--showcase-top-space);
   }
+
+  .section > :global(.container-site) { width: 100%; }
 
   .layout { padding-top: 0; }
 

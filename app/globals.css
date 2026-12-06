@@ -33,6 +33,7 @@
      same hue. 6.37:1 on the page, 5.43:1 on a card, and off-white on a filled
      button is the same 6.37:1. */
   --color-accent: #8c4a16;
+  --color-accent-bright: #b4530a;
   --color-accent-dim: #733c11;
   --color-accent-deep: #52290b;
 
@@ -146,39 +147,52 @@
     @apply max-w-[58ch] text-[1.0625rem] leading-[1.7] text-fg-soft;
   }
 
-  /* Editorial inline word treatments so body subtext carries personality */
+  /* Editorial inline word treatments: pure typographic craft on the letters
+     themselves (weight, italic serif, flat code tint, pigment clip, mono).
+     No pills, no borders, no glows, no fake link underlines. */
   .ink-strong {
     color: var(--color-fg);
-    font-weight: 560;
-    border-bottom: 1px solid rgb(140 74 22 / 0.36);
-    padding-bottom: 0.03em;
+    font-weight: 580;
   }
 
   .ink-serif {
     font-family: Georgia, "Times New Roman", serif;
     font-style: italic;
     font-weight: 400;
-    color: var(--color-fg);
-  }
-
-  .ink-code {
-    padding: 0.07em 0.36em 0.09em;
-    border: 1px solid var(--color-ink-700);
-    border-radius: 3px;
-    background: var(--color-ink-900);
-    font-family: var(--font-mono);
-    font-size: 0.82em;
     letter-spacing: -0.01em;
     color: var(--color-fg);
   }
 
-  .ink-navy {
-    padding: 0.05em 0.36em 0.07em;
-    border: 1px solid rgb(0 48 87 / 0.22);
+  .ink-code {
+    padding: 0.06em 0.34em;
     border-radius: 3px;
-    background: rgb(0 48 87 / 0.065);
+    background: rgb(24 24 22 / 0.08);
+    color: #3f3a32;
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    letter-spacing: -0.01em;
+  }
+
+  .ink-chroma {
+    background: linear-gradient(96deg, #b4530a 8%, #a3362a 32%, #6d3f8f 58%, #1d6f6a 86%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 600;
+  }
+
+  .ink-mono {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    font-weight: 550;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-fg);
+  }
+
+  .ink-navy {
     color: #003057;
-    font-weight: 560;
+    font-weight: 600;
   }
 
   .hairline {
@@ -608,11 +622,11 @@ main:has([data-work-experience]) {
 /* Stacked section scroll (components/StackSections.tsx). The direct children
    of <main> pin as their bottom reaches the screen bottom; the next slides
    over with rounded top corners and a shadow. Header heights must match
-   the real rendered header (h-16 below sm, h-20 from sm). */
+   the real rendered header (56px below sm, 68px from sm). */
 /* The footer stacks too, and it lives outside <main>, so these live on :root
    rather than on the stack container. */
 :root {
-  --stack-header-h: 64px;
+  --stack-header-h: 56px;
   --stack-radius: clamp(24px, 5vw, 40px);
   /* Pinned dwell: how long the last card stays put before the footer starts
      to rise, and how far its sticky range runs on to cover the whole rise. */
@@ -622,7 +636,7 @@ main:has([data-work-experience]) {
 }
 @media (min-width: 640px) {
   :root {
-    --stack-header-h: 80px;
+    --stack-header-h: 68px;
     --stack-radius: clamp(28px, 3vw, 48px);
   }
 }

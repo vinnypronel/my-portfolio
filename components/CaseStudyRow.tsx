@@ -37,12 +37,12 @@ export function CaseStudyRow({
       <Link
         href={href}
         aria-label={`${project.title} case study`}
-        className={`relative block aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800 lg:col-span-7 ${
+        className={`relative block aspect-[1917/1078] overflow-hidden rounded-[6px] border border-line lg:col-span-7 ${
           flip ? "lg:order-2" : ""
         }`}
         style={project.imageAspect ? { aspectRatio: project.imageAspect } : undefined}
       >
-        <div className={`absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${project.imageAspect ? "" : "motion-safe:group-hover:scale-[1.04]"}`}>
+        <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.03]">
           <ProjectVisual project={project} variant="hero" sizes="(max-width: 1024px) 100vw, 58vw" />
         </div>
         {/* Accent hairline sweeps across the bottom edge on hover */}

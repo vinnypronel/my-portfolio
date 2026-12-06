@@ -19,7 +19,7 @@ export type Milestone = {
       };
       video?: string;
     }
-  | { graphic: "computer" | "storefront" | "graduation" }
+  | { graphic: "storefront" | "graduation" }
 );
 
 function MilestoneArt({ milestone, active }: { milestone: Milestone; active: boolean }) {
@@ -55,9 +55,6 @@ function MilestoneArt({ milestone, active }: { milestone: Milestone; active: boo
 
   return (
     <div className={styles[milestone.graphic]} aria-hidden="true">
-      {milestone.graphic === "computer" && (
-        <div><span>My first PC</span><strong>$250</strong></div>
-      )}
       {milestone.graphic === "storefront" && (
         <div className={styles.codeWindow}>
           <div className={styles.codeTab}>index.html</div>
@@ -110,7 +107,7 @@ export function AboutTimeline({ milestones }: { milestones: readonly Milestone[]
 
   return (
     <section aria-labelledby={`${id}-title`} className={styles.timeline}>
-      <h2 id={`${id}-title`} className={styles.heading}>From a $250 PC to <em>production.</em></h2>
+      <h2 id={`${id}-title`} className={styles.heading}>From first experiments to <em>production.</em></h2>
 
       <div className={styles.interactive}>
         <div className={styles.rail} role="tablist" aria-label="Timeline milestones" onKeyDown={onTabKeyDown}>

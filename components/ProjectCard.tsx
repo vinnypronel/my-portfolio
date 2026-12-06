@@ -13,9 +13,9 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={`/projects/${project.slug}`} className="group flex h-full flex-col">
       <div
-        className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-line bg-ink-800 transition-colors duration-500 group-hover:border-line-strong"
+        className="relative aspect-[1917/1078] overflow-hidden rounded-[6px] border border-line transition-colors duration-500 group-hover:border-line-strong"
       >
-        <div className={`absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${project.imageAspect ? "" : "motion-safe:group-hover:scale-[1.04]"}`}>
+        <div className={`absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${project.imageContainBg ? "" : "motion-safe:group-hover:scale-[1.03]"}`}>
           <ProjectVisual
             project={project}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { ProjectsExplorer } from "@/components/ProjectsExplorer";
+import { FeaturedProjectCarousel } from "@/components/FeaturedProjectCarousel";
 import { Reveal, RevealLines } from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "All Work",
   description:
     "Client builds, research, and hackathon and leadership work, filterable by category.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Work · Vincent Pronel",
+    title: "All Work · Vincent Pronel",
     description:
       "Client builds, research, and hackathon and leadership work, filterable by category.",
     images: ["/opengraph-image"],
@@ -22,24 +23,30 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="container-site pt-36 pb-8 sm:pt-44">
-      <Reveal immediate>
-        <p className="eyebrow">Work</p>
-      </Reveal>
-      <RevealLines
-        immediate
-        delay={0.1}
-        as="h1"
-        className="display-xl mt-6 font-semibold text-fg"
-        lines={["Everything,", "in one grid."]}
-      />
-      <Reveal immediate delay={0.4}>
-        <p className="prose-measure mt-8">
-          <span className="ink-strong">Client builds</span>,{" "}
-          <span className="ink-serif">academic research</span>, and{" "}
-          <span className="ink-code">competition work</span> side by side. Filter by
-          category or scan the full archive. <span className="text-fg font-medium">Featured projects</span> always lead.
-        </p>
-      </Reveal>
+      <div className="grid items-start gap-16 lg:grid-cols-[minmax(0,0.95fr)_minmax(24rem,1.05fr)] lg:gap-20">
+        <div>
+          <Reveal immediate>
+            <p className="eyebrow">Portfolio</p>
+          </Reveal>
+          <RevealLines
+            immediate
+            delay={0.1}
+            as="h1"
+            className="display-xl mt-6 font-semibold text-fg"
+            lines={["All Work"]}
+          />
+          <Reveal immediate delay={0.4}>
+            <p className="prose-measure mt-8">
+              Browse my <span className="ink-strong">client websites</span>,{" "}
+              <span className="ink-serif">academic research</span>, and{" "}
+              <span className="ink-chroma">independent and team projects</span>.
+            </p>
+          </Reveal>
+        </div>
+        <Reveal immediate delay={0.25}>
+          <FeaturedProjectCarousel />
+        </Reveal>
+      </div>
 
       <div className="mt-16">
         <ProjectsExplorer />

@@ -1,13 +1,15 @@
 "use client";
 
+import { flushSync } from "react-dom";
+
 import Image from "next/image";
-import { createPortal } from "react-dom";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GramophoneView } from "./GramophoneView";
 import type { GramophoneHandle } from "./GramophoneView";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import styles from "./record-player.module.css";
 import standLayouts from "./record-stand-layout.json";
+import { vinylTextureUrl } from "./vinyl-texture";
 
 export type Track = {
   title: string;
@@ -15,7 +17,9 @@ export type Track = {
   duration: string;
   art: string;
   spotifyId: string;
-  previewUrl: string;
+  previewUrl?: string;
+  streamUrl?: string;
+  streamLabel?: string;
   /** Optional local full-track MP3/M4A path (e.g. "/hobbies/audio/team.mp3"). */
   audioSrc?: string;
 };
@@ -76,7 +80,8 @@ function WidgetInner({
   const isExpanded = docked && expanded;
   const elapsedLabel = formatSeconds(currentTime);
   const totalLabel = duration > 0 ? formatSeconds(duration) : track.duration;
-  const statusText = playbackError ? "Unavailable" : playing ? "Now spinning" : "Paused";
+  const hasPreview = Boolean(track.audioSrc || track.previewUrl);
+  const statusText = playbackError ? "Unavailable" : playing ? "Now spinning" : hasPreview ? "Paused" : "Clean edit linked";
 
   return (
     <div
@@ -93,6 +98,7 @@ function WidgetInner({
               type="button"
               className={styles.widgetBigArt}
               onClick={onToggle}
+              disabled={!hasPreview}
               aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
             >
               <Image src={track.art} alt="" fill sizes="320px" />
@@ -116,11 +122,11 @@ function WidgetInner({
                 <input
                   type="range"
                   min={0}
-                  max={100}
-                  value={Math.round(progress * 100)}
+                  max={1000}
+                  value={Math.round(progress * 1000)}
                   disabled={!canSeek}
                   aria-label={`Seek position in ${track.title}`}
-                  onChange={(event) => onSeek(event.currentTarget.valueAsNumber / 100)}
+                  onChange={(event) => onSeek(event.currentTarget.valueAsNumber / 1000)}
                 />
               </div>
               <div className={styles.widgetTimeRow}>
@@ -139,6 +145,7 @@ function WidgetInner({
             type="button"
             className={styles.widgetThumb}
             onClick={onToggle}
+            disabled={!hasPreview}
             aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
           >
             <Image src={track.art} alt="" fill sizes="56px" />
@@ -172,6 +179,7 @@ function WidgetInner({
               type="button"
               className={styles.widgetIconBtn}
               onClick={onToggle}
+              disabled={!hasPreview}
               aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
               title={playing ? "Pause" : "Play"}
             >
@@ -183,14 +191,18 @@ function WidgetInner({
             </button>
           )}
           <a
-            href={`https://open.spotify.com/track/${track.spotifyId}`}
+            href={track.streamUrl ?? `https://open.spotify.com/track/${track.spotifyId}`}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.spotifyLink}
-            aria-label={`Open ${track.title} by ${track.artist} on Spotify`}
-            title="Open in Spotify"
+            aria-label={`Open ${track.title} by ${track.artist} on ${track.streamLabel ?? "Spotify"}`}
+            title={`Open in ${track.streamLabel ?? "Spotify"}`}
           >
-            <SpotifyMark className={styles.spotifyIcon} />
+            {track.streamUrl ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.spotifyIcon}>
+                <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : <SpotifyMark className={styles.spotifyIcon} />}
           </a>
           {docked && (
             <>
@@ -234,11 +246,11 @@ function WidgetInner({
           <input
             type="range"
             min={0}
-            max={100}
-            value={Math.round(progress * 100)}
+            max={1000}
+            value={Math.round(progress * 1000)}
             disabled={!canSeek}
             aria-label={`Seek position in ${track.title}`}
-            onChange={(event) => onSeek(event.currentTarget.valueAsNumber / 100)}
+            onChange={(event) => onSeek(event.currentTarget.valueAsNumber / 1000)}
           />
         </div>
       )}
@@ -248,10 +260,11 @@ function WidgetInner({
 
 export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const standSlots = standLayouts[3];
+  const [vinylSurface, setVinylSurface] = useState<string>();
+  useEffect(() => { setVinylSurface(vinylTextureUrl()); }, []);
   const [hoveredAlbum, setHoveredAlbum] = useState<number | null>(null);
   const [focusedAlbum, setFocusedAlbum] = useState<number | null>(null);
   const reduce = useReducedMotionSafe();
-  const [mounted, setMounted] = useState(false);
 
   const [current, setCurrent] = useState<number | null>(null);
   const [cueingIndex, setCueingIndex] = useState<number | null>(null);
@@ -265,7 +278,6 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [isDocked, setIsDocked] = useState(false);
   const [expanded, setExpanded] = useState(false);
 
   const [canSeek, setCanSeek] = useState(false);
@@ -275,8 +287,6 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const deckRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   const gramophoneRef = useRef<GramophoneHandle | null>(null);
-  const widgetSourceRef = useRef<HTMLDivElement>(null);
-  const widgetFlightRef = useRef<HTMLDivElement>(null);
   const vinylRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const recordFlightRef = useRef<Animation | null>(null);
   const slideTimerRef = useRef(0);
@@ -285,11 +295,6 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const tokenRef = useRef(0);
   const selectedRef = useRef<number | null>(null);
   const isCueing = cueingIndex !== null;
-  const playingRef = useRef(false);
-  playingRef.current = playing;
-  const scheduleFlightRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -302,134 +307,6 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
   }, []);
 
   const track = current !== null ? tracks[current] : null;
-  const hasTrack = track !== null;
-
-  /* HeroSocials-style scroll flight:
-     - Undocked: tracks widgetSourceRef under the turntable via translate3d(from.left, from.top, 0).
-     - Docked: pinned via native CSS `right: 1rem; bottom: 1rem;` (`data-pinned`) so it locks
-       flush into the bottom-right corner and expands straight upward when opened. */
-  useLayoutEffect(() => {
-    const source = widgetSourceRef.current;
-    const floating = widgetFlightRef.current;
-    const deck = deckRef.current;
-    if (!mounted || !hasTrack || !source || !floating || !deck) {
-      scheduleFlightRef.current = null;
-      setIsDocked(false);
-      setExpanded(false);
-      return;
-    }
-
-    let frame = 0;
-    let initialized = false;
-    let docked = false;
-    let animation: Animation | null = null;
-
-    const update = () => {
-      frame = 0;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const from = source.getBoundingClientRect();
-      const deckRect = deck.getBoundingClientRect();
-      if (!from.width) return;
-
-      const headerBottom =
-        document.querySelector<HTMLElement>("[data-site-header]")?.getBoundingClientRect().bottom ?? 72;
-
-      const scrolledAway = deckRect.bottom < headerBottom + 40 || deckRect.top > window.innerHeight - 60;
-      const shouldDock = scrolledAway && (playingRef.current || docked);
-
-      floating.style.visibility = "visible";
-
-      if (!initialized || reduced) {
-        animation?.cancel();
-        animation = null;
-        if (shouldDock) {
-          floating.setAttribute("data-pinned", "");
-          floating.style.width = "";
-          floating.style.transform = "";
-        } else {
-          floating.removeAttribute("data-pinned");
-          floating.style.width = `${from.width}px`;
-          floating.style.transform = `translate3d(${from.left}px, ${from.top}px, 0)`;
-        }
-      } else if (shouldDock !== docked) {
-        const firstRect = floating.getBoundingClientRect();
-        animation?.cancel();
-
-        if (shouldDock) {
-          // Pin to bottom-right via CSS and FLIP-animate from the turntable slot into place.
-          floating.setAttribute("data-pinned", "");
-          floating.style.width = "";
-          floating.style.transform = "";
-          const lastRect = floating.getBoundingClientRect();
-          const dx = firstRect.left - lastRect.left;
-          const dy = firstRect.top - lastRect.top;
-          const active = floating.animate(
-            [
-              { transform: `translate3d(${dx}px, ${dy}px, 0)`, width: `${firstRect.width}px` },
-              { transform: "translate3d(0, 0, 0)", width: `${lastRect.width}px` },
-            ],
-            { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-          );
-          animation = active;
-          active.onfinish = () => {
-            if (animation === active) animation = null;
-          };
-        } else {
-          // Unpin back to top:0/left:0 and FLIP-animate from bottom-right back under the turntable.
-          floating.removeAttribute("data-pinned");
-          floating.style.width = `${from.width}px`;
-          const destTransform = `translate3d(${from.left}px, ${from.top}px, 0)`;
-          floating.style.transform = destTransform;
-          const active = floating.animate(
-            [
-              { transform: `translate3d(${firstRect.left}px, ${firstRect.top}px, 0)`, width: `${firstRect.width}px` },
-              { transform: destTransform, width: `${from.width}px` },
-            ],
-            { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-          );
-          animation = active;
-          active.onfinish = () => {
-            if (animation === active) animation = null;
-          };
-        }
-      } else if (!shouldDock && !animation) {
-        floating.style.width = `${from.width}px`;
-        floating.style.transform = `translate3d(${from.left}px, ${from.top}px, 0)`;
-      }
-
-      if (docked !== shouldDock) {
-        docked = shouldDock;
-        setIsDocked(shouldDock);
-        if (!shouldDock) setExpanded(false);
-      }
-      initialized = true;
-    };
-
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    scheduleFlightRef.current = schedule;
-
-    const observer = new ResizeObserver(schedule);
-    observer.observe(source);
-    observer.observe(deck);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    update();
-
-    return () => {
-      scheduleFlightRef.current = null;
-      cancelAnimationFrame(frame);
-      animation?.cancel();
-      observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [mounted, hasTrack]);
-
-  useEffect(() => {
-    scheduleFlightRef.current?.();
-  }, [playing, current]);
 
   const placeRecord = useCallback((index: number | null, isLanded: boolean) => {
     platterRef.current = index;
@@ -491,6 +368,7 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
 
       const clone = document.createElement("div");
       clone.className = styles.flyRecord;
+      clone.style.backgroundImage = `url(${vinylTextureUrl()})`;
       const label = document.createElement("img");
       label.src = tracks[index].art;
       label.alt = "";
@@ -501,31 +379,31 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       const box = arc ? home : new DOMRect(to.left, to.top, to.width, to.width);
       const sy = to.height / box.width;
       if (arc) {
-        const dx = to.left - home.left;
-        const dy = to.top - home.top;
-        const sx = to.width / home.width;
-        const lift = Math.min(160, Math.abs(dx) * 0.25 + 60);
-        const mid = 1 + (sx - 1) * 0.55 + 0.08;
-        const sleeveFrame = {
-          transform: "translate(0px, 0px) scale(1, 1) rotate(0deg)",
-          filter: "drop-shadow(0 10px 18px rgb(0 0 0 / .45))",
-        };
-        const platterFrame = {
-          transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy}) rotate(${360 + angle}deg)`,
-          filter: "drop-shadow(0 4px 6px rgb(0 0 0 / .5))",
-        };
-        const midFrame = {
-          offset: toPlatter ? 0.55 : 0.45,
-          transform: `translate(${dx * 0.55}px, ${dy * 0.55 - lift}px) scale(${mid}, ${mid}) rotate(220deg)`,
-          filter: "drop-shadow(0 40px 40px rgb(0 0 0 / .4))",
-        };
-        keyframes = toPlatter ? [sleeveFrame, midFrame, platterFrame] : [platterFrame, midFrame, sleeveFrame];
-        durationMs = toPlatter ? 950 : 900;
+        const startX = home.left + home.width / 2;
+        const startY = home.top + home.height / 2;
+        const endX = to.left + to.width / 2;
+        const endY = to.top + to.height / 2;
+        const lift = Math.min(150, Math.abs(endX - startX) * .22 + 50);
+        // One continuous cubic arc, centred on the disc rather than its corner.
+        keyframes = Array.from({ length: 61 }, (_, i) => {
+          const t = i / 60, u = 1 - t;
+          const x = u*u*u*startX + 3*u*u*t*(startX+(endX-startX)*.35) + 3*u*t*t*endX + t*t*t*endX;
+          const y = u*u*u*startY + 3*u*u*t*(startY-lift) + 3*u*t*t*(endY-lift*.3) + t*t*t*endY;
+          const width = home.width + (to.width-home.width)*t;
+          const height = home.height + (to.height-home.height)*t;
+          return {
+            offset: t,
+            transform: `translate(${x-(box.left+box.width/2)}px, ${y-(box.top+box.width/2)}px) scale(${width/box.width}, ${height/box.width}) rotate(${(360+angle)*t}deg)`,
+          };
+        });
+        if (!toPlatter) keyframes = keyframes.reverse().map((frame, i) => ({ ...frame, offset: i/60 }));
+        durationMs = 1000;
       } else {
-        const above = { transform: `translateY(-40%) scale(1.15, ${sy * 1.15}) rotate(${angle}deg)`, opacity: 0 };
-        const seated = { transform: `translateY(0) scale(1, ${sy}) rotate(${angle}deg)`, opacity: 1 };
+        const centreOffset = (to.height - box.width) / 2;
+        const above = { transform: `translateY(${centreOffset - 80}px) scale(1.1, ${sy * 1.1}) rotate(${angle}deg)`, opacity: 0 };
+        const seated = { transform: `translateY(${centreOffset}px) scale(1, ${sy}) rotate(${angle}deg)`, opacity: 1 };
         keyframes = toPlatter ? [above, seated] : [seated, above];
-        durationMs = 520;
+        durationMs = 600;
       }
 
       Object.assign(clone.style, {
@@ -573,6 +451,30 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       const lift = -vinyl.offsetHeight * 0.42;
       const pulledOut = new DOMRect(rest.left + projection.c * lift, rest.top + projection.d * lift, rest.width, rest.height);
 
+      const room = deckRef.current?.closest(`.${styles.layout}`);
+      const platforms = Array.from(room?.querySelectorAll<HTMLElement>(`.${styles.catPlatform}`) ?? [])
+        .filter((platform) => platform.getBoundingClientRect().width > 0);
+      if (!reduce && gramophoneRef.current && platforms.length) {
+        const { retrieveRecord } = await import("./cat-courier");
+        if (!isCurrent()) return;
+        const carriedHome = await retrieveRecord(
+          gramophoneRef.current,
+          sleeve,
+          platforms,
+          tracks[index].art,
+          isCurrent,
+          () => {
+            vinyl.style.opacity = "0";
+            landedRef.current = false;
+            setLanded(false);
+            placeRecord(null, false);
+          },
+          () => settleVinyls(),
+          "to-sleeve",
+        );
+        if (carriedHome || !isCurrent() || platterRef.current !== index) return;
+      }
+
       await flyRecord(index, pulledOut, false, isCurrent, {
         onStart: () => {
           landedRef.current = false;
@@ -608,30 +510,54 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
         placeRecord(null, false);
         return;
       }
-      await sleep(380); // let the tonearm park first
+      // The arm parks immediately when a record is removed.
       if (!isCurrent()) return;
       await returnHome(prev, isCurrent);
     },
     [placeRecord, reduce, returnHome],
   );
 
-  const playAudio = useCallback((audio: HTMLAudioElement, token: number) => {
+  const playAudio = useCallback(async (audio: HTMLAudioElement, token: number) => {
+    flushSync(() => setArm("cued"));
+    // Observe the rendered arm position, including on slow or paused frames.
+    while (tokenRef.current === token && gramophoneRef.current?.needleReady() === false) {
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    }
+    if (tokenRef.current !== token || !landedRef.current || !audio.isConnected) return;
     setPlaybackError(false);
     void audio.play().catch(() => {
       if (tokenRef.current === token) setPlaybackError(true);
     });
   }, []);
 
+  const resumeAfterLift = useRef<number | null>(null);
+  const onLift = useCallback((up: boolean) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (up) {
+      resumeAfterLift.current = audio.paused ? null : tokenRef.current;
+      audio.pause();
+      setPlaying(false);
+    } else {
+      const token = resumeAfterLift.current;
+      resumeAfterLift.current = null;
+      if (token === tokenRef.current && landedRef.current) {
+        requestAnimationFrame(() => {
+          if (token === tokenRef.current && audio.isConnected) void playAudio(audio, token);
+        });
+      }
+    }
+  }, [playAudio]);
+
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || current === null || isCueing) return;
+    if (!audio || current === null || isCueing || !(tracks[current].audioSrc || tracks[current].previewUrl)) return;
     if (audio.paused) {
-      setArm("cued");
-      playAudio(audio, tokenRef.current);
+      void playAudio(audio, tokenRef.current);
     } else {
       audio.pause();
     }
-  }, [current, isCueing, playAudio]);
+  }, [current, isCueing, playAudio, tracks]);
 
   const seek = useCallback((ratio: number) => {
     const audio = audioRef.current;
@@ -667,14 +593,47 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
       setCurrentTime(0);
       setDuration(0);
 
-      // Start playback inside the click so mobile browsers can grant audio permission.
-      audio.src = tracks[index].audioSrc ?? tracks[index].previewUrl;
-      playAudio(audio, token);
+      audio.pause();
+      setPlaybackError(false);
+      const audioSource = tracks[index].audioSrc ?? tracks[index].previewUrl;
+      if (audioSource) {
+        audio.src = audioSource;
+        audio.load();
+      } else {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        setPlaybackError(false);
+      }
 
-      await clearPlatter(isCurrent);
+      const prev = landedRef.current ? platterRef.current : null;
+      const oldSleeve = prev === null ? null : vinylRefs.current[prev]?.previousElementSibling;
+      const previous = prev !== null && oldSleeve instanceof HTMLElement
+        ? { sleeve: oldSleeve, art: tracks[prev].art, pickup: () => placeRecord(null, false) }
+        : undefined;
+      if (reduce || !previous) await clearPlatter(isCurrent);
       if (!isCurrent()) return;
 
       if (!reduce) {
+        const sleeve = vinylRefs.current[index]?.previousElementSibling as HTMLElement | undefined;
+        const room = deckRef.current?.closest(`.${styles.layout}`);
+        const platforms = Array.from(room?.querySelectorAll<HTMLElement>(`.${styles.catPlatform}`) ?? []).filter(p => p.getBoundingClientRect().width);
+        if (sleeve && gramophoneRef.current && platforms.length) {
+          const { retrieveRecord } = await import("./cat-courier");
+          if (!isCurrent()) return;
+          const handled = await retrieveRecord(gramophoneRef.current, sleeve, platforms, tracks[index].art, isCurrent,
+            () => placeRecord(index, false), () => placeRecord(index, true), "to-player", previous);
+          if (!isCurrent()) return;
+          if (handled) {
+            placeRecord(index, true);
+            setCurrent(index);
+            if (audioSource) await playAudio(audio, token);
+            if (isCurrent()) setCueingIndex(null);
+            return;
+          }
+        }
+        if (previous) await clearPlatter(isCurrent);
+        if (!isCurrent()) return;
         setEjecting(index);
         await sleep(380);
         if (!isCurrent()) return;
@@ -686,7 +645,7 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
           await flyRecord(index, home, true, isCurrent, {
             onLand: async () => {
               placeRecord(index, true);
-              await sleep(60); // let the platter record draw before the flying one goes
+              await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
             },
           });
           if (!isCurrent()) return;
@@ -695,8 +654,8 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
 
       placeRecord(index, true);
       setCurrent(index);
-      setArm(audio.ended ? "rest" : "cued");
-      setCueingIndex(null);
+      if (audioSource) await playAudio(audio, token);
+      if (isCurrent()) setCueingIndex(null);
     },
     [clearPlatter, flyRecord, placeRecord, playAudio, reduce, settleVinyls, togglePlay, tracks],
   );
@@ -717,17 +676,22 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
     setDuration(0);
     setCanSeek(false);
     setPlaybackError(false);
-    setIsDocked(false);
     setExpanded(false);
     setArm("rest");
     await clearPlatter(() => tokenRef.current === token);
   }, [clearPlatter, settleVinyls]);
 
-  const captionIndex = hoveredAlbum ?? focusedAlbum ?? cueingIndex ?? current;
-  const captionAlbum = captionIndex === null ? null : tracks[captionIndex];
+  const activeIndex = current ?? cueingIndex;
+  const displayIndex = activeIndex ?? hoveredAlbum ?? focusedAlbum;
+  const displayAlbum = displayIndex === null ? null : tracks[displayIndex];
 
   return (
     <div className={styles.layout}>
+      <div className={styles.roomBackdrop} aria-hidden="true" />
+      <div className={styles.catTree} aria-hidden="true">
+        <div className={styles.catPlatform} data-level="0" />
+        <div className={styles.catPlatform} data-level="1" />
+      </div>
       <audio
         ref={audioRef}
         preload="none"
@@ -766,6 +730,7 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
             <GramophoneView
               art={platter !== null ? tracks[platter].art : undefined}
               showRecord={landed}
+              onLift={onLift}
               spinning={landed && playing && arm === "cued"}
               needle={arm === "cued" ? progress : null}
               reducedMotion={reduce}
@@ -782,56 +747,7 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
               )}
             </div>
           </div>
-          <div className={styles.controls}>
-            <span className={styles.led} aria-hidden="true" />
-            <span className={styles.speed}>33⅓</span>
-            <button
-              type="button"
-              className={styles.playButton}
-              onClick={togglePlay}
-              disabled={current === null}
-              aria-label={playing ? "Pause" : "Play"}
-            >
-              {playing ? (
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M4 2.8h2.8v10.4H4zm5.2 0H12v10.4H9.2z" fill="currentColor" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M4.2 2.6 13.4 8l-9.2 5.4z" fill="currentColor" />
-                </svg>
-              )}
-            </button>
-            <button type="button" className={styles.stopButton} onClick={stop} disabled={current === null && !isCueing}>
-              Lift
-            </button>
-          </div>
         </div>
-
-        {!track ? (
-          <div className={styles.nowPlaying} aria-live="polite">
-            <span className={styles.nowLabel}>Turntable</span>
-            <strong>{cueingIndex === null ? "Choose an album to hear a preview" : `Cueing ${tracks[cueingIndex].title}`}</strong>
-          </div>
-        ) : (
-          <div ref={widgetSourceRef} className={styles.widgetSlot} aria-hidden="true" inert>
-            <WidgetInner
-              track={track}
-              playing={playing}
-              progress={progress}
-              currentTime={currentTime}
-              duration={duration}
-              canSeek={canSeek}
-              playbackError={playbackError}
-              docked={false}
-              expanded={false}
-              onToggle={togglePlay}
-              onToggleExpand={() => {}}
-              onSeek={seek}
-              onClose={stop}
-            />
-          </div>
-        )}
       </div>
 
       <div className={styles.collection}>
@@ -839,10 +755,24 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
         <Image src="/hobbies/record-stand.webp" alt="" fill unoptimized loading="eager" sizes="(min-width: 1024px) 48vw, 95vw" aria-hidden="true" />
       <ol className={styles.standRecords} aria-label="Record collection">
         {tracks.map((t, index) => {
-          const slot = standSlots[index];
+          // Reflect each row and its projection, preserving reading order and artwork.
+          const slot = standSlots[index - index % 3 + 2 - index % 3];
+          const [a, b, c, d] = slot.matrix;
           const onDeck = platter === index;
+          const shelfRow = Math.floor(index / 3);
           return (
-            <li key={`${t.artist}-${t.title}`} className={styles.standSlot} style={{ left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, transform: `matrix(${slot.matrix.join(",")})` }}>
+            <li
+              key={`${t.artist}-${t.title}`}
+              className={styles.standSlot}
+              data-slot={index}
+              style={{
+                left: `${100 - slot.left - a * slot.width}%`,
+                top: `${slot.top + b * slot.width}%`,
+                width: `${slot.width}%`,
+                transform: `matrix(${[a, -b, -c, d, 0, 0].join(",")})`,
+                zIndex: shelfRow * 2 + 1,
+              }}
+            >
               <button
                 type="button"
                 className={styles.card}
@@ -870,6 +800,7 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
                       vinylRefs.current[index] = el;
                     }}
                     className={styles.vinyl}
+                    style={vinylSurface ? { backgroundImage: `url(${vinylSurface})` } : undefined}
                     aria-hidden="true"
                   >
                     <span className={styles.vinylLabel}>
@@ -882,30 +813,48 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
           );
         })}
       </ol>
-        <Image className={styles.standFront} src="/hobbies/record-stand-front.webp" alt="" fill unoptimized loading="eager" sizes="(min-width: 1024px) 48vw, 95vw" aria-hidden="true" />
+        {[
+          "inset(19% 0 66% 0)",
+          "inset(37% 0 48% 0)",
+          "inset(56% 0 29% 0)",
+          "inset(74% 0 11% 0)",
+        ].map((clipPath, tier) => (
+          <Image
+            key={clipPath}
+            className={styles.standFront}
+            style={{ zIndex: tier * 2 + 2, clipPath }}
+            src="/hobbies/record-stand-front.webp"
+            alt=""
+            fill
+            unoptimized
+            loading="eager"
+            sizes="(min-width: 1024px) 48vw, 95vw"
+            aria-hidden="true"
+          />
+        ))}
+        {[0, 1, 2, 3].map(row => (
+          <svg key={row} className={styles.rackLedge} viewBox="0 0 100 100"
+            style={{ zIndex: row * 2 + 2 }} aria-hidden="true">
+            <defs>
+              <linearGradient id={`oak-${row}`}>
+                <stop stopColor="#997554" />
+                <stop offset=".45" stopColor="#d5b493" />
+                <stop offset="1" stopColor="#ab8869" />
+              </linearGradient>
+            </defs>
+            <g transform={`translate(${24 - row * 4.19} ${20.6 + row * 18.39}) skewY(5)`}>
+              <path fill="#62452e" d="M0 0h61v1.35l-6 5H-6V5Z" />
+              <path fill={`url(#oak-${row})`} d="M0 0h61l-6 5H-6Z" />
+              <path fill="#936e50" d="M-6 5h61v1H-6Z" />
+              <path stroke="#e0bd99" strokeWidth=".22" d="M-6 5h61" />
+              <path data-rail={row} d="M-3 2.5h61" fill="none" />
+            </g>
+          </svg>
+        ))}
       </div>
       <div className={styles.albumCaption} aria-live="polite" aria-atomic="true">
-        {captionAlbum ? (
-          <>
-            <strong>{captionAlbum.title}</strong>
-            <span>{captionAlbum.artist} · {captionAlbum.duration}{captionIndex === current ? playing ? " · Playing" : " · On deck" : ""}</span>
-          </>
-        ) : (
-          <><strong>Pick a record</strong><span>Select an album to play it on the gramophone.</span></>
-        )}
-      </div>
-      </div>
-
-      {mounted &&
-        track &&
-        createPortal(
-          <div
-            ref={widgetFlightRef}
-            className={styles.widgetFlight}
-            style={{ visibility: "hidden" }}
-            role="region"
-            aria-label="Now playing"
-          >
+        {displayAlbum && track ? (
+          <div className={styles.widgetFlight} role="region" aria-label="Now playing">
             <WidgetInner
               track={track}
               playing={playing}
@@ -914,16 +863,20 @@ export function RecordPlayer({ tracks }: { tracks: Track[] }) {
               duration={duration}
               canSeek={canSeek}
               playbackError={playbackError}
-              docked={isDocked}
+              docked
               expanded={expanded}
               onToggle={togglePlay}
               onToggleExpand={() => setExpanded((v) => !v)}
               onSeek={seek}
               onClose={stop}
             />
-          </div>,
-          document.body,
+          </div>
+        ) : (
+          <><strong>Pick a record</strong><span>Select an album to play it on the gramophone.</span></>
         )}
+      </div>
+      </div>
+
     </div>
   );
 }

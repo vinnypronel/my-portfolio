@@ -37,7 +37,7 @@ export default function ContactPage() {
               I&rsquo;m open to{" "}
               <span className="ink-strong">summer 2027 internships &amp; new grad roles</span>
               , as well as <span className="ink-serif">research collaborations</span>. If
-              you run a business and need <span className="ink-strong">a site or a booking flow</span>{" "}
+              you run a business and need <span className="ink-chroma">a site or a booking flow</span>{" "}
               built, that still goes right here too.
             </p>
           </Reveal>

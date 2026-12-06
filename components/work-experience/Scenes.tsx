@@ -184,7 +184,7 @@ export const scenes = [
   {
     id: "adzio",
     project: "Adzio",
-    role: "Co-founder & developer",
+    role: "Website developer",
     contribution: "Built the agency site, its GSAP sequences, and its animated button system.",
     Hero: AdzioHero,
     peek: { title: "Leading platforms. One campaign.", platforms: ["Google", "Meta", "Shopify", "Stripe"] },

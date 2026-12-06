@@ -11,44 +11,54 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Vincent",
   description:
-    "Vincent Pronel is a first-generation computer science senior at Kean University. The $250 computer, the wrong major, five paying clients, and two conference presentations.",
+    "Vincent Pronel is a first-generation computer science senior at Kean University building production software, researching HCI and data, and working with paying clients.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Vincent · Vincent Pronel",
     description:
-      "First generation, learning by building. How a $250 Christmas build turned into five paying clients and two conference presentations.",
+      "First generation, learning by building. From a wrong major to production software, paying clients, and conference presentations.",
     images: ["/opengraph-image"],
   },
 };
 
-/**
- * Roles held this year. Active ones carry no marker; anything finished gets a
- * `completed` label so a wrapped-up role never reads as if it's still running.
- */
-const roles: { title: string; detail: string; completed?: string }[] = [
+const roles = [
   {
     title: `Founder, ${site.studio}`,
+    dates: "Jan 2026 – present",
+    logo: "/about/headshot.jpg",
+    organization: "Vincent Pronel",
     detail:
       "Design, build, and maintenance of production sites and booking platforms for New Jersey businesses",
   },
   {
     title: "Researcher, IUSE Scholars Academy",
+    dates: "May 2026 – present",
+    logo: "/about/education/nsf.png",
+    organization: "National Science Foundation",
     detail: "Data-driven economic research, advised by Prof. Paolien Wang",
   },
   {
     title: "Lead Web Developer, Kean WiCyS",
+    dates: "Jan 2026 – present",
+    logo: "/work-experience/wicys-logo.webp",
+    organization: "WiCyS",
     detail:
-      "E-board role; building and maintaining the chapter's official site, its events and announcements system, and its resource hub",
+      "Building and maintaining the chapter's official site, its events and announcements system, and its resource hub",
   },
   {
     title: "Peer mentor and tutor, Code Samurai",
+    dates: "Jan 2026 – present",
+    logo: "/about/code-samurai-horizontal.png",
+    organization: "Kean University",
     detail: "Mentoring fellow CS students",
   },
   {
     title: "Data Visualization and Analytics Intern, GSSRP",
+    dates: "Jul 6–30, 2026 · Completed",
+    logo: "/about/education/kean.png",
+    organization: "Kean University",
     detail:
       "Led daily labs under Dr. Ching-yu Huang, teaching 5 high school students SQL, PHP, MySQL, JavaScript, and Google Charts, from raw datasets to deployed database-driven sites",
-    completed: "Completed · Jul 6 to 30, 2026",
   },
 ];
 
@@ -70,9 +80,9 @@ const education = [
 ];
 
 const educationLogos = [
-  { file: "kean.png", alt: "Kean University", width: 500, height: 136, tile: "bg-[#003057]" },
-  { file: "ur2phd.png", alt: "CRA UR2PhD", width: 540, height: 159, tile: "bg-ink-900/60" },
-  { file: "codepath.png", alt: "CodePath", width: 520, height: 48, tile: "bg-ink-900/60" },
+  { file: "kean.png", alt: "Kean University", width: 500, height: 136 },
+  { file: "ur2phd.png", alt: "CRA UR2PhD", width: 540, height: 159 },
+  { file: "codepath.png", alt: "CodePath", width: 520, height: 48 },
 ];
 
 /* Photos from the UR2PhD showcase in New Orleans. Square crops live in
@@ -93,12 +103,6 @@ const newOrleans = [
 ];
 
 const timeline: readonly Milestone[] = [
-  {
-    when: "Age 12",
-    title: "A PC built for mods",
-    graphic: "computer",
-    what: "Asked for computer parts for Christmas and built a $250 PC with my older brother, to play game mods on.",
-  },
   {
     when: "Freshman year",
     title: "Kean, by a different route",
@@ -168,36 +172,7 @@ const tradingCards = [
   { name: "Raikou ex", src: "/about/raikou-ex.webp", alt: "Raikou ex Pokémon card", scale: 1 },
 ];
 
-/* Static on purpose. A Spotify embed is a third-party iframe that fights the
-   theme and costs more than it returns.
-   Covers come from the iTunes Search API, which returns the artwork for the
-   actual release, and are stored at 300px in /public/about/. A row without
-   `art` falls back to a marked tile, so a new track can be added before its
-   cover is.
-   PLACEHOLDER: to link a row out, add `href` and wrap the title in an <a>. */
-const onRepeat: { title: string; artist: string; duration: string; art?: string }[] = [
-  { title: "Team", artist: "Lorde", duration: "3:13", art: "/about/art-team.jpg" },
-  {
-    title: "Semi-Charmed Life",
-    artist: "Third Eye Blind",
-    duration: "4:28",
-    art: "/about/art-semi-charmed-life.jpg",
-  },
-  { title: "Landslide", artist: "Fleetwood Mac", duration: "3:19", art: "/about/art-landslide.jpg" },
-  {
-    title: "We Are the People",
-    artist: "Empire of the Sun",
-    duration: "4:27",
-    art: "/about/art-we-are-the-people.jpg",
-  },
-  { title: "Vienna", artist: "Billy Joel", duration: "3:33", art: "/about/art-vienna.jpg" },
-  {
-    title: "Can’t Take My Eyes Off You",
-    artist: "Frankie Valli",
-    duration: "3:23",
-    art: "/about/art-cant-take-my-eyes-off-you.jpg",
-  },
-];
+
 
 function StoryFigure({ src, alt, caption, href }: {
   src: string;
@@ -234,9 +209,10 @@ export default function AboutPage() {
           <Reveal immediate delay={0.45}>
             <div className="prose-measure mt-10 flex flex-col gap-5">
               <p>
-                I&rsquo;m <span className="text-fg font-medium">{site.fullName}</span>, a{" "}
+                I&rsquo;m <span className="ink-strong">{site.fullName}</span>, a{" "}
                 <span className="ink-code">computer science</span> senior at{" "}
-                <span className="ink-navy">{site.school}</span>, graduating {site.graduation}. Neither of my
+                <span className="ink-navy">{site.school}</span>, graduating{" "}
+                <span className="ink-mono">{site.graduation}</span>. Neither of my
                 parents went to college. College was never discussed in my house. It
                 didn&rsquo;t mean anything there.
               </p>
@@ -270,70 +246,21 @@ export default function AboutPage() {
 
       <AboutTimeline milestones={timeline} />
 
-      {/* The machine */}
-      <section aria-labelledby="machine-title" className="mt-24">
-        <SectionHeading id="machine-title" title="It started with a $250 PC." />
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <div className="prose-measure flex flex-col gap-5">
-              <p>
-                When I was twelve I asked for computer parts for Christmas. My
-                older brother helped me put them together, and the result was a
-                $250 machine I built to play video game mods on. He isn&rsquo;t
-                the reason I ended up in software, but if it weren&rsquo;t for
-                him I don&rsquo;t know that I&rsquo;d ever have built that
-                computer at all.
-              </p>
-              <p>
-                I learned nearly everything I know on that desktop, upgrading it
-                piece by piece over the years, alongside a laptop my father
-                passed down to me for school. Not a lab machine, not a
-                university loaner. The one I assembled myself and kept
-                assembling.
-              </p>
-              <p>
-                The first thing I ever built that made me think I could do this
-                was a storefront website in TECH1010: plain HTML, CSS, and
-                JavaScript, hosted for the class. It was a fake shop. Four years
-                later I built a real one, with accounts and money moving through
-                it, for a coffee roaster in Union.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* PLACEHOLDER: a photo of the desktop, the desk, or the current
-              setup belongs here. Drop it in /public/about/setup.jpg and
-              replace this block with an <Image> of the same aspect ratio.
-              This page argues that the machine matters; it should show it. */}
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <div
-              role="img"
-              aria-label="Photo of the desktop build, coming soon"
-              className="flex aspect-[4/3] items-end rounded-[6px] border border-dashed border-line-strong bg-ink-900 p-5"
-            >
-              <span className="font-mono text-[10px] tracking-[0.14em] text-fg-faint uppercase">
-                The desk / photo pending
-              </span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* The wrong major */}
-      <section aria-labelledby="major-title" className="mt-24 grid items-start gap-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+      <section aria-labelledby="major-title" className="mt-24 grid items-start gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-12">
         <div>
           <SectionHeading id="major-title" title="The wrong major, the right turn." />
           <Reveal>
             <div className="prose-measure mt-8 flex flex-col gap-5">
               <p>
-                I came to Kean to be a computer engineer. I wanted to work with
+                I came to Kean to be a <span className="ink-serif">computer engineer</span>. I wanted to work with
                 hardware. When I got here they told me I&rsquo;d missed the proper
                 application window for that program, so they put me in my second
-                choice, computer science, and I genuinely did not know what that
+                choice, <span className="ink-code">computer science</span>, and I genuinely did not know what that
                 was. I rode it out.
               </p>
               <p>
-                First week of an intro Python course there were seniors in the
+                First week of an intro <span className="ink-code">Python</span> course there were seniors in the
                 room, because it counted as an elective, and they were asking my
                 buddy and me for help. I spent that week doubting myself and
                 seriously reconsidering whether this was the major for me.
@@ -343,13 +270,13 @@ export default function AboutPage() {
                 wasn&rsquo;t going to start there.
               </p>
               <p>
-                So I stayed. I&rsquo;m now approaching my final semester, and I
+                So I stayed. I&rsquo;m now <span className="ink-strong">approaching my final semester</span>, and I
                 could not be happier about the way that form closing turned out.
               </p>
             </div>
           </Reveal>
         </div>
-        <StoryFigure src="/work-experience/wicys-poster.webp" alt="Kean University campus at dusk" caption="Kean University, Union, NJ" />
+        <StoryFigure src="/about/kean-campus.jpg" alt="Kean University campus in Union, New Jersey at dusk" caption="Kean University, Union, NJ" />
       </section>
 
       {/* What it cost */}
@@ -360,18 +287,18 @@ export default function AboutPage() {
             <div className="prose-measure flex flex-col gap-5">
               <p>
                 Money has been the reason I couldn&rsquo;t do things a lot of
-                the time. I couldn&rsquo;t go to PyCon in California last year,
+                the time. I couldn&rsquo;t go to <span className="ink-mono">PyCon</span> in California last year,
                 and I can&rsquo;t go to the one coming up either. That is the
                 kind of thing that doesn&rsquo;t show up anywhere on a
-                transcript, and it is most of what being first generation
-                actually feels like.
+                transcript, and it is most of{" "}
+                <span className="ink-serif">what being first generation actually feels like</span>.
               </p>
               <p>
                 Before any of this was a career, it was whatever paid. Most of
                 it was looking after other people&rsquo;s kids, and some of it
                 was serving dinner to people much older than me. I&rsquo;d put
-                those years up against any internship for teaching me how to
-                talk to a client who is upset and short on time.
+                those years up against any internship for teaching me how to{" "}
+                <span className="ink-strong">talk to a client who is upset and short on time</span>.
               </p>
             </div>
           </Reveal>
@@ -397,18 +324,19 @@ export default function AboutPage() {
               <p>
                 It took me a while to see how much I&rsquo;d picked up from my
                 parents. They both sell for a living, and watching them gave me
-                the nerve to walk into a room and make the case for what I could
-                build.
+                the nerve to walk into a room and{" "}
+                <span className="ink-serif">make the case for what I could build</span>.
               </p>
               <p>
-                Day&rsquo;s Ice Cream was my first paying client. I built the
-                owner a site he could update himself. For AIO Training, I
+                <span className="ink-strong">Day&rsquo;s Ice Cream</span> was my first paying client. I built the
+                owner a site he could update himself. For <span className="ink-strong">AIO Training</span>, I
                 replaced manual scheduling with online booking and payments.
-                For Tedi&rsquo;s Hair Studio, I built a site where people could
+                For <span className="ink-strong">Tedi&rsquo;s Hair Studio</span>, I built a site where people could
                 see the studio&rsquo;s cuts, read reviews, and book an appointment.
               </p>
               <p>
-                Deaf Shark Coffee was the first client I won with a cold pitch.
+                <span className="ink-strong">Deaf Shark Coffee</span> was the first client I won with{" "}
+                <span className="ink-chroma">a cold pitch</span>.
                 I walked into the shop in Union without an introduction and
                 pitched a site where customers could place orders online and
                 see their order history.
@@ -432,30 +360,24 @@ export default function AboutPage() {
 
       {/* Roles */}
       <section aria-labelledby="roles-title" className="mt-24">
-        <SectionHeading id="roles-title" title="Five roles this year." />
-        <ul className="mt-12 flex flex-col divide-y divide-line border-y border-line">
+        <div className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
+          <h2 id="roles-title" className="display-md font-semibold text-fg">Five roles in 2026.</h2>
+          <a href="/timeline" className="inline-flex items-center gap-6 border border-current px-5 py-3 font-mono text-sm font-semibold hover:text-accent">
+            View full timeline <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <ul className="mt-8 divide-y divide-line border-y border-line">
           {roles.map((role, i) => (
             <li key={role.title}>
               <Reveal delay={i * 0.05}>
-                <div className="grid gap-3 py-6 sm:grid-cols-12 sm:gap-8">
-                  <span className="font-mono text-xs text-fg-faint sm:col-span-1">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p
-                    className={`text-lg font-semibold sm:col-span-4 ${
-                      role.completed ? "text-fg-soft" : "text-fg"
-                    }`}
-                  >
-                    {role.title}
-                  </p>
-                  <div className="sm:col-span-7">
-                    <p className="text-sm leading-relaxed text-fg-soft">{role.detail}</p>
-                    {role.completed && (
-                      <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-fg-faint uppercase">
-                        {role.completed}
-                      </p>
-                    )}
+                <div className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-x-5 gap-y-3 py-6 lg:grid-cols-[6rem_1fr_1.4fr] lg:gap-x-10">
+                  <Image src={role.logo} alt={role.organization} width={96} height={56}
+                    className={`mx-auto h-12 w-full object-contain lg:h-14 ${role.logo.endsWith("kean.png") ? "brightness-0" : ""} ${role.logo.includes("code-samurai") ? "scale-125 lg:scale-150" : ""}`} />
+                  <div>
+                    <h3 className="text-lg leading-snug font-semibold text-fg">{role.title}</h3>
+                    <p className="mt-2 font-mono text-xs tracking-wide text-fg-soft">{role.dates}</p>
                   </div>
+                  <p className="col-span-2 text-sm leading-relaxed text-fg-soft sm:col-span-1 sm:col-start-2 lg:col-start-3">{role.detail}</p>
                 </div>
               </Reveal>
             </li>
@@ -480,19 +402,19 @@ export default function AboutPage() {
             <SectionHeading id="education-title" title="Education and training." />
             <Reveal delay={0.08}>
               <ul aria-label="Education and research organizations" className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4">
-                {educationLogos.map(({ file, alt, width, height, tile }) => (
-                  <li key={file} className={`flex min-h-24 items-center justify-center rounded-lg border border-line px-3 py-5 sm:px-5 ${tile}`}>
+                {educationLogos.map(({ file, alt, width, height }) => (
+                  <li key={file} className={`flex min-h-24 items-center justify-center px-3 py-5 sm:px-5`}>
                     <Image
                       src={`/about/education/${file}`}
                       alt={alt}
                       width={width}
                       height={height}
                       sizes="(min-width: 640px) 160px, 36vw"
-                      className="h-auto w-full max-w-40"
+                      className={`h-auto w-full max-w-40 ${file === "kean.png" ? "brightness-0" : ""}`}
                     />
                   </li>
                 ))}
-                <li className="flex min-h-24 items-center justify-center gap-2 rounded-lg border border-line bg-ink-900/60 px-3 py-4 sm:gap-3 sm:px-5">
+                <li className="flex min-h-24 items-center justify-center gap-2 px-3 py-4 sm:gap-3 sm:px-5">
                   <Image
                     src="/about/education/nsf.png"
                     alt="U.S. National Science Foundation"
@@ -555,130 +477,33 @@ export default function AboutPage() {
 
       {/* Hobbies */}
       <section aria-labelledby="offline-title" className="mt-24">
-        <SectionHeading id="offline-title" title="Cards, baseball, and music." />
-        <div className="mt-9 grid gap-12 sm:mt-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <div className="prose-measure flex flex-col gap-5">
-              <p>
-                I collect Pokemon and sports cards, and I resell product and
-                cards I no longer want. It scratches exactly the same itch as
-                the client work: find the thing people undervalue, know why it
-                is worth more than they think, and make the trade.
-              </p>
-              <p>
-                Otherwise it&rsquo;s baseball first and football second. Yankees
-                and Giants. I grew up in Bayville, moved to Old Bridge, and
-                I&rsquo;ve been in Elizabeth since I started college. None of
-                those places mean a great deal to me. I just want to get us out
-                comfortably.
-              </p>
-            </div>
-            <ul aria-label="Pokémon and sports cards" className="mt-6 grid max-w-[20rem] grid-cols-3 gap-3 sm:mt-7 sm:max-w-[28rem] sm:gap-4">
-              {tradingCards.map((card) => (
-                <li key={card.src} className="min-w-0">
-                  <TiltCard {...card} />
+        <div className="grid items-center gap-10 border-t border-line py-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <p className="eyebrow">Outside of work</p>
+            <h2 id="offline-title" className="display-md mt-4 font-semibold">Cards, baseball, and music.</h2>
+            <p className="prose-measure mt-5 max-w-[45ch]">
+              I collect and trade Pok&eacute;mon and sports cards, root for the Yankees and Giants,
+              and keep Lorde and Fleetwood Mac in rotation. Pick a record in my listening room
+              and the cat will put it on for you.
+            </p>
+            <Link href="/hobbies" scroll className="mt-7 inline-flex items-center gap-6 border border-current px-5 py-3 font-mono text-sm font-semibold hover:text-accent">
+              View all hobbies <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </Reveal>
+          <div className="relative isolate mx-auto aspect-[8/5] w-full max-w-xl">
+            <div aria-hidden="true" className="absolute top-0 right-[4%] aspect-square w-[48%] rounded-full shadow-xl"
+              style={{ background: "linear-gradient(125deg, transparent 30%, #ffffff30, transparent 70%), repeating-radial-gradient(#141415 0 2px, #333 2px 3px)" }} />
+            <Image src="/about/art-landslide.jpg" alt="Fleetwood Mac album sleeve" width={300} height={300}
+              className="absolute top-[3%] right-[23%] w-[48%] rotate-6 shadow-xl" />
+            <ul aria-label="Cards from my collection" className="absolute bottom-[4%] left-[4%] flex w-[72%] items-end">
+              {tradingCards.map((card, i) => (
+                <li key={card.src} className="relative w-[36%] shrink-0 hover:z-10"
+                  style={{ marginLeft: i ? "-6%" : 0, transform: `rotate(${(i - 1) * 9}deg)` }}>
+                  <TiltCard {...card} caption={false} />
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5 lg:-mt-6 lg:-ml-6 lg:self-center">
-            {/* Built as a dark panel rather than four Spotify iframes. Real
-                embeds are third-party frames that would undo the page-weight
-                work, and they impose their own colours on a warm page. This
-                borrows the track-list shape instead. */}
-            <div className="rounded-[10px] bg-dark p-5 text-dark-fg sm:p-6 lg:p-7">
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-dark-accent"
-                >
-                  <svg viewBox="0 0 24 24" className="size-4 translate-x-px" fill="var(--color-dark)">
-                    <path d="M8 5.5v13l11-6.5z" />
-                  </svg>
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[11px] tracking-[0.18em] text-dark-fg-soft uppercase">
-                    On repeat while I work
-                  </p>
-                  <p className="mt-0.5 text-sm text-dark-fg">{onRepeat.length} tracks</p>
-                </div>
-
-                {/* Spotify's mark, in their green, unmodified, which is what
-                    their brand guidelines ask for. PLACEHOLDER: this is not
-                    linked to anything yet. Give it the playlist URL and wrap
-                    it in an <a>, otherwise the mark implies a connection to
-                    Spotify that the card does not actually have. */}
-                <svg
-                  viewBox="0 0 24 24"
-                  role="img"
-                  aria-label="Spotify"
-                  className="size-6 shrink-0"
-                  fill="#1DB954"
-                >
-                  <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.24-.899-.6-.12-.421.24-.781.6-.901 4.561-1.021 8.52-.6 11.64 1.32.42.18.479.659.241 1.082zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
-                </svg>
-              </div>
-
-              <ol className="mt-5 flex flex-col">
-                {onRepeat.map((track, i) => (
-                  <li
-                    key={track.title}
-                    className="group flex items-center gap-2 rounded-[6px] px-2 py-2 transition-colors duration-200 hover:bg-dark-soft sm:gap-3 lg:py-2.5"
-                  >
-                    <span className="w-4 shrink-0 text-right font-mono text-[11px] text-dark-fg-soft tabular-nums">
-                      {i + 1}
-                    </span>
-
-                    {/* `block` matters on the art wrapper: a bare span is
-                        display:inline, so the size utilities never apply, the
-                        box collapses and a `fill` image never loads. */}
-                    {track.art ? (
-                      <span className="relative block size-9 shrink-0 overflow-hidden rounded-[3px] sm:size-10 lg:size-11">
-                        <Image
-                          src={track.art}
-                          alt={`${track.title} by ${track.artist}, album artwork`}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                        />
-                      </span>
-                    ) : (
-                      <span
-                        aria-hidden
-                        className="flex size-9 shrink-0 items-center justify-center rounded-[3px] bg-dark-soft sm:size-10 lg:size-11"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="size-4"
-                          fill="none"
-                          stroke="var(--color-dark-fg-soft)"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                        >
-                          <path d="M9 18V5l10-2v13" />
-                          <circle cx="6.5" cy="18" r="2.5" />
-                          <circle cx="16.5" cy="16" r="2.5" />
-                        </svg>
-                      </span>
-                    )}
-
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm text-dark-fg">{track.title}</span>
-                      <span className="block truncate text-[13px] text-dark-fg-soft">
-                        {track.artist}
-                      </span>
-                    </span>
-                    <time
-                      dateTime={`PT${track.duration.replace(":", "M")}S`}
-                      className="shrink-0 text-right font-mono text-[11px] text-dark-fg-soft tabular-nums sm:text-xs"
-                    >
-                      {track.duration}
-                    </time>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

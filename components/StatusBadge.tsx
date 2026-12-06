@@ -1,8 +1,8 @@
 import type { ProjectStatus } from "@/data/projects";
 
 /**
- * Status label for active or upcoming work. Plain tracked mono type with a
- * small live dot for in-progress work; planned work stays muted.
+ * Status label for active or upcoming work. Plain tracked mono type with no
+ * pill background or status dot; planned work stays muted.
  */
 export function StatusBadge({
   status,
@@ -17,11 +17,10 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase ${
+      className={`inline-flex items-center font-mono text-[11px] tracking-[0.18em] uppercase ${
         live ? "text-accent" : "text-fg-faint"
       }`}
     >
-      {live && <span aria-hidden className="size-1.5 rounded-full bg-accent" />}
       {text}
     </span>
   );

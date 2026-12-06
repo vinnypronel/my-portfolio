@@ -37,8 +37,8 @@ export default function ResearchPage() {
           <Reveal immediate delay={0.4}>
             <p className="prose-measure mt-8">
               Two completed studies, one in <span className="ink-strong">data-driven economic analysis</span> and one
-              in <span className="ink-strong">human-AI interaction</span>, plus one study{" "}
-              <span className="ink-code">in progress</span>. Full methodology included,{" "}
+              in <span className="ink-chroma">human-AI interaction</span>, plus one study{" "}
+              <span className="ink-mono">in progress</span>. Full methodology included,{" "}
               <span className="ink-serif">because rigor is the point</span>.
             </p>
           </Reveal>

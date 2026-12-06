@@ -56,8 +56,10 @@ export interface Project {
    */
   image?: string;
   imageAlt?: string;
-  /** Preserve the complete screenshot in cards, home rows, and case-study heroes. */
+  /** Preserve the complete screenshot in home rows and case-study heroes. */
   imageAspect?: string;
+  /** Optional seamless background when a non-16:9 poster must stay uncropped in card grids. */
+  imageContainBg?: string;
   /**
    * Optional silent walkthrough clip (see scripts/process-videos.ps1). When set,
    * cards and the case-study hero loop it in view instead of the still.
@@ -106,6 +108,7 @@ export const projects: Project[] = [
     image: "/research/jobs-vs-wages-poster.png",
     imageAlt: "Jobs vs. Wages research poster with the study's charts and findings",
     imageAspect: "4 / 3",
+    imageContainBg: "#ecdac2",
     researchAnchor: "/research#jobs-vs-wages",
   },
   {
@@ -134,6 +137,7 @@ export const projects: Project[] = [
       // PLACEHOLDER: add a GitHub repo or paper/poster link here when shareable.
     ],
     image: "/projects/debate-coach.jpg",
+    imageAspect: "16 / 10",
     imageAlt:
       "The Debate Coach research poster on its easel at the UR2PhD showcase in New Orleans, the Mississippi river through the window behind it",
     researchAnchor: "/research#debate-coach",
@@ -205,13 +209,12 @@ export const projects: Project[] = [
     logos: [{ src: "/work-experience/adzio-logo.webp", alt: "Adzio" }],
     title: "Adzio",
     oneLiner:
-      "A co-founded web agency with a live site built to sell, featuring custom GSAP animation and button systems throughout.",
+      "An agency website built for Anton Veliu with custom GSAP sequences and animated controls.",
     category: "freelance",
     featured: true,
     timeframe: "Feb 2026 to Aug 2026",
-    client: "Own agency",
-    role: "Co-founder & developer",
-    team: "Co-founded with Devyn Schroeder and Anton Veliu",
+    client: "Adzio",
+    role: "Website developer",
     stack: [
       "Next.js",
       "Tailwind CSS",
@@ -224,15 +227,14 @@ export const projects: Project[] = [
     built: [
       "The live agency website with custom GSAP animation sequences",
       "A bespoke animated button and interaction system built from scratch",
-      "VSL (video sales letter) production supporting the agency's outreach",
     ],
     outcome: [
       "Live agency site in production",
-      "VSL production pipeline established for client outreach",
     ],
     links: [{ label: "Visit the live site", href: "https://adzio.io" }],
-    image: "/projects/adzio.jpg",
-    imageAlt: "Adzio homepage: Get Seen and Booked Every Month headline beside the showreel",
+    image: "/projects/adzio-hero.webp",
+    imageAspect: "1917 / 1078",
+    imageAlt: "Adzio homepage: Get Seen and Booked Every Month beside the showreel player",
   },
   {
     slug: "tedis-hair-studio",
@@ -323,6 +325,60 @@ export const projects: Project[] = [
 
   // ── Hackathons & Leadership ─────────────────────────────────
   {
+    slug: "logged",
+    title: "Logged",
+    oneLiner:
+      "A social media diary for movies, shows, books, albums, and games, with personal logs, discovery, and a yearly Wrapped recap.",
+    category: "leadership",
+    role: "Full-stack developer",
+    stack: ["Python", "Flask", "Jinja2", "MySQL / MariaDB", "HTML", "CSS"],
+    problem:
+      "A simple watchlist says what someone finished, but leaves out their progress, opinions, and the connections between different kinds of media. Logged brings those details into one personal diary.",
+    built: [
+      "Account registration and session-based login with passwords hashed using Werkzeug",
+      "A five-category catalog for movies, television shows, books, music, and games, with search and live suggestions",
+      "Diary entries with status, rating, review, and completion date; game entries can also record platform and hours played",
+      "Profiles with a personal Top 4, follows, a social activity feed, and a backlog",
+      "Statistics for genres and creators plus a yearly Wrapped summary of media activity",
+      "A submission queue where an administrator approves or rejects titles before they appear publicly",
+    ],
+    outcome: [
+      "Built a Flask and Jinja2 application backed by a relational MySQL / MariaDB schema",
+      "Organized database access in a dedicated module using parameterized SQL queries",
+      "Prepared a catalog import of 250 titles across the five media categories and demo data for local presentation",
+    ],
+    links: [],
+    image: "/projects/logged-login.webp",
+    imageAspect: "1917 / 1078",
+    imageAlt: "Logged login page with a dark collage of film, book, and game covers behind the sign-in form",
+    caseStudySections: [
+      {
+        eyebrow: "The diary",
+        title: "A log can say more than finished.",
+        body: [
+          "Each entry records where a title stands in the user's life: Want To, In Progress, Finished, or Dropped. Ratings, reviews, dates, and media-specific details make the diary useful for reflection as well as tracking.",
+        ],
+      },
+      {
+        eyebrow: "The community",
+        title: "Personal history meets discovery.",
+        body: [
+          "Profiles surface a personal Top 4 and diary. Following other users brings their recent logs into an activity feed, while search and category browsing make it easier to find the next title.",
+        ],
+      },
+      {
+        eyebrow: "The system",
+        title: "A catalog with a review path.",
+        body: [
+          "Submitted titles remain out of the public catalog until an administrator approves them. The app uses Flask routes and Jinja2 templates, with parameterized queries in a separate database module and a relational schema for users, titles, logs, follows, favorites, and submissions.",
+        ],
+      },
+    ],
+    limitations: [
+      "The documented setup runs locally with Flask and XAMPP; no public deployment is linked.",
+    ],
+  },
+  {
     slug: "sonder-figbuild",
     title: "Sonder · FigBuild 2026",
     oneLiner:
@@ -354,6 +410,7 @@ export const projects: Project[] = [
       { value: "4", label: "feature concepts" },
     ],
     image: "/projects/sonder-cover.jpg",
+    imageAspect: "1917 / 1078",
     imageAlt: "Sonder launch screen: the mirrored logo, the tagline See The Selves Within, and entry buttons on a deep blue and violet grid",
     galleryTitle: "Inside the Sonder experience.",
     gallery: [
@@ -441,7 +498,7 @@ export const projects: Project[] = [
       { value: "32/32", label: "tests passing" },
     ],
     image: "/projects/howtoob/home.png",
-    imageAspect: "16 / 9",
+    imageAspect: "16 / 10",
     imageAlt: "HowToob home feed with a continue-learning hero, category filters, and tutorial cards",
     galleryTitle: "One system, across every learning moment.",
     gallery: [

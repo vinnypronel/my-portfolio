@@ -23,7 +23,12 @@ export function Footer() {
           <h2 className="display-xl mt-6 max-w-[13ch] font-semibold">
             Looking for someone who ships?
           </h2>
-          <p className="prose-measure mt-8">{site.availability}</p>
+          <p className="prose-measure mt-8">
+            Graduating <span className="ink-mono">May 2027</span>, then a one-year{" "}
+            <span className="ink-code">MS</span>. Open to{" "}
+            <span className="ink-serif">summer 2027 internships</span> and{" "}
+            <span className="ink-strong">new grad software roles</span>.
+          </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/contact" className="btn btn-primary">
               Get in touch
@@ -41,7 +46,11 @@ export function Footer() {
               <span className="text-accent">.</span>
             </p>
             <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-fg-soft">
-              {site.positioning}
+              <span className="ink-code">CS</span> senior at{" "}
+              <span className="ink-navy">{site.school}</span>.{" "}
+              <span className="ink-strong">Five production client sites</span>,{" "}
+              <span className="ink-serif">two conference presentations</span>, and a
+              one-person web studio in New Jersey.
             </p>
           </div>
 

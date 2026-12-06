@@ -40,22 +40,28 @@ export function ProjectVisual({
         // Home case-study rows are not above-the-fold heroes. Keep both
         // walkthroughs lazy so they do not decode together on page load.
         eager={isFullBleedHero}
-        className={`absolute inset-0 ${variant === "card" ? "bg-ink-900" : ""} ${className}`}
-        videoClassName={`h-full w-full ${variant === "card" ? "object-contain" : "object-cover object-top"}`}
+        className={`absolute inset-0 ${className}`}
+        videoClassName="h-full w-full object-cover object-top"
       />
     );
   }
 
   if (project.image) {
+    const containInCard = variant === "card" && Boolean(project.imageContainBg);
     return (
-      <Image
-        src={project.image}
-        alt={project.imageAlt ?? `${project.title} screenshot`}
-        fill
-        priority={priority}
-        sizes={sizes}
-        className={`${project.imageAspect ? "object-contain" : "object-cover object-top"} ${className}`}
-      />
+      <div
+        className="relative h-full w-full"
+        style={containInCard ? { backgroundColor: project.imageContainBg } : undefined}
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt ?? `${project.title} screenshot`}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className={`${containInCard ? "object-contain" : "object-cover object-top"} ${className}`}
+        />
+      </div>
     );
   }
 

@@ -34,16 +34,17 @@ export function Hero() {
                 {site.school}, {site.location}
               </p>
             </Reveal>
-            <RevealLines immediate delay={0.35} as="h1" className="display-xl mt-8 max-w-[22ch] font-semibold text-fg" lines={["I design, build, study,", "and ship software."]} />
+            <RevealLines immediate delay={0.35} as="h1" className="display-xl mt-8 max-w-[24ch] font-semibold text-fg" lines={["I design, build, study,", "and ship software."]} />
             <Reveal immediate delay={0.5} y={16}>
               <p className="prose-measure mt-8 max-w-[46ch]">
                 <span className="ink-strong">Five production sites</span> for paying clients,{" "}
                 <span className="ink-serif">two research studies</span> presented at national
-                conferences, and a <span className="ink-code">one-person practice</span> I
+                conferences, and a <span className="ink-chroma">one-person practice</span> I
                 started from nothing.
               </p>
               <p className="prose-measure mt-4 max-w-[46ch]">
-                Graduating <span className="ink-strong">May 2027</span>, then a one-year MS. Open to{" "}
+                Graduating <span className="ink-mono">May 2027</span>, then a one-year{" "}
+                <span className="ink-code">MS</span>. Open to{" "}
                 <span className="ink-serif">summer 2027 internships</span> and{" "}
                 <span className="ink-strong">new grad software roles</span>.
               </p>

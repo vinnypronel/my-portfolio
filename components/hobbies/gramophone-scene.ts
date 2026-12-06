@@ -1,3 +1,4 @@
+import { deckControls } from "./deck-controls";
 import {
   ACESFilmicToneMapping,
   Box3,
@@ -22,6 +23,8 @@ import {
   WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { vinylCanvas } from "./vinyl-texture";
+import { createTabbyModel, setTabbyStandingBlend } from "./cat-model";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { Material, MeshStandardMaterial, Texture } from "three";
 
@@ -30,6 +33,7 @@ export type GramophoneState = {
   /** False while the record is still flying in from (or back to) its sleeve. */
   showRecord: boolean;
   spinning: boolean;
+  onLift?: (up: boolean) => void;
   needle: number | null;
   reducedMotion: boolean;
 };
@@ -58,37 +62,6 @@ const LABEL_RADIUS = RECORD_RADIUS * 0.32;
 const LABEL_RING = 0.355;
 
 export type RecordPose = { left: number; top: number; width: number; height: number; angle: number };
-
-/* Concentric grooves in the same greys as the CSS records in the sleeves. */
-function drawGrooves() {
-  const size = 1024;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext("2d")!;
-  const c = size / 2;
-  ctx.fillStyle = "#1c1c1c";
-  ctx.fillRect(0, 0, size, size);
-  ctx.lineWidth = 2.2;
-  ctx.fillStyle = "#e2cfa7";
-  ctx.beginPath();
-  ctx.arc(c, c, c * LABEL_RING, 0, Math.PI * 2);
-  ctx.fill();
-  for (let r = c * (LABEL_RING + 0.012); r < c * 0.985; r += 4.5) {
-    // Wider gaps between tracks, and a smooth lead-in at the edge.
-    const t = (r - c * LABEL_RING) / (c * (0.985 - LABEL_RING));
-    const gap = Math.abs(Math.sin(t * Math.PI * 5.5)) < 0.06 || t > 0.96;
-    ctx.strokeStyle = gap ? "#222" : r % 9 < 4.5 ? "#141414" : "#262626";
-    ctx.beginPath();
-    ctx.arc(c, c, r, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.strokeStyle = "#3a3b40";
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.arc(c, c, c - 3, 0, Math.PI * 2);
-  ctx.stroke();
-  return canvas;
-}
 
 /* Two soft highlight wedges, like the conic sheen on a real record. */
 function drawSheen() {
@@ -131,14 +104,24 @@ export async function createGramophone(
 
   const record = model.getObjectByName(PropertyBinding.sanitizeNodeName("Record Pivot"));
   const tonearm = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tonearm Pivot"));
-  const catPaw = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Reach Paw"));
-  const catHead = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Head"));
-  const catTail = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Tail"));
-  if (!record || !tonearm || signal.aborted) {
+  const catRoot = model.getObjectByName(PropertyBinding.sanitizeNodeName("Tabby Cat"));
+  if (!record || !tonearm || !catRoot || signal.aborted) {
     disposeModel(model);
     renderer.dispose();
     throw new Error("Gramophone scene unavailable");
   }
+
+  // Keep the scene's authored cat placement, but replace its cube-built figure
+  // with a smooth body and independently articulated legs and tail.
+  catRoot.traverse((part) => {
+    if (part !== catRoot && part instanceof Mesh) part.visible = false;
+  });
+  const catRig = createTabbyModel();
+  // Keep the larger cat beside the deck, but use a real seated rest pose.
+  catRig.model.scale.setScalar(1.52);
+  setTabbyStandingBlend(catRig.model, 0);
+  catRoot.add(catRig.model);
+  const catReachLeg = catRig.legs.find((leg) => leg.name === "Tabby Front Left Leg");
 
   const scene = new Scene();
   scene.add(model);
@@ -160,6 +143,8 @@ export async function createGramophone(
   const halfWidth = 5.3;
   const halfHeight = halfWidth * 5 / 6;
   const camera = new OrthographicCamera(-halfWidth, halfWidth, halfHeight, -halfHeight, 0.1, 35);
+  let viewHalfWidth = halfWidth;
+  let viewHalfHeight = halfHeight;
   camera.position.set(-7, 7, 12);
   camera.lookAt(0.85, 0.75, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -184,7 +169,7 @@ export async function createGramophone(
     part.material = edge;
   });
 
-  const grooveTexture = new CanvasTexture(drawGrooves());
+  const grooveTexture = new CanvasTexture(vinylCanvas());
   grooveTexture.colorSpace = SRGBColorSpace;
   grooveTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const grooveMaterial = new MeshBasicMaterial({ map: grooveTexture, toneMapped: false });
@@ -310,6 +295,7 @@ export async function createGramophone(
   let lastTime = 0;
   let idleTime = 0;
   let spinning = false;
+  let justLanded = false;
   let reduced = false;
   const parked = 0.94;
   const armOrigin = tonearm.rotation.y;
@@ -320,37 +306,39 @@ export async function createGramophone(
   let catActionTime = Infinity;
   let catArmStart = parked;
   let catReach = 0;
-  const pawRest = catPaw?.quaternion.clone() ?? new Quaternion();
-  const headRest = catHead?.rotation.clone();
-  const tailRest = catTail?.rotation.clone();
+  const reachLegRest = catReachLeg?.quaternion.clone();
+  const reachLegBase = new Vector3(0, -0.56, 0.065);
   const pawTarget = new Vector3();
   const pawDirection = new Vector3();
-  const pawDown = new Vector3(0, -1, 0);
   const pawRotation = new Quaternion();
+  const headRest = catRig.head.rotation.clone();
+  const tailRest = catRig.tail.rotation.clone();
   const smooth = (value: number) => {
     const t = Math.max(0, Math.min(1, value));
     return t * t * (3 - 2 * t);
   };
   const poseCat = () => {
-    if (catPaw?.parent) {
-      // Follow the pickup handle through its actual world-space swing.
+    // Reach toward the tonearm with the nearer foreleg as it lowers.
+    if (catReachLeg && reachLegRest) {
       pawTarget.set(0.12, 0.065, -0.06);
       tonearm.localToWorld(pawTarget);
-      catPaw.parent.worldToLocal(pawTarget);
-      pawDirection.copy(pawTarget).sub(catPaw.position);
-      const length = pawDirection.length();
-      pawRotation.setFromUnitVectors(pawDown, pawDirection.normalize());
-      catPaw.quaternion.copy(pawRest).slerp(pawRotation, catReach);
-      catPaw.scale.y = 1 + (length / 0.55 - 1) * catReach;
+      catRig.body.worldToLocal(pawTarget);
+      pawDirection.copy(pawTarget).sub(catReachLeg.position);
+      const reach = pawDirection.length();
+      pawRotation.setFromUnitVectors(reachLegBase.clone().normalize(), pawDirection.normalize());
+      catReachLeg.quaternion.copy(reachLegRest).slerp(pawRotation, catReach);
+      catReachLeg.scale.y = 1 + (reach / reachLegBase.length() - 1) * catReach;
     }
-    if (catHead && headRest) {
-      catHead.rotation.y = headRest.y - catReach * 0.55;
-      catHead.rotation.z = headRest.z + catReach * 0.10;
-    }
-    if (catTail && tailRest) catTail.rotation.y = tailRest.y + (reduced ? 0 : Math.sin(idleTime * 1.6) * 0.12);
+    catRig.head.rotation.y = headRest.y - catReach * 0.55;
+    catRig.head.rotation.z = headRest.z + catReach * 0.10;
+    catRig.tail.rotation.y = tailRest.y + (reduced ? 0 : Math.sin(idleTime * 0.65) * 0.06);
   };
 
+  let onLift: GramophoneState["onLift"];
+  const controls = deckControls(host, model, tonearm, camera,
+    () => { draw(); schedule(); }, up => onLift?.(up));
   const draw = () => {
+    controls.pose(armOrigin, armPosition, reduced, !catRoot.visible || catActionTime < .94);
     poseCat();
     sheenPivot.rotation.y = recordOrigin - record.rotation.y;
     if (!disposed && !contextLost) renderer.render(scene, camera);
@@ -359,7 +347,9 @@ export async function createGramophone(
     frame = 0;
     const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
     lastTime = time;
-    if (spinning) record.rotation.y -= dt * (Math.PI * 2 / 1.8);
+    controls.tick(dt);
+    if (justLanded) justLanded = false;
+    else if (spinning && !controls.active) record.rotation.y -= dt * (Math.PI * 2 / 1.8);
     // Idle sway on the horn, with a faint tremble while a record plays.
     idleTime += dt;
     hornPivot.rotation.z = Math.sin(idleTime * 0.7) * 0.014 + (spinning ? Math.sin(idleTime * 41) * 0.0016 : 0);
@@ -384,7 +374,7 @@ export async function createGramophone(
     schedule();
   };
   const schedule = () => {
-    if (disposed || contextLost || !inView || reduced || frame) return;
+    if (disposed || contextLost || (!inView && !controls.active && catActionTime >= 1.4) || reduced || frame) return;
     frame = requestAnimationFrame(renderFrame);
   };
   const stopFrame = () => {
@@ -398,12 +388,20 @@ export async function createGramophone(
     if (inView) {
       draw();
       schedule();
-    } else {
+    } else if (!controls.active && catActionTime >= 1.4) {
       stopFrame();
     }
   });
   visibility.observe(host);
   const resize = new ResizeObserver(() => {
+    const aspect = host.clientWidth / Math.max(host.clientHeight, 1);
+    viewHalfHeight = halfHeight;
+    viewHalfWidth = viewHalfHeight * aspect;
+    camera.left = -viewHalfWidth;
+    camera.right = viewHalfWidth;
+    camera.top = viewHalfHeight;
+    camera.bottom = -viewHalfHeight;
+    camera.updateProjectionMatrix();
     renderer.setSize(host.clientWidth, host.clientHeight);
     draw();
   });
@@ -426,6 +424,18 @@ export async function createGramophone(
   };
 
   return {
+    catCourier() {
+      const cat = catRoot;
+      if (!cat) return null;
+      const box = renderer.domElement.getBoundingClientRect();
+      const foot = toScreen(cat, 0, 0, 0, box);
+      return {
+        model: cat.clone(true), x: foot.x, y: foot.y,
+        scale: box.width / (viewHalfWidth * 2),
+        rotation: camera.quaternion.clone().invert(),
+        setAway(away: boolean) { cat.visible = !away; draw(); },
+      };
+    },
     /* Where the platter record sits on screen, and the angle its label art is
        turned to, so a flying DOM record can land exactly on top of it. */
     recordPose(atRest: boolean): RecordPose | null {
@@ -452,22 +462,29 @@ export async function createGramophone(
       record.updateWorldMatrix(true, true);
       return { left, top, width, height, angle };
     },
+    needleReady() {
+      return !controls.active && record.visible && armTarget !== parked && catActionTime >= .93
+        && Math.abs(armPosition - armTarget) < .003;
+    },
     update(state: GramophoneState) {
       // The label texture loads while the sleeve record is in flight, so the
       // platter record appears with the right artwork the moment it lands.
-      record.visible = Boolean(state.art) && state.showRecord;
+      const nextVisible = Boolean(state.art) && state.showRecord;
+      if (nextVisible && !record.visible) justLanded = true;
+      record.visible = nextVisible;
+      onLift = state.onLift;
       spinning = state.spinning && record.visible;
       reduced = state.reducedMotion;
       const nextArmTarget = state.needle === null ? parked : -0.52 * state.needle;
-      if (catPaw && !reduced && Math.abs(nextArmTarget - armTarget) > 0.12) {
+      if (catReachLeg && !reduced && Math.abs(nextArmTarget - armTarget) > 0.12) {
         catArmStart = armPosition;
         catActionTime = 0;
       }
       armTarget = nextArmTarget;
-      if (reduced) {
+      if (reduced || armTarget === parked) {
         catActionTime = Infinity;
         catReach = 0;
-        stopFrame();
+        if (reduced) stopFrame();
         armPosition = armTarget;
         tonearm.rotation.y = armOrigin + armPosition;
       }
@@ -503,6 +520,7 @@ export async function createGramophone(
     },
     dispose() {
       disposed = true;
+      controls.dispose();
       stopFrame();
       visibility.disconnect();
       resize.disconnect();
