@@ -1,10 +1,12 @@
 import { Object3D, OrthographicCamera, PropertyBinding, Vector3 } from "three";
+import { deckSounds } from "./deck-sounds";
 
 // Project native hit targets onto the moving meshes. Only the arm captures
 // touch gestures, leaving the rest of the room scrollable.
 export function deckControls(host: HTMLElement, model: Object3D, arm: Object3D,
   camera: OrthographicCamera, redraw: () => void, lifted: (up: boolean) => void) {
   const buttons: HTMLButtonElement[] = [];
+  const sounds = deckSounds();
   const find = (name: string) => model.getObjectByName(PropertyBinding.sanitizeNodeName(name))!;
   function target(name: string) {
     const button = document.createElement("button");
@@ -40,17 +42,25 @@ export function deckControls(host: HTMLElement, model: Object3D, arm: Object3D,
     button.onpointerdown = event => {
       window.clearTimeout(timer);
       button.setPointerCapture(event.pointerId);
+      sounds.buttonDown(i);
       press(true);
     };
-    button.onlostpointercapture = () => { timer = window.setTimeout(() => press(false), 90); };
+    button.onlostpointercapture = () => {
+      timer = window.setTimeout(() => { press(false); sounds.buttonUp(i); }, 90);
+    };
     button.onclick = e => {
-      if (!e.detail) { press(true); timer = window.setTimeout(() => press(false), 145); }
+      if (!e.detail) {
+        sounds.buttonDown(i);
+        press(true);
+        timer = window.setTimeout(() => { press(false); sounds.buttonUp(i); }, 145);
+      }
     };
     return {part, button, dispose: () => window.clearTimeout(timer)};
   });
 
   let pointer: number | null = null;
   let lastAngle = 0, offset = 0, velocity = 0, lift = 0;
+  let travelSinceSound = 0;
   let active = false, reduced = false, rest = 0;
   const roll = arm.rotation.z;
   function angle(e: PointerEvent) {
@@ -61,12 +71,13 @@ export function deckControls(host: HTMLElement, model: Object3D, arm: Object3D,
       (e.clientY - rect.top - pivot.y * rect.height) / .45);
   }
   function raise() {
-    if (!active) { active = true; lifted(true); }
+    if (!active) { active = true; lifted(true); sounds.armLift(); }
     lift = 1;
     velocity = 0;
     redraw();
   }
   function settle() {
+    if (active) sounds.armSettle();
     offset = velocity = lift = 0;
     active = false;
     lifted(false);
@@ -84,6 +95,8 @@ export function deckControls(host: HTMLElement, model: Object3D, arm: Object3D,
     const next = angle(e);
     const delta = Math.atan2(Math.sin(next - lastAngle), Math.cos(next - lastAngle));
     offset = Math.max(-.72 - rest, Math.min(1.12 - rest, offset + delta));
+    travelSinceSound += Math.abs(delta);
+    if (travelSinceSound > .12) { sounds.armMove(); travelSinceSound = 0; }
     lastAngle = next;
     redraw();
   };
@@ -129,6 +142,6 @@ export function deckControls(host: HTMLElement, model: Object3D, arm: Object3D,
           width:"3.1%", height:"3%", transform:"translate(-50%, -50%)"});
       });
     },
-    dispose() { keys.forEach(k => k.dispose()); buttons.forEach(b => b.remove()); },
+    dispose() { keys.forEach(k => k.dispose()); buttons.forEach(b => b.remove()); sounds.dispose(); },
   };
 }

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { projects } from "@/data/projects";
 import { categoryMeta } from "@/data/categories";
 import { ProjectVisual } from "./ProjectVisual";
 import styles from "./featured-project-carousel.module.css";
 
 const featured = projects.filter((project) => project.featured).slice(0, 3);
-const ROTATION_MS = 6500;
+const ROTATION_MS = 5500;
 
 type SlideState = {
   index: number;
@@ -24,31 +24,17 @@ export function FeaturedProjectCarousel() {
     direction: 1,
     transitionId: 0,
   });
-  const [paused, setPaused] = useState(false);
   const project = featured[slide.index];
   const previousProject = slide.previous !== null ? featured[slide.previous] : null;
 
-  useEffect(() => {
-    if (paused) return;
-    const timer = window.setInterval(() => {
-      setSlide((current) => ({
-        index: (current.index + 1) % featured.length,
-        previous: current.index,
-        direction: 1,
-        transitionId: current.transitionId + 1,
-      }));
-    }, ROTATION_MS);
-    return () => window.clearInterval(timer);
-  }, [paused, slide.transitionId]);
-
-  const move = (direction: 1 | -1) => {
+  const move = useCallback((direction: 1 | -1) => {
     setSlide((current) => ({
       index: (current.index + direction + featured.length) % featured.length,
       previous: current.index,
       direction,
       transitionId: current.transitionId + 1,
     }));
-  };
+  }, []);
 
   const goTo = (targetIndex: number) => {
     setSlide((current) => {
@@ -76,12 +62,6 @@ export function FeaturedProjectCarousel() {
     <aside
       className={styles.carousel}
       aria-label="Featured projects"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
-      }}
     >
       <div className={styles.topline}>
         <span className="eyebrow">Selected work</span>
@@ -101,8 +81,9 @@ export function FeaturedProjectCarousel() {
                 {isActive && (
                   <span
                     key={slide.transitionId}
-                    className={`${styles.tabFill} ${paused ? styles.tabFillPaused : ""}`}
+                    className={styles.tabFill}
                     style={{ animationDuration: `${ROTATION_MS}ms` }}
+                    onAnimationEnd={() => move(1)}
                   />
                 )}
               </button>

@@ -20,7 +20,7 @@ type FieldErrors = { name?: string; email?: string; message?: string };
  * fired at them. A redirect loses the page, and with it everything they
  * typed. Here the message stays in the textarea in every failure case.
  */
-export function ContactForm() {
+export function ContactForm({ context = [] }: { context?: { label: string; value: string }[] } = {}) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -48,7 +48,8 @@ export function ContactForm() {
     if (!name) next.name = "Please add your name.";
     if (!email) next.email = "Please add your email.";
     else if (!looksLikeEmail(email)) next.email = "That email address does not look right.";
-    if (!message) next.message = "Please add a message.";
+    // With answers in hand the note is optional: the summary is the message.
+    if (!message && context.length === 0) next.message = "Please add a message.";
 
     setFieldErrors(next);
     if (Object.keys(next).length > 0) {
@@ -60,14 +61,17 @@ export function ContactForm() {
       return;
     }
 
-    draft.current = { name, email, message };
+    const summary = context.map((answer) => `${answer.label} ${answer.value}`).join("\n");
+    const body = summary ? [summary, message].filter(Boolean).join("\n\n") : message;
+
+    draft.current = { name, email, message: body };
     setStatus("sending");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, company }),
+        body: JSON.stringify({ name, email, message: body, company }),
       });
 
       if (res.ok) {
@@ -172,17 +176,17 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="message" className="eyebrow">
-          Message
+          {context.length > 0 ? "Anything else (optional)" : "Message"}
         </label>
         <textarea
           id="message"
           name="message"
-          required
+          required={context.length === 0}
           maxLength={5000}
           readOnly={status === "sending"}
           rows={5}
           className="field resize-y"
-          placeholder="A role, a research collaboration, or a site for your business. Whichever it is, tell me what you need."
+          placeholder={context.length > 0 ? "Any detail that helps me answer properly." : "A role, a research collaboration, or a site for your business. Whichever it is, tell me what you need."}
           aria-invalid={fieldErrors.message ? true : undefined}
           aria-describedby={describedBy("message")}
         />

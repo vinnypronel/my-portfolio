@@ -82,7 +82,7 @@ export const projects: Project[] = [
     oneLiner:
       "Does having a job guarantee a living wage? A 52-state economic analysis built on MySQL, PHP, and Google Charts.",
     category: "research",
-    timeframe: "IUSE Scholars Academy · 2025-26 academic year",
+    timeframe: "IUSE Scholars Academy · Summer 2026",
     role: "Solo researcher, advised by Prof. Paolien Wang",
     stack: ["MySQL", "SQL", "PHP", "Google Charts"],
     problem:
@@ -118,7 +118,7 @@ export const projects: Project[] = [
       "How do different AI coaching configurations shape argumentation? A within-subjects HCI study that uncovered a 100% citation fabrication rate.",
     category: "research",
     featured: true,
-    timeframe: "CRA UR2PhD · 2025-26 academic year",
+    timeframe: "CRA UR2PhD · Spring 2026",
     role: "Team researcher",
     team: "With Kiana Nunez and Matthew Ngoy · faculty mentor Dr. Yan Ma · grad mentor Karina Ponze",
     stack: ["GPT-4o-mini", "HCI study design", "Within-subjects methodology"],

@@ -21,6 +21,38 @@
   pointer-events: none;
 }
 
+.wallGallery { display: none; }
+
+.wallFrame {
+  position: absolute;
+  margin: 0;
+  padding: 5px;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #d0aa7c, #6b4930 34%, #c69a69 70%, #442c1d);
+  border: 1px solid #322419;
+  box-shadow: inset 0 0 0 2px rgb(255 229 178 / .25), 2px 8px 15px rgb(0 0 0 / .38);
+  pointer-events: none;
+}
+.wallFrame::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b49c77;
+  box-shadow: 0 1px 2px #1b2926;
+}
+.wallFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid #281f18;
+  background: #203734;
+}
+
 .deckColumn {
   grid-column: 1;
   position: relative;
@@ -577,6 +609,31 @@
     grid-template-columns: calc(var(--span) * .435) calc(var(--span) * .17) calc(var(--span) * .35);
   }
   .roomBackdrop { height: 100%; aspect-ratio: auto; }
+  .wallGallery {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+  .wallFrameLeft {
+    left: 3%;
+    top: 13%;
+    width: clamp(80px, 8.5vw, 150px);
+    transform: rotate(-4deg);
+  }
+  .wallFrameMiddle {
+    left: 41%;
+    top: 5%;
+    width: clamp(84px, 8.5vw, 150px);
+    transform: rotate(3deg);
+  }
+  .wallFrameRight {
+    right: .75%;
+    top: 10%;
+    width: clamp(70px, 6.3vw, 112px);
+    transform: rotate(-3deg);
+  }
   .deckColumn { margin-top: calc(var(--offset) - var(--span) * .033); }
   .catTree {
     width: calc(var(--span) * .17);

@@ -14,8 +14,7 @@ export function Games() {
     <section id="games" aria-labelledby="games-title" className={styles.games}>
       <div className={`container-site ${styles.layout}`}>
         <div>
-          <p className={styles.label}>Video games</p>
-          <h2 id="games-title">It started with <em>curiosity.</em></h2>
+          <h2 id="games-title">My interest in <em>technology</em> started here</h2>
           <p className={styles.story}>
             Pokémon Emerald was the first game I ever played. I was a kid then, but
             I was already fascinated by how a small cartridge could hold an entire world.

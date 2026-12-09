@@ -3,8 +3,7 @@
   grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
   column-gap: 0.45rem;
   align-items: center;
-  max-width: 32rem;
-  margin-inline-start: auto;
+  width: 100%;
   position: relative;
   min-width: 0;
 }
@@ -48,11 +47,8 @@
   inset: 0;
   border-radius: inherit;
   background: #141412;
-  transform-origin: left;
-  animation: progressFill linear both;
-}
-.tabFillPaused {
-  animation-play-state: paused !important;
+  will-change: transform;
+  animation: progressFill linear forwards;
 }
 .visual {
   grid-column: 2;
@@ -123,12 +119,12 @@
 .copy h2 { margin-top: 0.45rem; font-size: clamp(1.6rem, 3vw, 2.45rem); font-weight: 650; letter-spacing: -0.06em; line-height: 1; }
 .copy h2 a:hover { color: var(--accent); }
 .description { max-width: 44ch; margin-top: 0.65rem; color: var(--fg-soft); font-size: 0.92rem; line-height: 1.5; }
-@keyframes progressFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes progressFill { from { transform: translateX(-100%); } to { transform: translateX(0%); } }
 @keyframes copyIn { from { opacity: 0; transform: translateY(0.35rem); } to { opacity: 1; transform: translateY(0); } }
 @keyframes swipeInFromRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @keyframes swipeInFromLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes swipeOutToLeft { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes swipeOutToRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) {
-  .imageLink > div, .copy, .tabFill, .enterFromRight, .enterFromLeft, .exitToLeft, .exitToRight { animation: none; transition: none; }
+  .imageLink > div, .copy, .enterFromRight, .enterFromLeft, .exitToLeft, .exitToRight { animation: none; transition: none; }
 }

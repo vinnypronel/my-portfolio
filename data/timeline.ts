@@ -68,6 +68,14 @@ export const timeline: TimelineYear[] = [
           "Came to Kean for computer engineering, missed the application window, and got placed in computer science without knowing what it was. Stayed because I do not quit anything academically.",
       },
       {
+        when: "Fall 2023 · ID 1400",
+        kind: "education",
+        title: "First programming class",
+        logo: "/about/education/kean.png",
+        body:
+          "Computing in Modern Society, a Python elective. The first class where I wrote code at all, and the first time a program did something because I told it to.",
+      },
+      {
         when: "TECH 1010",
         kind: "project",
         title: "A storefront in plain HTML",
@@ -92,7 +100,7 @@ export const timeline: TimelineYear[] = [
   },
   {
     year: "2025",
-    summary: "Research started, and so did getting paid for this.",
+    summary: "Second Dean's List semester, and getting paid for this started.",
     entries: [
       {
         when: "Fall 2025",
@@ -100,24 +108,6 @@ export const timeline: TimelineYear[] = [
         title: "Dean's List",
         logo: "/about/education/kean.png",
         body: "Second Dean's List semester.",
-      },
-      {
-        when: "2025-26 academic year",
-        kind: "research",
-        title: "IUSE Scholars Academy",
-        logo: "/about/education/nsf.png",
-        body:
-          "Data-driven economic research advised by Prof. Paolien Wang, which became Jobs vs. Wages, a 52-state analysis built on MySQL, PHP and Google Charts.",
-        href: "/projects/jobs-vs-wages",
-        hrefLabel: "Jobs vs. Wages",
-      },
-      {
-        when: "2025-26 academic year",
-        kind: "research",
-        title: "CRA UR2PhD",
-        logo: "/about/education/ur2phd.png",
-        body:
-          "Undergraduate research training through CAHSI and the Computing Research Association, with faculty mentor Dr. Yan Ma.",
       },
       {
         when: "Christmas Eve 2025",
@@ -144,6 +134,14 @@ export const timeline: TimelineYear[] = [
           "E-board role building and maintaining the chapter's official site: events that roll over automatically, a semester photo gallery, a resource hub, and a Keystatic editor the board runs without touching code.",
         href: "/projects/wicys-kean-website",
         hrefLabel: "WiCyS Kean Chapter Website",
+      },
+      {
+        when: "Jan 2026 to present",
+        kind: "leadership",
+        title: "Peer mentor and tutor, Code Samurai",
+        logo: "/about/education/kean.png",
+        body:
+          "Mentoring and tutoring fellow computer science students at Kean, from first-year fundamentals through the courses that tend to thin the major out.",
       },
       {
         when: "Feb 2026",
@@ -178,6 +176,14 @@ export const timeline: TimelineYear[] = [
         hrefLabel: "Day's Ice Cream",
         website: "https://daysicecream.com",
         instagram: "https://www.instagram.com/daysicecream/",
+      },
+      {
+        when: "Spring 2026",
+        kind: "research",
+        title: "CRA UR2PhD",
+        logo: "/about/education/ur2phd.png",
+        body:
+          "Undergraduate research training through CAHSI and the Computing Research Association, with faculty mentor Dr. Yan Ma.",
       },
       {
         when: "Spring 2026",
@@ -236,6 +242,16 @@ export const timeline: TimelineYear[] = [
         instagram: "https://www.instagram.com/trainingaio/",
       },
       {
+        when: "Summer 2026",
+        kind: "research",
+        title: "IUSE Scholars Academy",
+        logo: "/about/education/nsf.png",
+        body:
+          "Data-driven economic research advised by Prof. Paolien Wang, which became Jobs vs. Wages, a 52-state analysis built on MySQL, PHP and Google Charts.",
+        href: "/projects/jobs-vs-wages",
+        hrefLabel: "Jobs vs. Wages",
+      },
+      {
         when: "Jul 6 to 30, 2026",
         kind: "leadership",
         title: "Data Visualization and Analytics Intern, GSSRP",
@@ -277,6 +293,24 @@ export const timeline: TimelineYear[] = [
         hrefLabel: "Explore Jobs vs. Wages",
       },
       {
+        when: "Sep to Dec 19, 2026",
+        kind: "research",
+        title: "Independent study: Java Execution Visualizer",
+        logo: "/about/education/kean.png",
+        body:
+          "Continuing the REU work as an independent study, extending the visualizer and preparing a pilot study with 40 students.",
+        href: "/projects/summer-data-code-visualization",
+        hrefLabel: "Java Execution Visualizer",
+      },
+      {
+        when: "Oct 16, 2026",
+        kind: "event",
+        title: "PhDforFree, co-host",
+        logo: "/work-experience/wicys-logo.webp",
+        body:
+          "Co-hosted a WiCyS event on getting to a PhD without paying for it, with Demetrius Hernandez as guest speaker.",
+      },
+      {
         when: "Dec 1, 2026 to present",
         kind: "client",
         title: "Botte CPA LLC",
@@ -289,15 +323,6 @@ export const timeline: TimelineYear[] = [
         title: "Web Developer, NextGen Cyber",
         logo: "/affiliations/nextgen-cyber.png",
         body: "Joined NextGen Cyber as a web developer.",
-        confirm: true,
-      },
-      {
-        when: "2026",
-        kind: "event",
-        title: "PhDforFree, co-host",
-        logo: "/work-experience/wicys-logo.webp",
-        body:
-          "Co-hosted a WiCyS event on getting to a PhD without paying for it, with Demetrius Hernandez as guest speaker.",
         confirm: true,
       },
       {

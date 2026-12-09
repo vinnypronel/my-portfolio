@@ -71,15 +71,14 @@ export default function HomePage() {
       <section className="w-full pt-28 pb-16 sm:pt-36 sm:pb-20">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="How I got here" lines={["First generation,", "self-taught since twelve."]} />
+            <SectionHeading eyebrow="How I got here" lines={["First generation,", "self-taught from the start."]} />
             <Reveal delay={0.1}>
               <div className="prose-measure mt-8 flex flex-col gap-5">
                 <p>
                   I am a <span className="ink-serif">first-generation</span> college student. My parents never
-                  went, and college was never discussed in my house. The first
-                  I learned to build by starting small and staying curious,
-                  turning early experiments into production software for real
-                  people.
+                  went, and college was never discussed in my house. I learned to
+                  build by starting small and staying curious, turning early
+                  experiments into production software for real people.
                 </p>
                 <p>
                   I wanted computer engineering, missed the application window,

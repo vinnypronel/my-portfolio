@@ -8,6 +8,7 @@ export function SectionHeading({
   title,
   lines,
   link,
+  border = true,
 }: {
   eyebrow?: string;
   /** id for the h2, so a parent section can point aria-labelledby at it */
@@ -16,10 +17,11 @@ export function SectionHeading({
   title?: string;
   lines?: string[];
   link?: { label: string; href: string };
+  border?: boolean;
 }) {
   const content = lines ?? (title ? [title] : []);
   return (
-    <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
+    <div className={`flex flex-wrap items-end justify-between gap-6${border ? " border-t border-line pt-6" : ""}`}>
       <div>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <RevealLines

@@ -9,6 +9,8 @@ import { Reveal, RevealLines } from "@/components/Reveal";
 import { AmbientVideo } from "@/components/video/AmbientVideo";
 import { HeroNightSky } from "@/components/hobbies/HeroNightSky";
 import { ScrollWordCarousel } from "@/components/hobbies/ScrollWordCarousel";
+// Load the player styles with the route before its client-only scene mounts.
+import "@/components/hobbies/record-player.module.css";
 import styles from "./hobbies.module.css";
 
 export const metadata: Metadata = {
@@ -252,18 +254,6 @@ export default function HobbiesPage() {
 
       <section id="music" className={styles.music} aria-label="Listening room">
         <div className={styles.musicRoom}>
-          <p className={styles.musicLede}>
-            From <span className={styles.musicArtist}>Lorde</span> and{" "}
-            <span className={styles.musicArtist}>Fleetwood Mac</span> to{" "}
-            <span className={styles.musicArtist}>Mac Miller</span>,{" "}
-            <span className={styles.musicArtist}>LUCKI</span>,{" "}
-            <span className={styles.musicArtist}>Malcolm Todd</span>,{" "}
-            <span className={styles.musicArtist}>Lil Yachty</span>,{" "}
-            <span className={styles.musicArtist}>Frankie Valli</span>,{" "}
-            <span className={styles.musicArtist}>C418</span>, and{" "}
-            <span className={styles.musicArtist}>Toby Fox</span>. Pull any sleeve to{" "}
-            <span className={styles.wordSpin}>spin it</span>.
-          </p>
           <div className={styles.roomStage}>
             <RecordRoom />
           </div>

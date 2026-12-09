@@ -731,6 +731,20 @@ export function RecordPlayer({ tracks, room }: { tracks: Track[]; room: HTMLElem
   const scene = (
     <div className={styles.layout}>
       <div className={styles.roomBackdrop} aria-hidden="true" />
+      <div className={styles.wallGallery} aria-label="Framed album art on the listening room wall">
+        <figure className={`${styles.wallFrame} ${styles.wallFrameLeft}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hobbies/beerbongs-bentleys-frame.avif" alt="Post Malone beerbongs & bentleys yellow CD artwork" />
+        </figure>
+        <figure className={`${styles.wallFrame} ${styles.wallFrameMiddle}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hobbies/sinatra-frame.jpg" alt="Frank Sinatra Nothing But the Best album artwork" />
+        </figure>
+        <figure className={`${styles.wallFrame} ${styles.wallFrameRight}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hobbies/death-of-a-bachelor-frame.jpg" alt="Panic! at the Disco Death of a Bachelor album artwork" />
+        </figure>
+      </div>
       <div className={styles.catTree} aria-hidden="true">
         <div className={styles.catPlatform} data-level="0" />
         <div className={styles.catPlatform} data-level="1" />
@@ -854,11 +868,11 @@ export function RecordPlayer({ tracks, room }: { tracks: Track[]; room: HTMLElem
               </linearGradient>
             </defs>
             <g transform={`translate(${24 - row * 4.19} ${20.6 + row * 18.39}) skewY(5)`}>
-              <path fill="#62452e" d="M-11 0h72v1.35l-6 5H-17V5Z" />
-              <path fill={`url(#oak-${row})`} d="M-11 0h72l-6 5H-17Z" />
-              <path fill="#936e50" d="M-17 5h72v1H-17Z" />
-              <path stroke="#e0bd99" strokeWidth=".22" d="M-17 5h72" />
-              <path data-rail={row} d="M-14 2.5h72" fill="none" />
+              <path fill="#62452e" d="M4 0h57v1.35l-6 5H-2V5Z" />
+              <path fill={`url(#oak-${row})`} d="M4 0h57l-6 5H-2Z" />
+              <path fill="#936e50" d="M-2 5h57v1H-2Z" />
+              <path stroke="#e0bd99" strokeWidth=".22" d="M-2 5h57" />
+              <path data-rail={row} d="M1 2.5h57" fill="none" />
             </g>
           </svg>
         ))}

@@ -387,7 +387,7 @@ export default function AboutPage() {
 
       {/* Skills */}
       <section aria-labelledby="skills-title" className="mt-24">
-        <SectionHeading id="skills-title" title="My stack in practice." />
+        <SectionHeading id="skills-title" title="My stack in practice." border={false} />
         <Reveal delay={0.1}>
           <div className="mt-8">
             <SkillsGrid />

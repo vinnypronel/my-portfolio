@@ -31,6 +31,8 @@
   content: "]";
 }
 
+.link[aria-current="page"]::before,
+.link[aria-current="page"]::after,
 .link:focus-visible::before,
 .link:focus-visible::after {
   transform: none;

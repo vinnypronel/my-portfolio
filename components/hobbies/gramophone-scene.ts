@@ -263,6 +263,9 @@ export async function createGramophone(
   }
   hornRadius *= 0.62;
   const pointer = new Vector2(2, 2);
+  const eyePoint = new Vector3();
+  let eyeTargetX = 0, eyeTargetY = 0;
+  let eyeX = 0, eyeY = 0;
   let shineTarget = 0;
   let shineLevel = 0;
   const onPointerMove = (event: PointerEvent) => {
@@ -271,6 +274,12 @@ export async function createGramophone(
       ((event.clientX - box.left) / box.width) * 2 - 1,
       -(((event.clientY - box.top) / box.height) * 2 - 1),
     );
+    catRig.head.getWorldPosition(eyePoint).project(camera);
+    const faceX = box.left + (eyePoint.x + 1) * box.width / 2;
+    const faceY = box.top + (1 - eyePoint.y) * box.height / 2;
+    eyeTargetX = Math.max(-1, Math.min(1, (event.clientX - faceX) / (window.innerWidth * .42)));
+    eyeTargetY = Math.max(-1, Math.min(1, (faceY - event.clientY) / (window.innerHeight * .42)));
+    if (reduced) { eyeX = eyeTargetX; eyeY = eyeTargetY; if (inView) draw(); }
     const distance = Math.hypot(pointer.x - hornNdc.x, pointer.y - hornNdc.y);
     const closeness = Math.max(0, 1 - distance / hornRadius);
     shineTarget = closeness * closeness * (3 - 2 * closeness);
@@ -281,6 +290,8 @@ export async function createGramophone(
   };
   const onPointerLeave = () => {
     shineTarget = 0;
+    eyeTargetX = eyeTargetY = 0;
+    if (reduced) { eyeX = eyeY = 0; if (inView) draw(); }
   };
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   document.addEventListener("pointerleave", onPointerLeave);
@@ -331,6 +342,10 @@ export async function createGramophone(
     }
     catRig.head.rotation.y = headRest.y - catReach * 0.55;
     catRig.head.rotation.z = headRest.z + catReach * 0.10;
+    for (const pupil of catRig.eyes) {
+      pupil.position.x = (pupil.name.includes("Left") ? -1 : 1) * .155 + eyeX * .024;
+      pupil.position.y = .014 + eyeY * .012;
+    }
     catRig.tail.rotation.y = tailRest.y + (reduced ? 0 : Math.sin(idleTime * 0.65) * 0.06);
   };
 
@@ -355,6 +370,8 @@ export async function createGramophone(
     hornPivot.rotation.z = Math.sin(idleTime * 0.7) * 0.014 + (spinning ? Math.sin(idleTime * 41) * 0.0016 : 0);
     hornPivot.rotation.x = Math.sin(idleTime * 0.53 + 1.3) * 0.009;
     shineLevel += (shineTarget - shineLevel) * Math.min(dt * 8, 1);
+    eyeX += (eyeTargetX - eyeX) * Math.min(dt * 12, 1);
+    eyeY += (eyeTargetY - eyeY) * Math.min(dt * 12, 1);
     shine.intensity = shineLevel * 85;
     for (const entry of hornMaterials) entry.material.roughness = entry.roughness * (1 - 0.35 * shineLevel);
     if (catActionTime < 1.4) {

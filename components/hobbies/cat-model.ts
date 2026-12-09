@@ -45,6 +45,7 @@ export function createTabbyModel() {
     const h = x ? .095 : .14;
     box(head, stripe, x, .233 - h / 2, .145, .045, h, .17);
   }
+  const eyes: Group[] = [];
   for (const s of [-1, 1]) {
     box(head, fur, s*.2, .28, 0, .18, .12, .14);
     box(head, fur, s*.225, .365, 0, .13, .05, .12);
@@ -53,8 +54,11 @@ export function createTabbyModel() {
     box(head, pink, s*.235, .35, .064, .055, .04, .012);
     box(head, ink, s*.155, .021, .226, .128, .135, .014);
     box(head, gold, s*.155, .011, .235, .112, .111, .012);
-    box(head, ink, s*.145, .014, .243, .047, .105, .01);
-    box(head, light, s*.145 - .017, .046, .25, .025, .025, .008);
+    const pupil = group(head, s < 0 ? "Tabby Left Pupil" : "Tabby Right Pupil");
+    pupil.position.set(s*.155, .014, .243);
+    box(pupil, ink, 0, 0, 0, .047, .08, .01);
+    box(pupil, light, -.017, .032, .007, .02, .02, .008);
+    eyes.push(pupil);
     box(head, cream, s*.083, -.108, .245, .14, .09, .086);
     for (const y of [-.065, -.145])
       box(head, stripe, s*.255, y, .11, .096, .04, .239);
@@ -83,7 +87,7 @@ export function createTabbyModel() {
     box(joint, i === 8 || i % 3 === 1 ? stripe : fur, 0, 0, -.06, .113, .112, .145);
   }
   setTabbyStandingBlend(model, 0);
-  return { model, body, head, tail, legs, materials };
+  return { model, body, head, tail, legs, eyes, materials };
 }
 
 function bone(part: Object3D, dy: number, dz: number) {

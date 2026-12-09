@@ -36,7 +36,7 @@ export const researchNarratives: ResearchNarrative[] = [
     title: "Jobs vs. Wages",
     topic: "Economic analysis",
     advisor: "Faculty advisor: Prof. Paolien Wang",
-    timeframe: "2025-26 academic year",
+    timeframe: "Summer 2026",
     question:
       "Does having a job guarantee a living wage? If employment alone doesn't predict income, what actually does?",
     dataset:
@@ -87,7 +87,7 @@ export const researchNarratives: ResearchNarrative[] = [
       { name: "Matthew Ngoy", role: "Research collaborator", image: "/research/team/matthew-ngoy.png", linkedin: "https://www.linkedin.com/in/matthewngoy/" },
       yanMa,
     ],
-    timeframe: "2025-26 academic year",
+    timeframe: "Spring 2026",
     question:
       "How do different AI coaching configurations affect the quality, and the risks, of the argumentation advice they give?",
     methodology: [

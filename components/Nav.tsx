@@ -391,25 +391,37 @@ export function Nav() {
         inert={!open ? true : undefined}
       >
         <nav aria-label="Menu" className="container-site flex flex-1 flex-col justify-end !px-0">
-          <ul className="flex flex-col">
-            {navLinks.map((link, i) => {
+          <ul className="flex flex-col gap-1">
+            {navLinks.map((link) => {
               const active = isActive(pathname, link.href);
               return (
-                <li key={link.href} className="border-b border-line">
+                <li key={link.href}>
                   <Link
                     href={link.href}
                     tabIndex={open ? 0 : -1}
                     aria-current={active ? "page" : undefined}
-                    className="nav-takeover-link group flex items-baseline justify-between py-4"
+                    className="nav-takeover-link group flex items-center justify-between py-3"
                   >
-                    <span
-                      className={`display-lg font-semibold transition-colors duration-300 ${
-                        active ? "text-accent" : "text-fg group-hover:text-accent"
-                      }`}
-                    >
-                      {link.label}
+                    <span className="flex items-center gap-3">
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full bg-accent"
+                        />
+                      )}
+                      <span
+                        className={`display-lg font-semibold transition-colors duration-300 ${
+                          active ? "text-accent" : "text-fg group-hover:text-accent"
+                        }`}
+                      >
+                        {link.label}
+                      </span>
                     </span>
-                    <span className="font-mono text-xs text-fg-faint">0{i + 1}</span>
+                    {active && (
+                      <span className="rounded-full border border-accent/35 bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
+                        Current
+                      </span>
+                    )}
                   </Link>
                 </li>
               );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
+import { ContactFlow } from "@/components/ContactFlow";
 import { Reveal, RevealLines } from "@/components/Reveal";
 import { SocialIcon } from "@/components/SocialLinks";
 import { site } from "@/data/site";
@@ -56,13 +56,13 @@ export default function ContactPage() {
                 <dt className="eyebrow">Elsewhere</dt>
                 <dd className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
                   <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2.5 text-fg hover:text-accent">
-                    <SocialIcon name="linkedin" /> LinkedIn &#8599;
+                    <SocialIcon name="linkedin" /> LinkedIn
                   </a>
                   <a href={site.socials.github} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2.5 text-fg hover:text-accent">
-                    <SocialIcon name="github" /> GitHub &#8599;
+                    <SocialIcon name="github" /> GitHub
                   </a>
                   <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2.5 text-fg hover:text-accent">
-                    <SocialIcon name="instagram" /> Instagram &#8599;
+                    <SocialIcon name="instagram" /> Instagram
                   </a>
                 </dd>
               </div>
@@ -74,9 +74,9 @@ export default function ContactPage() {
           </Reveal>
         </header>
 
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="lg:col-span-6 lg:col-start-7 lg:-mt-10">
           <Reveal immediate delay={0.4}>
-            <ContactForm />
+            <ContactFlow />
           </Reveal>
         </div>
       </div>

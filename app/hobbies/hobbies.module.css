@@ -64,6 +64,9 @@
 .heroContent {
   position: relative;
   z-index: 2;
+  /* Sits a little below centre: the sky above the route reads as headroom,
+     and the title lands closer to the scene it introduces. */
+  transform: translateY(clamp(1.25rem, 3.5svh, 2.75rem));
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(19rem, 30rem);
   gap: clamp(1.75rem, 5vw, 5rem);
@@ -518,7 +521,13 @@
 .music { position: relative; isolation: isolate; color: #f6f2e8; background: #384e49; }
 
 
-.connection { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #ece7dc; color: #181816; }
+.connection {
+  /* Light on top: this section shares the screen picks' background, so the
+     space above the heading read as one dead stretch rather than a break. */
+  padding: clamp(1.75rem, 3vw, 2.75rem) 0 clamp(4.5rem, 8vw, 8rem);
+  background: #ece7dc;
+  color: #181816;
+}
 /* Entertainment: a letterboxed still with the section's own black acting as
    the bars, then the picks listed underneath. */
 .entertainment {
@@ -530,7 +539,7 @@
 @media (min-width: 1024px) {
   .musicRoom {
     display: grid;
-    grid-template-rows: auto minmax(400px, 1fr);
+    grid-template-rows: minmax(400px, 1fr);
     height: max(472px, calc(100svh - 68px));
   }
   .roomStage { container-type: size; --room-height: 100cqh; }
@@ -545,15 +554,11 @@
 
 /* The dark picks list under the video, easing out into the closing section. */
 .screenArea {
-  --lead: clamp(1rem, 2vw, 1.5rem);
   display: flow-root;
-  padding: var(--lead) 0 clamp(5rem, 9vw, 8rem);
-  background:
-    linear-gradient(to bottom, rgb(236 231 220 / 0.000) calc(var(--lead) * 0.000), rgb(236 231 220 / 0.009) calc(var(--lead) * 0.100), rgb(236 231 220 / 0.058) calc(var(--lead) * 0.200), rgb(236 231 220 / 0.163) calc(var(--lead) * 0.300), rgb(236 231 220 / 0.317) calc(var(--lead) * 0.400), rgb(236 231 220 / 0.500) calc(var(--lead) * 0.500), rgb(236 231 220 / 0.683) calc(var(--lead) * 0.600), rgb(236 231 220 / 0.837) calc(var(--lead) * 0.700), rgb(236 231 220 / 0.942) calc(var(--lead) * 0.800), rgb(236 231 220 / 0.991) calc(var(--lead) * 0.900), rgb(236 231 220 / 1.000) calc(var(--lead) * 1.000), #ece7dc calc(var(--lead)), #ece7dc 100%),
-    linear-gradient(to right, rgb(79 130 87) 4%, rgb(92 140 87) 12%, rgb(129 167 93) 21%, rgb(109 160 97) 29%, rgb(150 189 103) 38%, rgb(142 186 104) 46%, rgb(156 197 105) 54%, rgb(175 211 108) 62%, rgb(168 207 108) 71%, rgb(140 182 100) 79%, rgb(116 164 92) 88%, rgb(91 141 88) 96%);
-  background-repeat: no-repeat;
-  background-size: 100% var(--lead), 100% var(--lead);
-  background-color: #ece7dc;
+  /* No colour ramp under the clip: the video's bottom edge meets the
+     section's own background directly. */
+  padding: clamp(1rem, 2vw, 1.5rem) 0 clamp(1.5rem, 2.5vw, 2.5rem);
+  background: #ece7dc;
   color: #181816;
 }
 
@@ -609,7 +614,6 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
   margin-top: 0;
   padding-top: clamp(1rem, 2vw, 1.5rem);
-  border-top: 1px solid rgb(24 24 22 / 0.18);
 }
 
 .screenList ol {
@@ -675,6 +679,16 @@
   .collectingLayout { gap: 4rem; }
   .cardStage { margin: 0 auto; }
   .principleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* On a phone the 1920-wide route is taller than it is wide once it fills the
+   screen, so `cover` threw away two thirds of the scene and left only the
+   rider. Pinning the band to the clip's own 1920:580 ratio makes `cover` an
+   exact fit, so the whole route, duel included, is on screen. */
+@media (max-width: 767px) {
+  .hero { --scene-height: calc(100vw * 29 / 96); }
+  .heroVideo { object-position: center bottom; }
+  .heroScene { mask-image: linear-gradient(to bottom, transparent 0, #000 18%); }
 }
 
 @media (max-width: 600px) {

@@ -25,7 +25,7 @@ export function SkillsGrid() {
   return (
     <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
       {skillGroups.map((group) => (
-          <div key={group.label} className="border-t border-line pt-4">
+          <div key={group.label} className="pt-4">
             <h3 className="eyebrow">{group.label}</h3>
             <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
               {group.skills.map((skill) => {

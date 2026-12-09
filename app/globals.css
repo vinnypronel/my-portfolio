@@ -504,6 +504,16 @@ body:has([data-research-page]) [data-site-footer] > .container-site {
   padding-top: clamp(2.5rem, 3vw, 3rem);
 }
 
+body:has([data-projects-page]) {
+  --stack-delay: 4svh;
+}
+body:has([data-projects-page]) [data-projects-page].stack-card:not(.stack-card-last) {
+  margin-bottom: 2.5rem;
+}
+body:has([data-projects-page]) [data-site-footer] > .container-site {
+  padding-top: clamp(2.5rem, 3vw, 3.5rem);
+}
+
 main:has([data-work-experience]) {
   animation: none;
 }
@@ -798,4 +808,26 @@ body:has([data-work-experience]) .social-flight {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Press feedback, site wide. Uses the standalone `scale` property rather
+   than `transform`, so it composes with the transforms components already
+   animate (hover lifts, record flights) instead of overwriting them. */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .btn,
+  [data-press],
+  [role="button"] {
+    transition-property: scale;
+    transition-duration: 130ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:not(:disabled):active,
+  .btn:active,
+  [data-press]:active,
+  [role="button"]:active {
+    scale: 0.97;
+    transition-duration: 60ms;
+  }
 }

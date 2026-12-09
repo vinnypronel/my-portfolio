@@ -27,6 +27,7 @@ export function ShowcaseLink({ href, children, className, tone, ref, onNavigate,
       data-compact={compact || undefined}
       data-icon={icon}
       aria-label={ariaLabel}
+      data-press
       className={className ? `${styles.link} ${className}` : styles.link}
     >
       <span className={styles.topKey} aria-hidden="true" />
@@ -57,6 +58,7 @@ export function ShowcaseButton({
       type={type}
       data-tone={tone}
       data-compact={compact || undefined}
+      data-press
       className={className ? `${styles.link} ${className}` : styles.link}
       {...rest}
     >
