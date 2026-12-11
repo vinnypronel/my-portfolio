@@ -31,8 +31,8 @@ const tally = categoryOrder.map((key) => ({
 
 export default function ProjectsPage() {
   return (
-    <div data-projects-page className="container-site pt-36 pb-8 sm:pt-44">
-      <div className="grid items-start gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center lg:gap-12">
+    <div data-projects-page className="container-site pt-16 pb-8 sm:pt-20">
+      <div className="grid items-start gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-12">
         <div>
           <Reveal immediate>
             <p className="eyebrow">Portfolio</p>

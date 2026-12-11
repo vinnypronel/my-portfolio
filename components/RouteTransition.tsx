@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Phase = "hidden" | "enter" | "exit";
 
-const EXIT_MS = 180;
+const EXIT_MS = 110;
 const FAILSAFE_MS = 3500;
 
 export function RouteTransition() {

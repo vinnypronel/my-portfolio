@@ -266,11 +266,11 @@
     }
   }
   .rise {
-    animation: rise-in 0.9s var(--ease-out-expo) both;
+    animation: rise-in 0.55s var(--ease-out-expo) both;
     animation-delay: var(--delay, 0s);
   }
   .line-up {
-    animation: line-up 1s var(--ease-out-expo) both;
+    animation: line-up 0.6s var(--ease-out-expo) both;
     animation-delay: var(--delay, 0s);
   }
 
@@ -352,7 +352,7 @@ html.overlay-scrollbar::-webkit-scrollbar {
 }
 
 html[data-route="in"] main {
-  animation: route-page-in 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: route-page-in 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes route-page-in {
@@ -375,13 +375,13 @@ html[data-route="in"] main {
 .route-line[data-phase="enter"] {
   opacity: 1;
   transform: scaleX(0.92);
-  transition: transform 1400ms cubic-bezier(0.1, 0.72, 0.3, 1);
+  transition: transform 550ms cubic-bezier(0.1, 0.72, 0.3, 1);
 }
 
 .route-line[data-phase="exit"] {
   opacity: 0;
   transform: scaleX(1);
-  transition: transform 100ms ease-out, opacity 100ms ease 80ms;
+  transition: transform 100ms ease-out, opacity 100ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

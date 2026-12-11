@@ -32,7 +32,7 @@ export function Reveal({
     return (
       <div
         className={`rise ${className ?? ""}`}
-        style={{ "--delay": `${delay}s`, "--rise-y": `${y}px` } as CSSProperties}
+        style={{ "--delay": `${delay * 0.5}s`, "--rise-y": `${y}px` } as CSSProperties}
       >
         {children}
       </div>
@@ -88,7 +88,7 @@ export function RevealLines({
           <span key={i} className="line-mask">
             <span
               className="line-up block"
-              style={{ "--delay": `${delay + i * 0.09}s` } as CSSProperties}
+              style={{ "--delay": `${(delay + i * 0.09) * 0.5}s` } as CSSProperties}
             >
               {line}
             </span>
